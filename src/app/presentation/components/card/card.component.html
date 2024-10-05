@@ -1,43 +1,52 @@
-<div class="container">
-    <div class="bg-light px-3 pt-2 pb-4 rounded">
-        <h5>{{name}}</h5>
-        <div class="row">
-            <div *ngFor="let product of products" class="col-md-3 mt-2">
-                <div class="card position-relative" style="position: absolute;overflow: hidden;">
-                    <div *ngIf="product.discount.discount_type" class="ribbon-wrap">
+<div class="px-md-5" style="position: relative;">
+    <div class=" px-3 pt-2 pb-4 rounded" style="background-color: rgb(252, 252, 254);">
+        <h6>{{name}}</h6>
+        <div class="border-bottom"></div>
+        <div class="row mt-1 px-2">
+            <div *ngFor="let product of products" class="col-md-3 mt-2 px-1" >
+                <div class="card rounded position-relative hover-card" style="position: absolute; overflow: hidden; border: 1px solid rgb(241, 235, 235)">
+                    <div *ngIf="product.discount.discount_type" class="ribbon-wrap" >
                         <div class="ribbon">{{product.discount.discount_value}} %</div>
                     </div>
                     <div class="fav-container">
-                        <div class="fav pt-1">
-                            <!-- <i class="bi bi-heart-fill"></i> -->
+                        <div class="fav" style="padding-top: 2.1px;">
                             <i class="bi bi-heart"></i>
                         </div>
                     </div>
-                    <img class="card-img" [src]="product.thumbnail" alt="Card image cap"  (error)="onImageError($event)">
-                    <div class="card-body primary-text-color cb">
+                    <img class="card-img hover-img" 
+     [src]="product.thumbnail" 
+     alt="Card image cap" 
+     (error)="onImageError($event)" 
+     style="width: 100%; height: 180px; object-fit: cover;">
+
+                    <div class="card-body primary-text-color cb" style="background-color: rgb(251, 251, 251);">
                         <div>
-                            <h6 class="card-title primary-text-color">{{product.base_price}} <small
-                                    class="text-muted"><s>{{product.compare_at_price}}</s></small>
+                            <h6 class="card-title primary-text-color" style="font-size: 12px">{{product.base_price}} 
+                                <small class="text-muted">
+                                    <s>{{product.compare_at_price}}</s>
+                                </small>
                             </h6>
                         </div>
-                        <h6 class="card-title  text-muted">{{product.name}}</h6>
-                        <div class="d-flex justify-content-between">
-                            <div class="">
+                        <h6 class="card-title text-muted" style="font-size: 12px;">{{product.name}}</h6>
+                        <div class="d-flex justify-content-between" style="font-size: 12px;">
+                            <div>
                                 <i class="bi bi-star-fill start"></i>
                                 <i class="bi bi-star-fill start"></i>
                                 <i class="bi bi-star-fill start"></i>
                                 <i class="bi bi-star-fill start"></i>
                                 <i class="bi bi-star-half start"></i>
                             </div>
-                            <div class="text-muted cmt">
-                                {{product.cmt_count}}
+                            <div class="text-muted cmt" style="font-size: 12px;">
+                                <small>{{product.cmt_count}} Comment</small>
                             </div>
                         </div>
-                        <button routerLink="/product/2323"
-                            class="btn w-100 mt-2 btn primary-bg-color primary-text-color"><i
-                                class="bi bi-cart-plus-fill"></i> Add to cart</button>
+                        <button routerLink="/product/2323" style="font-size: 12px;"
+                            class=" w-100 mt-2 border rounded primary-bg-color py-1 primary-text-color">
+                            <i class="bi bi-cart-plus-fill"></i> Add to cart
+                        </button>
                     </div>
                 </div>
+                
             </div>
         </div>
     </div>

@@ -19,7 +19,7 @@
 
 .ribbon {
     width: 230px;
-    font-size: 0.78rem;
+    font-size: 0.7rem;
     text-align: center;
     padding: 1px 0;
     background: #c35309;
@@ -37,13 +37,14 @@
 }
 
 .fav {
-    font-size: 20px;
+    font-size: 17px;
     align-items: center;
     text-align: center;
-    background-color: rgb(234, 214, 214);
-    width: 32px;
-    height: 32px;
+    background-color: rgb(245, 230, 230);
+    width: 25px;
+    height: 25px;
     border-radius: 50%;
+    color: red;
 }
 
 .start {
@@ -52,4 +53,24 @@
 }
 .cmt{
     font-size: 15px;
+}
+
+/* Add hover effect for the image */
+.hover-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.hover-img {
+    transition: transform 0.4s ease;
+    z-index: 1; /* Ensure image is behind the ribbon and fav */
+}
+
+.ribbon-wrap, .fav-container {
+    position: absolute;
+    z-index: 2; /* Ensure ribbon and fav stay on top */
+}
+
+.hover-card:hover .hover-img {
+    transform: scale(1.1); /* Zoom effect */
 }
