@@ -1,0 +1,44 @@
+<div class="container">
+    <div class="bg-light px-3 pt-2 pb-4 rounded">
+        <h5>{{name}}</h5>
+        <div class="row">
+            <div *ngFor="let product of products" class="col-md-3 mt-2">
+                <div class="card position-relative" style="position: absolute;overflow: hidden;">
+                    <div *ngIf="product.discount.discount_type" class="ribbon-wrap">
+                        <div class="ribbon">{{product.discount.discount_value}} %</div>
+                    </div>
+                    <div class="fav-container">
+                        <div class="fav pt-1">
+                            <!-- <i class="bi bi-heart-fill"></i> -->
+                            <i class="bi bi-heart"></i>
+                        </div>
+                    </div>
+                    <img class="card-img" [src]="product.thumbnail" alt="Card image cap"  (error)="onImageError($event)">
+                    <div class="card-body primary-text-color cb">
+                        <div>
+                            <h6 class="card-title primary-text-color">{{product.base_price}} <small
+                                    class="text-muted"><s>{{product.compare_at_price}}</s></small>
+                            </h6>
+                        </div>
+                        <h6 class="card-title  text-muted">{{product.name}}</h6>
+                        <div class="d-flex justify-content-between">
+                            <div class="">
+                                <i class="bi bi-star-fill start"></i>
+                                <i class="bi bi-star-fill start"></i>
+                                <i class="bi bi-star-fill start"></i>
+                                <i class="bi bi-star-fill start"></i>
+                                <i class="bi bi-star-half start"></i>
+                            </div>
+                            <div class="text-muted cmt">
+                                {{product.cmt_count}}
+                            </div>
+                        </div>
+                        <button routerLink="/product/2323"
+                            class="btn w-100 mt-2 btn primary-bg-color primary-text-color"><i
+                                class="bi bi-cart-plus-fill"></i> Add to cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

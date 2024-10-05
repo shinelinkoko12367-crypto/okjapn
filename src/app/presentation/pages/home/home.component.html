@@ -1,1 +1,21 @@
-<app-header></app-header>
+<div class="position-relative" style="width: 100vw;">
+    <app-top-bar></app-top-bar>
+    <app-header class="header-desktop"></app-header>
+    <div *ngIf="!fetchLoading" class="bg-white pt-3">
+    <div *ngFor="let collection of collections" class="pt-3  mt-2">
+      <app-card [name]="collection.name" [products]="collection.products"></app-card>
+    </div>
+    <br><br>
+  </div>
+    <div *ngIf="fetchLoading" class="bg-white pt-3 px-3  b-5">
+        <div class="container pb-5">
+            <div *ngFor="let num of [1,2,3]">
+                <app-card-loading></app-card-loading>
+            </div>
+        </div>
+    </div>
+    <div class="pt-4">
+        <app-footer></app-footer>
+    </div>
+    <app-button-nav-bar class="button-nav-bar-mobile"></app-button-nav-bar>
+</div>

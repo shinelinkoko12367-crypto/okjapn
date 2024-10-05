@@ -1,4 +1,38 @@
 :root {
-    --primary-color: #007bff;
-    --secondary-color: #6c757d;
+    --background-color: #f1c405;
+    --text-color: red;
 }
+
+.primary-theme {
+    --background-color: #f1c405;
+    --text-color: red;
+}
+
+.secondary-theme {
+    --background-color: white;
+    --text-color: black;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* primary */
+.primary-text-color {
+    color: red;
+}
+
+.primary-bg-color {
+    background-color: #f1c405
+}
+
+/* secondary */
+.secondary-text-color {
+    color: black;
+}
+
+.secondary-bg-color {
+    background-color: white;
+}
+

@@ -1,0 +1,55 @@
+.card-img {
+    object-fit: cover;
+    height: 150px;
+    width: 100%;
+    padding: 2px;
+}
+.cb{
+    background-color: rgb(248, 247, 246);
+}
+
+.ribbon-wrap {
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    pointer-events: none;
+}
+
+.ribbon {
+    width: 230px;
+    font-size: 0.78rem;
+    text-align: center;
+    padding: 1px 0;
+    background: #c35309;
+    color: #fff;
+    position: absolute;
+    transform: rotate(-45deg);
+    right: -5px;
+    top: 15%;
+}
+
+.fav-container {
+    position: absolute;
+    right: 5px;
+    top: 3px;
+}
+
+.fav {
+    font-size: 20px;
+    align-items: center;
+    text-align: center;
+    background-color: rgb(234, 214, 214);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.start {
+    color: #f1c405;
+    font-size: 12px;
+}
+.cmt{
+    font-size: 15px;
+}

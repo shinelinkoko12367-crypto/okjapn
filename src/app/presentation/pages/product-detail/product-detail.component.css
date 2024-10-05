@@ -1,0 +1,11 @@
+.current-view-img {
+    object-fit: cover;
+    height: 250px;
+    width: 100%;
+}
+.img-item{
+    border-radius: 5px;
+    object-fit: cover;
+    height: 50px;
+    width: 50px;
+}

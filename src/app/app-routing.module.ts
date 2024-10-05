@@ -3,24 +3,29 @@ import { RouterModule, Routes } from '@angular/router';
 import { LoginComponent } from './presentation/pages/auth/login/login.component';
 import { RegisterComponent } from './presentation/pages/auth/register/register.component';
 import { HomeComponent } from './presentation/pages/home/home.component';
+import { ProductDetailComponent } from './presentation/pages/product-detail/product-detail.component';
 
 const routes: Routes = [
-  {
-    path: '',
-    component: HomeComponent
-  },
-  {
-    path: 'login',
-    component: LoginComponent
-  },
-  {
-    path: 'register',
-    component: RegisterComponent
-  },
+	{
+		path: '',
+		component: HomeComponent
+	},
+	{
+		path: 'login',
+		component: LoginComponent
+	},
+	{
+		path: 'register',
+		component: RegisterComponent
+	},
+	{
+		path: 'product/:uid',
+		component: ProductDetailComponent
+	},
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+	imports: [RouterModule.forRoot(routes)],
+	exports: [RouterModule]
 })
 export class AppRoutingModule { }

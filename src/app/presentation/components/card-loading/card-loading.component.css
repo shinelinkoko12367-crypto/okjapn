@@ -1,0 +1,179 @@
+.card-img {
+    object-fit: cover;
+    height: 150px;
+    width: 100%;
+    padding: 2px;
+}
+
+.cb {
+    background-color: rgb(248, 247, 246);
+}
+
+.ribbon-wrap {
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    pointer-events: none;
+}
+
+.ribbon {
+    width: 230px;
+    font-size: 0.78rem;
+    text-align: center;
+    padding: 1px 0;
+    background: #c35309;
+    color: #fff;
+    position: absolute;
+    transform: rotate(-45deg);
+    right: -5px;
+    top: 15%;
+}
+
+.fav-container {
+    position: absolute;
+    right: 5px;
+    top: 3px;
+}
+
+.fav {
+    font-size: 20px;
+    align-items: center;
+    text-align: center;
+    background-color: rgb(234, 214, 214);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.start {
+    color: #f1c405;
+    font-size: 12px;
+}
+
+.cmt {
+    font-size: 15px;
+}
+
+
+$font: "Roboto", sans-serif;
+$bgColor: #fff;
+$fbBgColor: #fff;
+//$fbBorder: 1px solid;
+//$fbBorderColor: #e5e6e9 #dfe0e4 #d0d1d5;
+//$fbBorderRadius: 3px;
+$fontColor: #333;
+$weight300: 300;
+//$maxWidth: 472px;
+//$minHeight: 200px;
+@import url("https://fonts.googleapis.com/css?family=Roboto:300,400");
+
+body {
+    background-color: $bgColor;
+    width: 1212px;
+    margin: 0 auto;
+}
+
+.timeline-wrapper h2 {
+    text-align: center;
+    color: $fontColor;
+    font-family: $font;
+    font-weight: $weight300;
+}
+
+.timeline-wrapper {
+    margin-top: 5%;
+}
+
+.timeline-item {
+    background: $fbBgColor;
+    //border: $fbBorder;
+    //border-color: $fbBorderColor;
+    //border-radius: $fbBorderRadius;
+    padding: 4px;
+    //margin: 0 auto;
+    //max-width: $maxWidth;
+    //min-height: $minHeight;
+    width: 190px;
+    display: inline-block;
+}
+
+@keyframes placeHolderShimmer {
+    0% {
+        background-position: -450px 0;
+    }
+
+    100% {
+        background-position: 450px 0;
+    }
+}
+
+.animated-background {
+    animation-duration: 1s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: infinite;
+    animation-name: placeHolderShimmer;
+    animation-timing-function: linear;
+    background: #f6f7f8;
+    background: linear-gradient(to right, #f5f4f3 8%, #ebebeb 18%, #f5f4f3 33%);
+    background-size: 1200px 104px;
+    height: 264px;
+    position: relative;
+}
+
+.background-masker {
+    background: #fff;
+    position: absolute;
+}
+
+.background-masker.content-top,
+.background-masker.content-second-line,
+.background-masker.content-third-line,
+.background-masker.content-second-end,
+.background-masker.content-third-end,
+.background-masker.content-first-end {
+    top: 204px;
+    left: 0;
+    right: 0;
+    height: 12px;
+
+}
+
+.background-masker.content-top {
+    top: 190px;
+    height: 14px;
+}
+
+.background-masker.content-first-end,
+.background-masker.content-second-end,
+.background-masker.content-third-end {
+    width: auto;
+    left: 152px;
+    right: 0;
+    top: 204px;
+    height: 12px;
+}
+
+.background-masker.content-second-line {
+    top: 216px;
+    left: 0;
+    right: 0;
+    height: 10px;
+}
+
+.background-masker.content-second-end {
+    left: 171px;
+    top: 226px;
+}
+
+.background-masker.content-third-line {
+    top: 238px;
+    height: 14px;
+}
+
+.background-masker.content-third-end {
+    left: 76px;
+    top: 252px;
+
+}
