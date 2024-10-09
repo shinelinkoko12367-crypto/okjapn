@@ -5,7 +5,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HomeComponent } from './presentation/pages/home/home.component';
 import { HeaderComponent } from './presentation/components/header/header.component';
-import { BannerComponent } from './presentation/pages/banner/banner.component';
+
 import { LoginComponent } from './presentation/pages/auth/login/login.component';
 import { RegisterComponent } from './presentation/pages/auth/register/register.component';
 import { TopBarComponent } from './presentation/components/top-bar/top-bar.component';
@@ -16,6 +16,9 @@ import { ButtonNavBarComponent } from './presentation/components/button-nav-bar/
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CardLoadingComponent } from './presentation/components/card-loading/card-loading.component';
+import { BannerComponent } from './presentation/components/banner/banner.component';
+import { CategoryComponent } from './presentation/components/category/category.component';
+import { CartComponent } from './presentation/components/cart/cart.component';
 
 @NgModule({
   declarations: [
@@ -30,7 +33,9 @@ import { CardLoadingComponent } from './presentation/components/card-loading/car
     ProductDetailComponent,
     FooterComponent,
     ButtonNavBarComponent,
-    CardLoadingComponent
+    CardLoadingComponent,
+    CategoryComponent,
+    CartComponent
   ],
   imports: [
     BrowserModule,

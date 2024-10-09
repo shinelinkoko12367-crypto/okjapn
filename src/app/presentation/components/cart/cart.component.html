@@ -1,0 +1,26 @@
+<div class="modal  " id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1"
+    style="z-index: 100000">
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content">
+            <div class="modal-header py-2 px-3 d-flex justify-content-between">
+                <h6 class="modal-title fs-5" id="exampleModalToggleLabel">Shopping cart </h6>
+                <button type="button" class="btn p-0 px-1" style="padding-top: 8px;" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <i class="bi bi-x-circle-fill"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h6 *ngIf="carts.length === 0" class="text-center">Cart is empty <i class="bi bi-cart-x-fill"></i></h6>
+                <div *ngFor="let item of carts">
+                    <p>{{ item.product.name }} - ${{ item.product.price }} x {{ item.quantity }}</p>
+                    <button (click)="removeFromCart(item.product)">Remove</button>
+                </div>
+                <p *ngIf="carts.length > 0">Total: ${{ calculateTotal() }}</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" data-bs-target="#exampleModalToggle2" data-bs-toggle="modal">Open second
+                    modal</button>
+            </div>
+        </div>
+    </div>
+</div>

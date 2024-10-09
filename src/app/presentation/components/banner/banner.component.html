@@ -1,1 +1,27 @@
-<p>banner works!</p>
+<div id="carouselExampleCaptions" class="carousel slide">
+    <div class="carousel-indicators">
+        <button *ngFor="let banner of banners; let i = index" type="button" data-bs-target="#carouselExampleCaptions"
+            [attr.data-bs-slide-to]="i" [ngClass]="{'active': i === 0}" aria-current="i === 0 ? 'true' : null"
+            [attr.aria-label]="'Slide ' + (i + 1)">
+        </button>
+
+    </div>
+    <div class="carousel-inner rounded">
+        <div *ngFor="let banner of banners; let i = index" class="carousel-item" [ngClass]="{'active': i === 0}">
+            <a [href]="banner.link" target="_blank">
+                <img [src]="banner.image" class="d-block w-100 border rounded">
+                <div *ngIf="banner.title != null" class="carousel-caption d-none d-md-block  p-0">
+                    <h5 class="text-white p-1 rounded" style="background-color: rgba(0,0,0,0.4);">{{banner.title}}</h5>
+                </div>
+            </a>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>

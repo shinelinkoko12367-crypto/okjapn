@@ -1,6 +1,9 @@
 <div class="px-md-5" style="position: relative;">
     <div class=" px-3 pt-2 pb-4 rounded" style="background-color: rgb(252, 252, 254);">
-        <h6>{{name}}</h6>
+        <h6 class="d-flex justify-content-between">
+            {{name}}
+            <a style="font-size: 14px;">See All <i class="bi bi-arrow-return-right pt-1"></i></a>
+        </h6>
         <div class="border-bottom"></div>
         <div class="row mt-1 px-2">
             <div *ngFor="let product of products" class="col-md-3 mt-2 px-1" >
@@ -40,7 +43,7 @@
                                 <small>{{product.cmt_count}} Comment</small>
                             </div>
                         </div>
-                        <button routerLink="/product/2323" style="font-size: 12px;"
+                        <button (click)="addProductToCart(product)" style="font-size: 12px;"
                             class=" w-100 mt-2 border rounded primary-bg-color py-1 primary-text-color">
                             <i class="bi bi-cart-plus-fill"></i> Add to cart
                         </button>
