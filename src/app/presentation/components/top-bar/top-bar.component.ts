@@ -1,4 +1,5 @@
 import { Component, HostListener } from '@angular/core';
+import { CartService } from 'src/app/services/cart.service';
 
 @Component({
     selector: 'app-top-bar',
@@ -6,8 +7,16 @@ import { Component, HostListener } from '@angular/core';
     styleUrls: ['./top-bar.component.css']
 })
 export class TopBarComponent {
+    carts: any[] = [];
+
+    constructor(private cartService: CartService) { }
+
+
     ngOnInit(): void {
         this.handleResize();
+        this.cartService.currentCart.subscribe(cart => {
+            this.carts = cart;
+        });
     }
 
     @HostListener('window:resize', ['$event'])

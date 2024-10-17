@@ -19,6 +19,7 @@ import { CardLoadingComponent } from './presentation/components/card-loading/car
 import { BannerComponent } from './presentation/components/banner/banner.component';
 import { CategoryComponent } from './presentation/components/category/category.component';
 import { CartComponent } from './presentation/components/cart/cart.component';
+import { ScrollableNavbarComponent } from './presentation/components/scrollable-navbar/scrollable-navbar.component';
 
 @NgModule({
   declarations: [
@@ -35,7 +36,8 @@ import { CartComponent } from './presentation/components/cart/cart.component';
     ButtonNavBarComponent,
     CardLoadingComponent,
     CategoryComponent,
-    CartComponent
+    CartComponent,
+    ScrollableNavbarComponent
   ],
   imports: [
     BrowserModule,

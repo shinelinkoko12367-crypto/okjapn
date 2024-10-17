@@ -1,9 +1,11 @@
-<div style="width: 100vw;">
-    <app-top-bar></app-top-bar>
-    <div class="mt-5">
-        <app-header class="header-desktop"></app-header>
+<div style="width: 100vw;" style="position: relative;">
+    <app-top-bar></app-top-bar> 
+    <div style="height: 37px;"></div>
+    <div class="pt-2">
+        <!-- <app-header class="header-desktop"></app-header> -->
+        <app-scrollable-navbar></app-scrollable-navbar>
     </div>
-    <div class="row bg-white px-md-5 m-0 p-0 pt-4">
+    <div class="row no-gutters bg-white px-md-5 m-0 p-0 pt-4">
         <div class="col-md-4 p-2  rounded" style="background-color: #fcfcfe;">
             <app-category></app-category>
         </div>
@@ -11,12 +13,9 @@
             <app-banner></app-banner>
         </div>
     </div>
-    <div>
-        <div *ngIf="!fetchLoading" class="bg-white pt-3">
-            <div *ngFor="let collection of collections" class="pt-3  mt-2">
-                <app-card [name]="collection.name" [products]="collection.products"></app-card>
-            </div>
-            <br><br>
+    <div *ngIf="!fetchLoading" class="bg-white  w-100 pt-3 m-0 p-0 position-absolute">
+        <div *ngFor="let collection of collections" class="pt-3  mt-2">
+            <app-card [name]="collection.name" [products]="collection.products"></app-card>
         </div>
     </div>
     <div *ngIf="fetchLoading" class="bg-white pt-3 px-3  b-5">

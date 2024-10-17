@@ -1,7 +1,7 @@
 .search-style{
-    height: 33px;
+    height: 25px;
     width: 100%;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid rgb(235, 235, 93);
     background-color: rgba(251, 254, 255,0.5);
 }

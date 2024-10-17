@@ -11,6 +11,7 @@ export class CartService {
     constructor() { }
 
     addToCart(product: any) {
+        console.log(product);
         const currentCartValue = this.cart.getValue();
         const existingItem = currentCartValue.find(item => item.product.id === product.id);
         if (existingItem) {
