@@ -19,7 +19,6 @@ export class HomeComponent {
         this.collectionServices.getAll().subscribe(
             (response) => {
                 this.collections = response.data;
-                console.log(this.collections);
                 this.fetchLoading = false
             },
             (error) => {

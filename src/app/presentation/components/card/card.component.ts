@@ -18,6 +18,7 @@ export class CardComponent {
   constructor(private cartService: CartService) { }
 
   addProductToCart(product: any) {
+    product.input_qty = 1;
     this.cartService.addToCart(product);
   }
 }

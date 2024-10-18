@@ -3,23 +3,56 @@
     <div class="modal-dialog modal-fullscreen">
         <div class="modal-content">
             <div class="modal-header py-2 px-3 d-flex justify-content-between">
-                <h6 class="modal-title fs-5" id="exampleModalToggleLabel">Shopping cart </h6>
+                <h6 class="modal-title fs-5 text-muted" id="exampleModalToggleLabel">Shopping cart </h6>
                 <button type="button" class="btn p-0 px-1" style="padding-top: 8px;" data-bs-dismiss="modal"
                     aria-label="Close">
                     <i class="bi bi-x-circle-fill"></i>
                 </button>
             </div>
+
             <div class="modal-body">
                 <h6 *ngIf="carts.length === 0" class="text-center">Cart is empty <i class="bi bi-cart-x-fill"></i></h6>
-                <div *ngFor="let item of carts">
-                    <p>{{ item.product.name }} - ${{ item.product.price }} x {{ item.quantity }}</p>
-                    <button (click)="removeFromCart(item.product)">Remove</button>
+                <div class="row">
+                    <div *ngFor="let item of carts" class="col-md-8 mt-1 offset-md-2"
+                        style="background-color: #fbfbfb;">
+                        <div class="row align-items-center py-2">
+                            <div class="col-md-2 text-center">
+                                <img [src]="item.product.thumbnail" style="height: 70px;" class="img-fluid"
+                                    [alt]="item.product.thumbnail">
+                            </div>
+                            <div class="col-md-4">
+                                <h6 class="mb-0">{{item.product.name}}</h6>
+                                <small class="text-muted"> {{item.quantity * item.product.unit.value}} {{item.product.unit.name}}</small>
+                            </div>
+                            <div class="col-md-2 d-flex align-items-center">
+                                <button class="btn border py-0 btn-sm" (click)="decreaseQty(item)">-</button>
+                                <span class="btn btn-sm text-center mx-2">{{ item.quantity || 1 }}</span>
+                                <button class="btn border py-0 btn-sm" (click)="increaseQty(item)">+</button>
+                            </div>
+                            <div class="col-md-2 text-end">
+                                <span class="fw-bold" style="font-size: 13px;">
+                                    {{ getFinalPrice(item.quantity * item.product.base_price, item.product.discount.discount_type,
+                                    item.product.discount.discount_value) }}
+                                </span>
+                            </div>
+                            <div (click)="removeFromCart(item.product)" class="col-md-2 text-center"
+                                style="cursor: pointer">
+                                <i class="bi bi-trash"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8 mt-1 offset-md-2" style="background-color: #fbfbfb;">
+                       <div class="offset-md-6  col-md-4 ">
+                        <p *ngIf="carts.length > 0" class="fw-bold text-end pt-2" style="font-size: 13px;">
+                            Total &nbsp;&nbsp; {{ calculateTotal() }}
+                        </p>
+                        </div>
+                    </div>
                 </div>
-                <p *ngIf="carts.length > 0">Total: ${{ calculateTotal() }}</p>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-primary" data-bs-target="#exampleModalToggle2" data-bs-toggle="modal">Open second
-                    modal</button>
+                <button class="btn btn-sm primary-bg-color" data-bs-target="#exampleModalToggle2"
+                    data-bs-toggle="modal">Order Now</button>
             </div>
         </div>
     </div>
