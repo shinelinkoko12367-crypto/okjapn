@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CartService } from 'src/app/services/cart.service';
+declare var bootstrap: any; // Import Bootstrap's modal functionality
 
 @Component({
   selector: 'app-card',
@@ -20,5 +21,8 @@ export class CardComponent {
   addProductToCart(product: any) {
     product.input_qty = 1;
     this.cartService.addToCart(product);
+    const modalElement = document.getElementById('exampleModalToggle');
+    const modal = new bootstrap.Modal(modalElement!);
+    modal.show();
   }
 }
