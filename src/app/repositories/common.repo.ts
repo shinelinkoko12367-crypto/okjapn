@@ -17,4 +17,18 @@ export class CommonRepo {
     getCategories(): Observable<any[]> {
         return this.http.get<any[]>(API_URL + 'categories');
     }
+
+    getTags(): Observable<any[]> {
+        return this.http.get<any[]>(API_URL + 'tags');
+    }
+
+    getProductByTargetAndName(target: string, name: string): Observable<any[]> {
+        if (target == 'tag') {
+            return this.http.get<any[]>(API_URL + 'products/tag/' + name);
+        }
+        if (target == 'collection') {
+            return this.http.get<any[]>(API_URL + 'collections/' + name);
+        }
+        return this.http.get<any[]>(API_URL + 'products/category/' + name);
+    }
 }

@@ -5,8 +5,8 @@
         </button>
         <div id="navbarScroll bg-dark">
             <ul class=" mb-2 mb-lg-0 scrollable-navbar">
-                <li *ngFor="let num of [1,2,3,5,6,7,8,9,1,2,3,4,5,6,7,7,8,8,1]" class="btn btn-sm border  py-0 mx-1">
-                    <a class="nav-link" style="font-size: 13px;" href="#">Home</a>
+                <li *ngFor="let tag of tags" class="btn btn-sm border  py-0 mx-1" [routerLink]="['/product', 'tag', tag.name]">
+                    <a class="nav-link" style="font-size: 13px;" >{{tag.name}}</a>
                 </li>
             </ul>
         </div>

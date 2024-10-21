@@ -1,14 +1,14 @@
 <h6 class="text-muted pl-3 pt-1 ">&nbsp; Category</h6>
 <div class="px-3 py-1 pb-2">
     <ul class="list-group">
-        <li *ngFor="let category of categories"
+        <li *ngFor="let category of categories"  [routerLink]="['/product', 'category', category.name]"
             class="p-1 text-muted rounded-0 d-flex justify-content-between align-items-center"
-            style="background-color: #fbfbfb; border-bottom: 1px solid rgb(241, 235, 235)">
+            style="background-color: #fbfbfb; border-bottom: 1px solid rgb(241, 235, 235);cursor: pointer;">
             <span>
                 <img style="width: 25px;height:25px" [src]="'https://api.okstore.infinitecraftglobaltrading.com/'+ category.img">
                 &nbsp;{{category.name}}
             </span>
-            <span class="badge text-bg-light rounded-pill">14</span>
+            <span class="badge text-bg-light rounded-pill text-muted">{{category.products_count}}</span>
         </li>
     </ul>
 </div>

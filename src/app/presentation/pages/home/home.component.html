@@ -15,7 +15,7 @@
     </div>
     <div *ngIf="!fetchLoading" class="bg-white  w-100 pt-3 m-0 p-0 position-absolute">
         <div *ngFor="let collection of collections" class="pt-3  mt-2">
-            <app-card [name]="collection.name" [products]="collection.products"></app-card>
+            <app-collection [name]="collection.name" [products]="collection.products"></app-collection>
         </div>
     </div>
     <div *ngIf="fetchLoading" class="bg-white pt-3 px-3  b-5">

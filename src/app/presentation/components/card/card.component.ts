@@ -9,7 +9,6 @@ declare var bootstrap: any; // Import Bootstrap's modal functionality
 })
 export class CardComponent {
 
-  @Input() name: string = '';
   @Input() products: any = []
   onImageError(event: Event): void {
     const imgElement = event.target as HTMLImageElement;

@@ -4,6 +4,7 @@ import { LoginComponent } from './presentation/pages/auth/login/login.component'
 import { RegisterComponent } from './presentation/pages/auth/register/register.component';
 import { HomeComponent } from './presentation/pages/home/home.component';
 import { ProductDetailComponent } from './presentation/pages/product-detail/product-detail.component';
+import { ProductListComponent } from './presentation/pages/product-list/product-list.component';
 
 const routes: Routes = [
 	{
@@ -22,6 +23,11 @@ const routes: Routes = [
 		path: 'product/:uid',
 		component: ProductDetailComponent
 	},
+	{
+		path: 'product/:target/:name',
+		component: ProductListComponent
+	},
+	
 ];
 
 @NgModule({

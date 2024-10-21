@@ -18,4 +18,12 @@ export class CommonServices {
         return this.repo.getCategories();
     }
 
+    public getTags(): Observable<any> {
+        return this.repo.getTags();
+    }
+
+    getProductByTargetAndName(target: string, name: string): Observable<any> {
+        return this.repo.getProductByTargetAndName(target, name);
+    }
+
 }
