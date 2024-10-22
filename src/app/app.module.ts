@@ -22,6 +22,7 @@ import { CartComponent } from './presentation/components/cart/cart.component';
 import { ScrollableNavbarComponent } from './presentation/components/scrollable-navbar/scrollable-navbar.component';
 import { ProductListComponent } from './presentation/pages/product-list/product-list.component';
 import { CollectionComponent } from './presentation/components/collection/collection.component';
+import { CheckoutComponent } from './presentation/pages/checkout/checkout.component';
 
 @NgModule({
   declarations: [
@@ -41,7 +42,8 @@ import { CollectionComponent } from './presentation/components/collection/collec
     CartComponent,
     ScrollableNavbarComponent,
     ProductListComponent,
-    CollectionComponent
+    CollectionComponent,
+    CheckoutComponent
   ],
   imports: [
     BrowserModule,

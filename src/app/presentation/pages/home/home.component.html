@@ -1,4 +1,4 @@
-<div style="width: 100vw;" style="position: relative;">
+<div  style="position: relative;">
     <app-top-bar></app-top-bar> 
     <div style="height: 37px;"></div>
     <div class="pt-2">
@@ -13,7 +13,7 @@
             <app-banner></app-banner>
         </div>
     </div>
-    <div *ngIf="!fetchLoading" class="bg-white  w-100 pt-3 m-0 p-0 position-absolute">
+    <div *ngIf="!fetchLoading" class="bg-white  w-100 pt-3 m-0 p-0">
         <div *ngFor="let collection of collections" class="pt-3  mt-2">
             <app-collection [name]="collection.name" [products]="collection.products"></app-collection>
         </div>
