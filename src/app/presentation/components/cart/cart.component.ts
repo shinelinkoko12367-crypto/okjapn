@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CartService } from 'src/app/services/cart.service';
 
 
@@ -10,7 +11,7 @@ import { CartService } from 'src/app/services/cart.service';
 export class CartComponent implements OnInit {
     carts: any[] = [];
 
-    constructor(private cartService: CartService) { }
+    constructor(private cartService: CartService, private router: Router,) { }
 
     ngOnInit() {
         this.cartService.currentCart.subscribe(cart => {
@@ -25,15 +26,19 @@ export class CartComponent implements OnInit {
     calculateTotal() {
         return this.cartService.calculateTotal();
     }
-    
+
+    calculateTotalKilo() {
+        return this.cartService.calculateTotalKilo();
+    }
+
     increaseQty(item: any) {
         if (item.product.cswofs == 1) {
             item.quantity = (item.quantity || 1) + 1;
             this.cartService.updateCart(this.carts);
-        }else if (item.product.cswofs == 0 && item.product.qty > item.quantity) {
+        } else if (item.product.cswofs == 0 && item.product.qty > item.quantity) {
             item.quantity = (item.quantity || 1) + 1;
             this.cartService.updateCart(this.carts);
-        }else{
+        } else {
             alert("Out of stock")
         }
     }

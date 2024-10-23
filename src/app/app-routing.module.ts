@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LoginComponent } from './presentation/pages/auth/login/login.component';
 import { RegisterComponent } from './presentation/pages/auth/register/register.component';
+import { CheckoutComponent } from './presentation/pages/checkout/checkout.component';
 import { HomeComponent } from './presentation/pages/home/home.component';
 import { ProductDetailComponent } from './presentation/pages/product-detail/product-detail.component';
 import { ProductListComponent } from './presentation/pages/product-list/product-list.component';
@@ -26,6 +27,10 @@ const routes: Routes = [
 	{
 		path: 'product/:target/:name',
 		component: ProductListComponent
+	},
+	{
+		path: 'checkout',
+		component: CheckoutComponent
 	},
 	
 ];

@@ -21,14 +21,14 @@
                         <div class="col-md-4">
                             <h6 class="mb-0">{{item.product.name}}</h6>
                             <small class="text-muted"> {{item.quantity * item.product.unit.value}}
-                                {{item.product.unit.name}}</small>
+                                {{item.product.unit.abbreviation}}</small>
                         </div>
                         <div class="col-md-2 d-flex align-items-center">
                             <button class="btn border py-0 btn-sm" (click)="decreaseQty(item)">-</button>
                             <span class="btn btn-sm text-center mx-2">{{ item.quantity || 1 }}</span>
                             <button class="btn border py-0 btn-sm" (click)="increaseQty(item)">+</button>
                         </div>
-                        <div class="col-md-2 text-end">
+                        <div class="col-md-2  text-end">
                             <span class="fw-bold" style="font-size: 13px;">
                                 {{ getFinalPrice(item.quantity * item.product.base_price,
                                 item.product.discount.discount_type,
@@ -41,17 +41,25 @@
                         </div>
                     </div>
                 </div>
-                <div class="mt-2" style="background-color: #fbfbfb;">
-                    <div class="offset-md-6  col-md-4 ">
-                        <p *ngIf="carts.length > 0" class="fw-bold text-end pt-2" style="font-size: 13px;">
-                            Total &nbsp;&nbsp; {{ calculateTotal() }}
-                        </p>
+                <div class="mt-2 " style="background-color: #fbfbfb;">
+                    <div class="row ">
+                        <div class="offset-md-2  col-md-2 p-2">
+                            <p *ngIf="carts.length > 0" class="fw-bold  p-0 m-0" style="font-size: 13px;">
+                                {{calculateTotalKilo()}} Kg
+                            </p>
+                        </div>
+                        <div class="offset-md-3  col-md-3 p-2 ">
+                            <p *ngIf="carts.length > 0" class="fw-bold text-end p-0 m-0 " style="font-size: 13px;">
+                                Total &nbsp;&nbsp; {{ calculateTotal() }}
+                            </p>
+                        </div>
                     </div>
                 </div>
 
             </div>
             <div class="modal-footer pt-1 pb-2">
-                <button class="border rounded py-1 px-2 primary-bg-color text-danger">Proceed to checkout</button>
+                <button routerLink="checkout" data-bs-dismiss="modal"
+                aria-label="Close" class="border rounded py-1 px-2 primary-bg-color text-danger">Proceed to checkout</button>
             </div>
         </div>
     </div>

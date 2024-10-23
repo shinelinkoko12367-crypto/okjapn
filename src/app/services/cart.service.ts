@@ -21,6 +21,7 @@ export class CartService {
         }
         this.cart.next(currentCartValue);
     }
+
     removeFromCart(product: any) {
         const currentCartValue = this.cart.getValue();
         const updatedCart = currentCartValue.filter(item => item.product.id !== product.id);
@@ -31,18 +32,12 @@ export class CartService {
         this.cart.next(updatedCart);
     }
 
-
     clearCart() {
         this.cart.next([]);
     }
 
-    // calculateTotal() {
-    //     const currentCartValue = this.cart.getValue();
-    //     return currentCartValue.reduce((total, item) => total + item.product.base_price * item.quantity, 0);
-    // }
     calculateTotal() {
         const currentCartValue = this.cart.getValue();
-
         return currentCartValue.reduce((total, item) => {
             const basePrice = item.product.base_price;
             const discountType = item.product.discount?.discount_type || null;
@@ -52,6 +47,29 @@ export class CartService {
             return total + (parseFloat(finalPrice) * item.quantity);
         }, 0).toFixed(2);
     }
+
+    calculateTotalKilo() {
+        const currentCartValue = this.cart.getValue();
+        let totalKilo = 0;
+        currentCartValue.forEach(item => {
+            const product = item.product;
+            const quantity = item.quantity;
+            let weightInKg = 0;
+            if (product.unit.name.toLowerCase() === "gram" || product.unit.abbreviation === "g") {
+
+                weightInKg = (product.unit.value * quantity) / 1000;
+            } else if (product.unit.name.toLowerCase() === "kilogram" || product.unit.abbreviation === "kg") {
+                weightInKg = product.unit.value * quantity;
+            } else {
+                console.log(`Unknown unit for product: ${product.name}`);
+                return;
+            }
+            totalKilo += weightInKg;
+        });
+        return totalKilo;
+    }
+
+
     getFinalPrice(basePrice: any, discountType: string, discountValue: any): string {
 
         const price = parseFloat(basePrice);
@@ -72,5 +90,4 @@ export class CartService {
         }
         return finalPrice.toFixed(2);
     }
-
 }

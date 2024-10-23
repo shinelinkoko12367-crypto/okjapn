@@ -1,1 +1,58 @@
-<p>checkout works!</p>
+<div style="position: relative;min-height:100vh">
+    <app-top-bar></app-top-bar>
+    <div class="bg-white">
+        <div style="height: 36px;"></div>
+        <div class="bg-white  w-100 pt-3 m-0 pt-0 pb-5  px-5">
+            <div class="mx-2">
+                <h5>CheckOut</h5>
+                <div *ngFor="let item of carts" class="mt-1" style="background-color: #fbfbfb;">
+                    <div class="row align-items-center py-2">
+                        <div class="col-md-2 text-center">
+                            <img [src]="item.product.thumbnail" style="height: 70px;" class="img-fluid"
+                                [alt]="item.product.thumbnail">
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="mb-0">{{item.product.name}}</h6>
+                            <small class="text-muted"> {{item.quantity * item.product.unit.value}}
+                                {{item.product.unit.abbreviation}}</small>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-center">
+                            <button class="btn border py-0 btn-sm" (click)="decreaseQty(item)">-</button>
+                            <span class="btn btn-sm text-center mx-2">{{ item.quantity || 1 }}</span>
+                            <button class="btn border py-0 btn-sm" (click)="increaseQty(item)">+</button>
+                        </div>
+                        <div class="col-md-2  text-end">
+                            <span class="fw-bold" style="font-size: 13px;">
+                                {{ getFinalPrice(item.quantity * item.product.base_price,
+                                item.product.discount.discount_type,
+                                item.product.discount.discount_value) }}
+                            </span>
+                        </div>
+                        <div (click)="removeFromCart(item.product)" class="col-md-2 text-center"
+                            style="cursor: pointer">
+                            <i class="bi bi-trash"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-2 " style="background-color: #fbfbfb;">
+                    <div class="row ">
+                        <div class="offset-md-2  col-md-2 p-2">
+                            <p *ngIf="carts.length > 0" class="fw-bold  p-0 m-0" style="font-size: 13px;">
+                                {{calculateTotalKilo()}} Kg
+                            </p>
+                        </div>
+                        <div class="offset-md-3  col-md-3 p-2 ">
+                            <p *ngIf="carts.length > 0" class="fw-bold text-end p-0 m-0 " style="font-size: 13px;">
+                                Total &nbsp;&nbsp; {{ calculateTotal() }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="pt-4">
+        <app-footer></app-footer>
+    </div>
+    <!-- <app-button-nav-bar class="button-nav-bar-mobile"></app-button-nav-bar> -->
+</div>
