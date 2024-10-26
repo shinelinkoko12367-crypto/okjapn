@@ -1,58 +1,125 @@
-<div style="position: relative;min-height:100vh">
-    <app-top-bar></app-top-bar>
-    <div class="bg-white">
-        <div style="height: 36px;"></div>
-        <div class="bg-white  w-100 pt-3 m-0 pt-0 pb-5  px-5">
-            <div class="mx-2">
-                <h5>CheckOut</h5>
-                <div *ngFor="let item of carts" class="mt-1" style="background-color: #fbfbfb;">
-                    <div class="row align-items-center py-2">
-                        <div class="col-md-2 text-center">
-                            <img [src]="item.product.thumbnail" style="height: 70px;" class="img-fluid"
-                                [alt]="item.product.thumbnail">
+<div style="min-height:100vh" class="bg-white">
+    <div (click)="goPreviousPage()" class="px-4 py-1 primary-bg-color sticky-top">
+        <i class="bi bi-arrow-left" style="cursor:pointer"></i>
+        &nbsp; CheckOut
+    </div>
+    <div class="mx-md-5 mx-3 mt-4">
+        <div class="row m-0 p-0  rounded">
+            <div class="col-md-6">
+                <div class="p-3 rounded" style="background-color: #fcfcfe;">
+                    <div class="row">
+                        <div class="col-6">
+                            <label class="text-muted">Region</label>
+                            <select class="form-select form-select-sm" [(ngModel)]="selectedRegionId"
+                                (change)="onRegionChange()">
+                                <option [value]="item.id" *ngFor="let item of regions">
+                                    {{item.name}}
+                                </option>
+                            </select>
                         </div>
-                        <div class="col-md-4">
-                            <h6 class="mb-0">{{item.product.name}}</h6>
-                            <small class="text-muted"> {{item.quantity * item.product.unit.value}}
-                                {{item.product.unit.abbreviation}}</small>
-                        </div>
-                        <div class="col-md-2 d-flex align-items-center">
-                            <button class="btn border py-0 btn-sm" (click)="decreaseQty(item)">-</button>
-                            <span class="btn btn-sm text-center mx-2">{{ item.quantity || 1 }}</span>
-                            <button class="btn border py-0 btn-sm" (click)="increaseQty(item)">+</button>
-                        </div>
-                        <div class="col-md-2  text-end">
-                            <span class="fw-bold" style="font-size: 13px;">
-                                {{ getFinalPrice(item.quantity * item.product.base_price,
-                                item.product.discount.discount_type,
-                                item.product.discount.discount_value) }}
-                            </span>
-                        </div>
-                        <div (click)="removeFromCart(item.product)" class="col-md-2 text-center"
-                            style="cursor: pointer">
-                            <i class="bi bi-trash"></i>
+                        <div class="col-6">
+                            <label class="text-muted">City</label>
+                            <select class="form-select form-select-sm" [(ngModel)]="selectedCityId"
+                                (change)="onCityChange()">
+                                <option *ngFor="let city of filteredCities" [value]="city.id">
+                                    {{city.name}}
+                                </option>
+                            </select>
                         </div>
                     </div>
-                </div>
-                <div class="mt-2 " style="background-color: #fbfbfb;">
-                    <div class="row ">
-                        <div class="offset-md-2  col-md-2 p-2">
-                            <p *ngIf="carts.length > 0" class="fw-bold  p-0 m-0" style="font-size: 13px;">
-                                {{calculateTotalKilo()}} Kg
-                            </p>
+                    <div class="mt-3">
+                        <label class="text-muted">Address</label>
+                        <textarea class="form-control" id="exampleFormControlTextarea1" rows="2"></textarea>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-6">
+                            <label class="text-muted">From</label>
+                            <input type="time" value="09:00" class="form-control form-control-sm">
                         </div>
-                        <div class="offset-md-3  col-md-3 p-2 ">
-                            <p *ngIf="carts.length > 0" class="fw-bold text-end p-0 m-0 " style="font-size: 13px;">
-                                Total &nbsp;&nbsp; {{ calculateTotal() }}
-                            </p>
+                        <div class="col-6">
+                            <label class="text-muted">To</label>
+                            <input type="time" value="17:00" class="form-control form-control-sm">
                         </div>
+                    </div>
+                    <div class="mt-3">
+                        <label class="text-muted">Note</label>
+                        <textarea class="form-control" id="exampleFormControlTextarea1" rows="2"></textarea>
+                    </div>
+
+                    <div class="mt-3">
+                        <label class="text-muted">Use Coupon</label>
+                        <select class="form-select form-select-sm">
+                            <option *ngFor="let item of attachedCouponList">
+
+                            </option>
+                        </select>
+                    </div>
+                    <div class="mt-3">
+                        <label class="text-muted">Payment</label>
+<div class="py-2">
+    <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" value="cod" name="paymentMethod" checked id="cod">
+        <label class="form-check-label text-muted" for="cod">Cash on Delivery</label>
+    </div>
+    <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" value="online" name="paymentMethod" id="op">
+        <label class="form-check-label text-muted" for="op">Online Payment</label>
+    </div>
+</div>
+                        
                     </div>
                 </div>
             </div>
+            <div class="col-md-6">
+                <div class="p-3 rounded" style="background-color: #fcfcfe;">
+                    <app-cart [onlyProductList]="true"></app-cart>
+                </div>
+
+                <div class="px-2 py-2 mt-2 rounded" style="background-color: #fcfcfe;">
+                    <div class="row mt-1">
+                        <div class="col-6 text-muted">Price</div>
+                        <div class="col-6 text-muted">
+                            <p *ngIf="carts.length > 0" class="fw-bold text-end p-0 m-0 " style="font-size: 13px;">
+                                &nbsp;&nbsp; {{ cartService.calculateTotal() }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-6 text-muted">Kg</div>
+                        <div class="col-6 text-muted">
+                            <p *ngIf="carts.length > 0" class="fw-bold text-end p-0 m-0 " style="font-size: 13px;">
+                                &nbsp;&nbsp; {{cartService.calculateTotalKilo()}} Kg
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-6 text-muted">Delliver Fees</div>
+                        <div class="col-6 text-muted text-end">
+                            {{location_fees + getKiloPrice()}}
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-6 text-muted">Discount ({{discountedObj.discount_percent}}%)</div>
+                        <div class="col-6 text-muted text-end">
+                            {{discountedObj.discount_price}}
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-7 text-muted">Coupon Reward Price </div>
+                        <div class="col-5 text-muted text-end">
+                            0
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-6 text-muted">Tax ({{taxPercent}} %)</div>
+                        <div class="col-6 text-muted text-end">
+                            {{ taxPercent / 100 * cartService.calculateTotal() }}
+                        </div>
+                    </div>
+                </div>
+                <button class="w-100 mt-3 primary-bg-color primary-text-color btn btn-sm btn-light">Place Order</button>
+
+            </div>
         </div>
     </div>
-    <div class="pt-4">
-        <app-footer></app-footer>
-    </div>
-    <!-- <app-button-nav-bar class="button-nav-bar-mobile"></app-button-nav-bar> -->
 </div>

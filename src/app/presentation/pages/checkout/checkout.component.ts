@@ -1,72 +1,90 @@
 import { Component } from '@angular/core';
+
 import { CartService } from 'src/app/services/cart.service';
+import { CommonServices } from 'src/app/services/common.service';
 @Component({
-  selector: 'app-checkout',
-  templateUrl: './checkout.component.html',
-  styleUrls: ['./checkout.component.css']
+    selector: 'app-checkout',
+    templateUrl: './checkout.component.html',
+    styleUrls: ['./checkout.component.css']
 })
 export class CheckoutComponent {
 
 
-  carts: any[] = [];
+    carts: any[] = [];
 
-  constructor(private cartService: CartService,) { }
+    regions: any[] = [];
+    cities: any[] = [];
+    couponList: any[] = [];
 
-  ngOnInit() {
-      this.cartService.currentCart.subscribe(cart => {
-          this.carts = cart;
-      });
-  }
+    kiloSettings: any[] = [];
 
-  removeFromCart(product: any) {
-      this.cartService.removeFromCart(product);
-  }
+    selectedRegionId: number | null = null;
+    selectedCityId: number | null = null;
+    filteredCities: any[] = [];
 
-  calculateTotal() {
-      return this.cartService.calculateTotal();
-  }
+    taxPercent: number = 0;
+    location_fees: number = 0;
+    discountedObj: any;
+    attachedCouponList : any[] = [];
 
-  calculateTotalKilo() {
-      return this.cartService.calculateTotalKilo();
-  }
 
-  increaseQty(item: any) {
-      if (item.product.cswofs == 1) {
-          item.quantity = (item.quantity || 1) + 1;
-          this.cartService.updateCart(this.carts);
-      } else if (item.product.cswofs == 0 && item.product.qty > item.quantity) {
-          item.quantity = (item.quantity || 1) + 1;
-          this.cartService.updateCart(this.carts);
-      } else {
-          alert("Out of stock")
-      }
-  }
+    constructor(public cartService: CartService, private services: CommonServices) { }
 
-  decreaseQty(item: any) {
-      if (item.quantity > 1) {
-          item.quantity -= 1;
-          this.cartService.updateCart(this.carts);
-      }
-  }
+    ngOnInit() {
+        this.cartService.currentCart.subscribe(cart => this.carts = cart);
+        this.services.getLocations().subscribe(
+            (response) => {
+                this.regions = response.data.regions;
+                this.cities = response.data.cities;
+            },
+            (error) => { }
+        );
+        this.services.getTax().subscribe(
+            (response) => {
+                this.taxPercent = response.data;
+            },
+            (error) => { }
+        );
+        this.services.getKiloSettings().subscribe(
+            (response) => {
+                this.kiloSettings = response.data;
+            },
+            (error) => { }
+        );
+        this.services.getAttachedCoupon(1).subscribe(
+            (response) => {
+                this.attachedCouponList = response.data;
+            },
+            (error) => { }
+        );
+        this.getDiscount();
+    }
 
-  getFinalPrice(basePrice: any, discountType: string, discountValue: any): string {
+    onRegionChange() {
+        this.filteredCities = this.cities.filter(city => city.region_id == this.selectedRegionId);
+        this.selectedCityId = null;
+    }
 
-      const price = parseFloat(basePrice);
+    onCityChange() {
+        this.location_fees = this.cities.find(city => city.id == this.selectedCityId)?.price || 0;
+    }
 
-      if (isNaN(price)) {
-          return '0.00';
-      }
+    getDiscount() {
+        this.services.getDiscountedAmount(this.cartService.calculateTotal()).subscribe(
+            (response) => {
+                this.discountedObj = response.data;
+            },
+            (error) => { }
+        );
+    }
 
-      let finalPrice = price;
+    getKiloPrice() {
+        const range = this.kiloSettings.find(range => this.cartService.calculateTotalKilo() >= range.from && this.cartService.calculateTotalKilo() <= range.to);
+        console.log(range);
+        return range ? range.price : 0;
+    }
 
-      const discount = parseFloat(discountValue);
-
-      if (discountType === 'percentage' && !isNaN(discount)) {
-          const discountAmount = (price * discount) / 100;
-          finalPrice = price - discountAmount;
-      } else if (discountType == "fixed" && !isNaN(discount)) {
-          finalPrice = price - discount;
-      }
-      return finalPrice.toFixed(2);
-  }
+    goPreviousPage() {
+        window.history.back();
+    }
 }

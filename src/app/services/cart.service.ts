@@ -5,13 +5,24 @@ import { BehaviorSubject } from 'rxjs';
     providedIn: 'root'
 })
 export class CartService {
-    private cart = new BehaviorSubject<any[]>([]);
+    private cart = new BehaviorSubject<any[]>(this.loadCartFromLocalStorage());
+    cart$ = this.cart.asObservable();
     currentCart = this.cart.asObservable();
 
-    constructor() { }
+    constructor() {
+        this.cart.next(this.loadCartFromLocalStorage());
+    }
+
+    private saveCartToLocalStorage(cart: any[]) {
+        localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    private loadCartFromLocalStorage(): any[] {
+        const cart = localStorage.getItem('cart');
+        return cart ? JSON.parse(cart) : [];
+    }
 
     addToCart(product: any) {
-        console.log(product);
         const currentCartValue = this.cart.getValue();
         const existingItem = currentCartValue.find(item => item.product.id === product.id);
         if (existingItem) {
@@ -20,20 +31,28 @@ export class CartService {
             currentCartValue.push({ product: product, quantity: 1 });
         }
         this.cart.next(currentCartValue);
+        this.saveCartToLocalStorage(currentCartValue);
+
     }
 
     removeFromCart(product: any) {
         const currentCartValue = this.cart.getValue();
         const updatedCart = currentCartValue.filter(item => item.product.id !== product.id);
         this.cart.next(updatedCart);
+        this.saveCartToLocalStorage(updatedCart);
+
     }
 
     updateCart(updatedCart: any[]) {
         this.cart.next(updatedCart);
+        this.saveCartToLocalStorage(updatedCart);
+
     }
 
     clearCart() {
         this.cart.next([]);
+        this.saveCartToLocalStorage([]);
+
     }
 
     calculateTotal() {

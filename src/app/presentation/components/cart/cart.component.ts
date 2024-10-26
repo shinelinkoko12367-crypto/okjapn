@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CartService } from 'src/app/services/cart.service';
 
@@ -10,6 +10,8 @@ import { CartService } from 'src/app/services/cart.service';
 })
 export class CartComponent implements OnInit {
     carts: any[] = [];
+
+    @Input() onlyProductList: boolean = false;
 
     constructor(private cartService: CartService, private router: Router,) { }
 

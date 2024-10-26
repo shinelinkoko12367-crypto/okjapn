@@ -22,6 +22,26 @@ export class CommonRepo {
         return this.http.get<any[]>(API_URL + 'tags');
     }
 
+    getLocations(): Observable<any[]> {
+        return this.http.get<any[]>(API_URL + 'locations');
+    }
+
+    getTax(): Observable<any[]> {
+        return this.http.get<any[]>(API_URL + 'tax');
+    }
+
+    getKiloSettings(): Observable<any[]> {
+        return this.http.get<any[]>(API_URL + 'kilo-settings');
+    }
+
+    getDiscountedAmount(price :number){
+        return this.http.get<any>(`${API_URL}discount?total_sale_price=${price}`);
+    }
+
+    getAttachedCoupon(c_id:number){
+        return this.http.get<any[]>(API_URL + 'get-attached-coupon/' + c_id);   
+    }
+
     getProductByTargetAndName(target: string, name: string): Observable<any[]> {
         if (target == 'tag') {
             return this.http.get<any[]>(API_URL + 'products/tag/' + name);

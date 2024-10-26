@@ -22,6 +22,26 @@ export class CommonServices {
         return this.repo.getTags();
     }
 
+    public getLocations(): Observable<any> {
+        return this.repo.getLocations();
+    }
+
+    public getTax(): Observable<any> {
+        return this.repo.getTax();
+    }
+
+    public getKiloSettings(): Observable<any> {
+        return this.repo.getKiloSettings();
+    }
+
+    public getAttachedCoupon(c_id:number): Observable<any> {
+        return this.repo.getAttachedCoupon(c_id);
+    }
+
+    getDiscountedAmount(price: number): Observable<any> {
+        return this.repo.getDiscountedAmount(price);
+    }
+
     getProductByTargetAndName(target: string, name: string): Observable<any> {
         return this.repo.getProductByTargetAndName(target, name);
     }

@@ -1,13 +1,45 @@
-.input-style {
-    width: 100%;
-    background-color: transparent;
-    border-top: 0;
-    border-left: 0;
-    border-right: 0;
-    border-bottom: 1px solid #4F8E87 ;
-    outline: none; 
+.form-group {
+    position: relative;
+
 }
 
-.input-text-color{
-    color: #458B88;
+.input-style {
+    width: 100%;
+    padding-top: 10px;
+    border-bottom: 1px solid #ced4da;
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+    background-color: transparent;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    color: red;
+}
+
+.input-style:focus {
+    border-color: #80bdff;
+}
+
+label {
+    position: absolute;
+    top: 10px;
+    left: 1px;
+    font-size: 16px;
+    color: #6c757d;
+    transition: all 0.2s;
+    pointer-events: none;
+}
+
+/* Label floating effect */
+.input-style:focus+label,
+.input-style:not(:placeholder-shown)+label {
+    top: -10px;
+    /* Move label up */
+    left: 1px;
+    /* Align with input */
+    font-size: 12px;
+    /* Smaller font size */
+    color: #495057;
+    /* Change label color when focused or filled */
 }

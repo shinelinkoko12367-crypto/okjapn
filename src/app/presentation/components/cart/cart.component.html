@@ -1,4 +1,4 @@
-<div class="modal" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1"
+<div *ngIf="!onlyProductList" class="modal" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1"
     style="z-index: 100000">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -28,14 +28,14 @@
                             <span class="btn btn-sm text-center mx-2">{{ item.quantity || 1 }}</span>
                             <button class="btn border py-0 btn-sm" (click)="increaseQty(item)">+</button>
                         </div>
-                        <div class="col-md-2  text-end">
+                        <div class="col-md-3  text-end">
                             <span class="fw-bold" style="font-size: 13px;">
                                 {{ getFinalPrice(item.quantity * item.product.base_price,
                                 item.product.discount.discount_type,
                                 item.product.discount.discount_value) }}
                             </span>
                         </div>
-                        <div (click)="removeFromCart(item.product)" class="col-md-2 text-center"
+                        <div (click)="removeFromCart(item.product)" class="col-md-1  text-center"
                             style="cursor: pointer">
                             <i class="bi bi-trash"></i>
                         </div>
@@ -48,9 +48,9 @@
                                 {{calculateTotalKilo()}} Kg
                             </p>
                         </div>
-                        <div class="offset-md-3  col-md-3 p-2 ">
+                        <div class="offset-md-3  col-md-4 p-2 ">
                             <p *ngIf="carts.length > 0" class="fw-bold text-end p-0 m-0 " style="font-size: 13px;">
-                                Total &nbsp;&nbsp; {{ calculateTotal() }}
+                                Total Price &nbsp;&nbsp; {{ calculateTotal() }}
                             </p>
                         </div>
                     </div>
@@ -58,8 +58,39 @@
 
             </div>
             <div class="modal-footer pt-1 pb-2">
-                <button routerLink="checkout" data-bs-dismiss="modal"
-                aria-label="Close" class="border rounded py-1 px-2 primary-bg-color text-danger">Proceed to checkout</button>
+                <button routerLink="checkout" data-bs-dismiss="modal" aria-label="Close"
+                    class="border rounded py-1 px-2 primary-bg-color text-danger">Proceed to checkout</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div *ngIf="onlyProductList">
+    <h6 *ngIf="carts.length === 0" class="text-center">Cart is empty <i class="bi bi-cart-x-fill"></i></h6>
+    <div *ngFor="let item of carts" class="mt-1" style="background-color: #fbfbfb;">
+        <div class="row align-items-center py-2">
+            <div class="col-md-2 text-center">
+                <img [src]="item.product.thumbnail" style="height: 70px;" class="img-fluid"
+                    [alt]="item.product.thumbnail">
+            </div>
+            <div class="col-md-4">
+                <h6 class="mb-0">{{item.product.name}}</h6>
+                <small class="text-muted"> {{item.quantity * item.product.unit.value}}
+                    {{item.product.unit.abbreviation}}</small>
+            </div>
+            <div class="col-md-2 d-flex align-items-center">
+                <button class="btn border py-0 btn-sm" (click)="decreaseQty(item)">-</button>
+                <span class="btn btn-sm text-center mx-2">{{ item.quantity || 1 }}</span>
+                <button class="btn border py-0 btn-sm" (click)="increaseQty(item)">+</button>
+            </div>
+            <div class="col-md-3  text-end">
+                <span class="fw-bold" style="font-size: 13px;">
+                    {{ getFinalPrice(item.quantity * item.product.base_price,
+                    item.product.discount.discount_type,
+                    item.product.discount.discount_value) }}
+                </span>
+            </div>
+            <div (click)="removeFromCart(item.product)" class="col-md-1 text-center" style="cursor: pointer">
+                <i class="bi bi-trash"></i>
             </div>
         </div>
     </div>

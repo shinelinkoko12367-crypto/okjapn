@@ -1,0 +1,8 @@
+{{URL}}/api/tax
+{{URL}}/api/kilo-settings
+{{URL}}/api/discount
+
+{{URL}}/api/get-attached-coupon/1
+{
+    "total_sale_price": 2000
+}
