@@ -6,3 +6,35 @@
 {
     "total_sale_price": 2000
 }
+
+
+
+{
+    "status": "success",
+    "message": "Login Success",
+    "data": {
+        "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiMTkyNDNjODRlODVlMDVhMDE5YWEzNjBlZWUwNzIxYjc4YzJlMDkwZDRmM2MxZDZhODRhYTAwZWI0YzIxOWViMzBlNWIwZDM5ZmRhOWUyZWQiLCJpYXQiOjE3MzAxMzY2NDQuMTg1MjY4LCJuYmYiOjE3MzAxMzY2NDQuMTg1MjcxLCJleHAiOjE3NjE2NzI2NDQuMTc3OTY0LCJzdWIiOiIxIiwic2NvcGVzIjpbXX0.cCqx1PRGSqCyy2wSvv_hUF4BULqjSPEcPOT66IppwKuTdNACCUNEPIjZSb68E0nbgE88Wf-7OEBeM4yfkYvXIUh62ZxP4jde95bIDgNXISHp5UswaN8JZKkpVrPkc4zZmfhWWprEAbNVNgVM2Vc1fFM6I5xHcGtA71571n4uV9oMRw4W3Ojyg-qkJUwKHBliazQ4tzSWTymeLmeQmUHmE1iqsl-ZpDI4Z3DkmOOq0sD2xP838EauIDmDYVBRlxX3LzS0szT0IzqZVmmnHRIpKVi6TGEXGnbaypElN2sD7YX6X4R2Q0XxRXjz3APU6uFSKiy6TS3dh4KsO6tesCJCjAV6URz7cAxWFgeiNXppaT1pMzCINQn2eqsQ3Vd9ji95s9dau2m8HQEhL4ZwxbMV9XBxOFcoqMb4p_lTlcccuwkN7_7mp8DVa9Tt0eARVnwu8y_N0Z5gc0mgLHdgoYphiiDGHLdqIFzs7C89KLQiyrrXOoKeoy-41FzJml3sM-ZzbhEDEx6zi4TcGQ7oyH_cXfr3xdEff-2tCuJJQsViMBpJAo__wLkG2ouNF3NNzrsgvA6POyngzo1UM9eTPFB5r4rXv6JbZGngwMUiHgfE4rtrhGK7QHbl_SCXZ8rDOVCSFOTt8fjUmnII5IzyAHKz4f8ldtYVZdAQASyamuYCgZQ",
+        "customer": {
+            "id": 1,
+            "uuid": "a69bcd46-e625-4f3d-9d54-34e6028ed467",
+            "first_name": "Spidey",
+            "last_name": "Shine",
+            "email": "spidey@gmail.com",
+            "phone": null,
+            "gender": "0",
+            "dob": "26-05-2000",
+            "city": null,
+            "post_code": "232323",
+            "address": "Aung Thekite",
+            "avator": null,
+            "member": "Welcome",
+            "point": 30
+        }
+    }
+}
+
+{
+    "identifier" : "spidey@gmail.com",
+    "password" : "sDFASDLFJAS",
+    "device_token" : "asdads"
+}

@@ -6,14 +6,14 @@ import { AppComponent } from './app.component';
 import { HomeComponent } from './presentation/pages/home/home.component';
 import { HeaderComponent } from './presentation/components/header/header.component';
 
-import { LoginComponent } from './presentation/pages/auth/login/login.component';
+
 import { RegisterComponent } from './presentation/pages/auth/register/register.component';
 import { TopBarComponent } from './presentation/components/top-bar/top-bar.component';
 import { CardComponent } from './presentation/components/card/card.component';
 import { ProductDetailComponent } from './presentation/pages/product-detail/product-detail.component';
 import { FooterComponent } from './presentation/components/footer/footer.component';
 import { ButtonNavBarComponent } from './presentation/components/button-nav-bar/button-nav-bar.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CardLoadingComponent } from './presentation/components/card-loading/card-loading.component';
 import { BannerComponent } from './presentation/components/banner/banner.component';
@@ -24,6 +24,13 @@ import { ProductListComponent } from './presentation/pages/product-list/product-
 import { CollectionComponent } from './presentation/components/collection/collection.component';
 import { CheckoutComponent } from './presentation/pages/checkout/checkout.component';
 
+import { LoginComponent } from './presentation/pages/auth/login/login.component';
+import { ShowMessageComponent } from './presentation/components/show-message/show-message.component';
+import { GlobalHeaderInterceptor } from './interceptors/global-header.interceptor';
+import { ErrorInterceptor } from './interceptors/http-error.interceptor';
+import { DatePipe } from '@angular/common';
+import { ProfileComponent } from './presentation/pages/profile/profile.component';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -31,6 +38,7 @@ import { CheckoutComponent } from './presentation/pages/checkout/checkout.compon
     HeaderComponent,
     BannerComponent,
     LoginComponent,
+    ShowMessageComponent,
     RegisterComponent,
     TopBarComponent,
     CardComponent,
@@ -43,7 +51,8 @@ import { CheckoutComponent } from './presentation/pages/checkout/checkout.compon
     ScrollableNavbarComponent,
     ProductListComponent,
     CollectionComponent,
-    CheckoutComponent
+    CheckoutComponent,
+    ProfileComponent
   ],
   imports: [
     BrowserModule,
@@ -52,7 +61,19 @@ import { CheckoutComponent } from './presentation/pages/checkout/checkout.compon
     FormsModule,
     ReactiveFormsModule,
   ],
-  providers: [],
+  providers: [
+    DatePipe,
+        {
+            provide: HTTP_INTERCEPTORS,
+            useClass: GlobalHeaderInterceptor,
+            multi: true,
+        },
+        {
+            provide: HTTP_INTERCEPTORS,
+            useClass: ErrorInterceptor,
+            multi: true,
+        },
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

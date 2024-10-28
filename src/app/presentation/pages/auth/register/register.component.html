@@ -4,133 +4,158 @@
             <div style="background-color: #EFF3F4;border-radius: 10px;" class="px-md-3 px-3">
                 <div class="px-md-5 pb-4">
                     <h4 class="text-center input-text-color py-4" style="font-weight: 600;">Register</h4>
-                    <div class="mt-3  input-text-color row">
-                        <div class="col-6">
-                            <div class="form-group">
-                                <div>
-                                    <input type="text" class="input-style" id="identifier" autofocus placeholder=" "
-                                        required>
-                                    <label for="identifier">First Name</label>
+                    <form [formGroup]="regForm" (ngSubmit)="login()">
+
+                        <div class="mt-3  input-text-color row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <div>
+                                        <input formControlName="fn" type="text" class="input-style" id="identifier"
+                                            autofocus placeholder=" " required>
+                                        <label for="identifier">First Name</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <div>
+                                        <input formControlName="ln" type="text" class="input-style" id="identifier"
+                                            placeholder=" " required>
+                                        <label for="identifier">Last Name</label>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-6">
+                        <div class="mt-4  input-text-color">
                             <div class="form-group">
                                 <div>
-                                    <input type="text" class="input-style" id="identifier" placeholder=" " required>
-                                    <label for="identifier">Last Name</label>
+                                    <input formControlName="email" type="text" class="input-style" id="identifier"
+                                        placeholder=" " required>
+                                    <label for="identifier">Email </label>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="mt-4  input-text-color">
-                        <div class="form-group">
-                            <div>
-                                <input type="text" class="input-style" id="identifier" placeholder=" " required>
-                                <label for="identifier">Email </label>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4  input-text-color">
-                        <div class="form-group">
-                            <div>
-                                <input type="text" class="input-style" id="identifier" placeholder=" " required>
-                                <label for="identifier">Phone </label>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4  input-text-color">
-                        <div class="form-group">
-                            <div>
-                                <input type="text" class="input-style" id="identifier" placeholder=" " required>
-                                <label for="identifier">Password </label>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4  input-text-color">
-                        <div class="form-group">
-                            <div>
-                                <input type="text" class="input-style" id="identifier" placeholder=" " required>
-                                <label for="identifier">Confrim Password </label>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4  input-text-color row">
-                        <div class="col-6">
+                        <div class="mt-4  input-text-color">
                             <div class="form-group">
                                 <div>
-                                    <input type="text" class="input-style" id="identifier" autofocus placeholder=" "
-                                        required>
-                                    <label for="identifier">Date of Birth</label>
+                                    <input formControlName="phone" type="text" class="input-style" id="identifier"
+                                        placeholder=" " required>
+                                    <label for="identifier">Phone </label>
+
                                 </div>
                             </div>
                         </div>
-                        <div class="col-6">
+                        <div class="mt-4  input-text-color">
                             <div class="form-group">
                                 <div>
-                                    <select class="input-style pb-2">
-                                        <option>Male</option>
-                                        <option>Female</option>
-                                    </select>
-                                    <label for="identifier">Gendger</label>
+                                    <input formControlName="password" type="text" class="input-style" id="identifier"
+                                        placeholder=" " required>
+                                    <label for="identifier">Password </label>
+                                    <div *ngIf="regForm.controls['password'].invalid && regForm.controls['password'].touched"
+                                        class="text-danger">
+                                        <small *ngIf="regForm.controls['password'].errors?.['required']">Password is
+                                            required.</small>
+                                        <small *ngIf="regForm.controls['password'].errors?.['minlength']">Password must
+                                            be at
+                                            least 6 characters.</small>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="mt-4  input-text-color row">
-                        <div class="col-6">
+                        <div class="mt-4  input-text-color">
                             <div class="form-group">
                                 <div>
-                                    <input type="text" class="input-style" id="identifier" autofocus placeholder=" "
-                                        required>
-                                    <label for="identifier">Postal Code</label>
+                                    <input formControlName="confirmPassword" type="text" class="input-style"
+                                        id="identifier" placeholder=" " required>
+                                    <label for="identifier">Confrim Password </label>
+                                    <small *ngIf="regForm.controls['confirmPassword'].errors?.['required']">
+                                        Confirm Password is required.
+                                    </small>
+                                    
+                                    <!-- Check for 'passwordMismatch' error from custom validator -->
+                                    <small *ngIf="regForm.hasError('passwordMismatch')">
+                                        Passwords do not match.
+                                    </small>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-6">
-                            <div class="form-group">
-                                <div>
-                                    <input type="text" class="input-style" id="identifier" autofocus placeholder=" "
-                                        required>
-                                    <label for="identifier">Prefecture</label>
+                        <div class="mt-4  input-text-color row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <div>
+                                        <input formControlName="dob" type="text" class="input-style" id="identifier"
+                                            autofocus placeholder=" " required>
+                                        <label for="identifier">Date of Birth</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <div>
+                                        <select formControlName="gendger" class="input-style pb-2">
+                                            <option>Male</option>
+                                            <option>Female</option>
+                                        </select>
+                                        <label for="identifier">Gendger</label>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="mt-4  input-text-color row">
-                        <div class="col-6">
-                            <div class="form-group">
-                                <div>
-                                    <input type="text" class="input-style" id="identifier" autofocus placeholder=" "
-                                        required>
-                                    <label for="identifier">City</label>
+                        <div class="mt-4  input-text-color row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <div>
+                                        <input formControlName="postal_code" type="text" class="input-style"
+                                            id="identifier" autofocus placeholder=" " required>
+                                        <label for="identifier">Postal Code</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <div>
+                                        <input formArrayName="prefecture" type="text" class="input-style"
+                                            id="identifier" autofocus placeholder=" " required>
+                                        <label for="identifier">Prefecture</label>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-6">
-                            <div class="form-group">
-                                <div>
-                                    <input type="text" class="input-style" id="identifier" autofocus placeholder=" "
-                                        required>
-                                    <label for="identifier">Address</label>
+                        <div class="mt-4  input-text-color row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <div>
+                                        <input formControlName="city" type="text" class="input-style" id="identifier"
+                                            autofocus placeholder=" " required>
+                                        <label for="identifier">City</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <div>
+                                        <input formControlName="address" type="text" class="input-style" id="identifier"
+                                            autofocus placeholder=" " required>
+                                        <label for="identifier">Address</label>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <br>
-                    <div class="px-3 mt-2">
-                        <button class="btn w-100 text-white font-weight-bold rounded-0"
-                            style="background-color: #f1c405;">
-                            Submit
-                        </button>
-                    </div>
-                    <br>
-                    <h6 class="text-center">
-                        <a routerLink="/login" class="input-text-color" style="text-decoration: none">
-                            Already have account ? &nbsp;
-                            Login
-                        </a>
-                    </h6>
+                        <br>
+                        <div class="px-3 mt-2">
+                            <button class="btn w-100 text-white font-weight-bold rounded-0" [disabled]="regForm.invalid"
+                                style="background-color: #f1c405;">
+                                Submit
+                            </button>
+                        </div>
+                        <br>
+                        <h6 class="text-center">
+                            <a routerLink="/login" class="input-text-color" style="text-decoration: none">
+                                Already have account ? &nbsp;
+                                Login
+                            </a>
+                        </h6>
+                    </form>
                 </div>
             </div>
         </div>

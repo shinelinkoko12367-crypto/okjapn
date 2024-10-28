@@ -1,0 +1,15 @@
+<div *ngIf="message" class="m-0 text-white w-100" [ngStyle]="{'background-color': message.bgColor || 'bg-danger'}"
+    style="z-index:1000000;position: fixed;">
+    <div class="text-info px-3 py-2 d-flex justify-content-between">
+        <div class="text-white">
+            <!-- <i *ngIf="message.icon && message.iconType" [class]="message.iconType" -->
+            <span class="text-white mr-2">
+                <i [ngClass]="message.icon"></i>
+            </span>
+            {{ message.text }}
+        </div>
+        <div>
+            <i class="bi bi-x-circle-fill text-white" (click)="clearMessage()"></i>
+        </div>
+    </div>
+</div>

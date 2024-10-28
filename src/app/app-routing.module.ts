@@ -6,6 +6,7 @@ import { CheckoutComponent } from './presentation/pages/checkout/checkout.compon
 import { HomeComponent } from './presentation/pages/home/home.component';
 import { ProductDetailComponent } from './presentation/pages/product-detail/product-detail.component';
 import { ProductListComponent } from './presentation/pages/product-list/product-list.component';
+import { ProfileComponent } from './presentation/pages/profile/profile.component';
 
 const routes: Routes = [
 	{
@@ -19,6 +20,10 @@ const routes: Routes = [
 	{
 		path: 'register',
 		component: RegisterComponent
+	},
+	{
+		path: 'profile',
+		component: ProfileComponent
 	},
 	{
 		path: 'product/:uid',

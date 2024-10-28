@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { AuthService } from 'src/app/services/auth.service';
 
 import { CartService } from 'src/app/services/cart.service';
 import { CommonServices } from 'src/app/services/common.service';
@@ -28,9 +30,14 @@ export class CheckoutComponent {
     attachedCouponList : any[] = [];
 
 
-    constructor(public cartService: CartService, private services: CommonServices) { }
+    constructor(public cartService: CartService, private services: CommonServices, private router : Router ,      private authService: AuthService,
+        ) { }
 
     ngOnInit() {
+        if (!this.authService.isLoggedIn()) {
+            this.router.navigate(['/login']);
+            return;
+        }
         this.cartService.currentCart.subscribe(cart => this.carts = cart);
         this.services.getLocations().subscribe(
             (response) => {
@@ -80,7 +87,6 @@ export class CheckoutComponent {
 
     getKiloPrice() {
         const range = this.kiloSettings.find(range => this.cartService.calculateTotalKilo() >= range.from && this.cartService.calculateTotalKilo() <= range.to);
-        console.log(range);
         return range ? range.price : 0;
     }
 
