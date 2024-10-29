@@ -1,113 +1,123 @@
 <div class="px-md-0  ">
-    <div class="row no-gutters mt-5  mx-0">
+    <div class="row no-gutters mx-0">
         <div class="col-md-6 offset-md-3 px-md-5 mb-5">
+            <br><br>
             <div style="background-color: #EFF3F4;border-radius: 10px;" class="px-md-3 px-3">
                 <div class="px-md-5 pb-4">
-                    <h4 class="text-center input-text-color py-4" style="font-weight: 600;">Register</h4>
+                    <h4 class="text-center  py-4" style="font-weight: 600;">Register</h4>
                     <form [formGroup]="regForm" (ngSubmit)="login()">
-
-                        <div class="mt-3  input-text-color row">
+                        <div class="mt-3   row">
                             <div class="col-6">
                                 <div class="form-group">
                                     <div>
-                                        <input formControlName="fn" type="text" class="input-style" id="identifier"
-                                            autofocus placeholder=" " required>
-                                        <label for="identifier">First Name</label>
+                                        <input formControlName="first_name" class="input-style" autofocus
+                                            placeholder=" ">
+                                        <label>First Name <small>*</small> </label>
+                                    </div>
+                                    <div *ngIf="regForm.controls['first_name'].invalid && regForm.controls['first_name'].touched"
+                                        class="error-color">
+                                        <small *ngIf="regForm.controls['first_name'].errors?.['required']">First Name is
+                                            required.</small>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="form-group">
                                     <div>
-                                        <input formControlName="ln" type="text" class="input-style" id="identifier"
-                                            placeholder=" " required>
-                                        <label for="identifier">Last Name</label>
+                                        <input formControlName="last_name" class="input-style" placeholder=" ">
+                                        <label for="identifier">Last Name <small>*</small></label>
+                                    </div>
+                                    <div *ngIf="regForm.controls['last_name'].invalid && regForm.controls['last_name'].touched"
+                                        class="error-color">
+                                        <small *ngIf="regForm.controls['last_name'].errors?.['required']">Last Name is
+                                            required.</small>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mt-4  input-text-color">
+                        <div class="mt-4  ">
                             <div class="form-group">
                                 <div>
-                                    <input formControlName="email" type="text" class="input-style" id="identifier"
-                                        placeholder=" " required>
-                                    <label for="identifier">Email </label>
+                                    <input formControlName="email" type="text" class="input-style" placeholder=" ">
+                                    <label>Email </label>
+                                    <div *ngIf="regForm.controls['email'].invalid && regForm.controls['email'].touched"
+                                        class="error-color">
+                                        <small *ngIf="regForm.controls['email'].errors?.['email']">Please enter a valid
+                                            email address.</small>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mt-4  input-text-color">
+                        <div class="mt-4  ">
                             <div class="form-group">
                                 <div>
-                                    <input formControlName="phone" type="text" class="input-style" id="identifier"
-                                        placeholder=" " required>
-                                    <label for="identifier">Phone </label>
-
+                                    <input formControlName="phone" type="tel" class="input-style" placeholder=" ">
+                                    <label>Phone </label>
+                                    <div *ngIf="regForm.controls['phone'].invalid && regForm.controls['phone'].touched"
+                                        class="error-color">
+                                        <small *ngIf="regForm.controls['phone'].errors?.['minlength']">Phone number must
+                                            be at least 6 characters.</small>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mt-4  input-text-color">
+                        <div class="mt-4  ">
                             <div class="form-group">
                                 <div>
-                                    <input formControlName="password" type="text" class="input-style" id="identifier"
-                                        placeholder=" " required>
-                                    <label for="identifier">Password </label>
+                                    <input formControlName="password" type="password" class="input-style"
+                                        placeholder=" ">
+                                    <label>Password <small>*</small> </label>
                                     <div *ngIf="regForm.controls['password'].invalid && regForm.controls['password'].touched"
                                         class="text-danger">
                                         <small *ngIf="regForm.controls['password'].errors?.['required']">Password is
                                             required.</small>
                                         <small *ngIf="regForm.controls['password'].errors?.['minlength']">Password must
                                             be at
-                                            least 6 characters.</small>
+                                            least 8 characters.</small>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mt-4  input-text-color">
+                        <div class="mt-4  ">
                             <div class="form-group">
                                 <div>
-                                    <input formControlName="confirmPassword" type="text" class="input-style"
-                                        id="identifier" placeholder=" " required>
-                                    <label for="identifier">Confrim Password </label>
-                                    <small *ngIf="regForm.controls['confirmPassword'].errors?.['required']">
-                                        Confirm Password is required.
-                                    </small>
-                                    
-                                    <!-- Check for 'passwordMismatch' error from custom validator -->
+                                    <input formControlName="password_confirmation" type="password" class="input-style"
+                                        placeholder=" ">
+                                    <label>Confrim Password <small>*</small> </label>
                                     <small *ngIf="regForm.hasError('passwordMismatch')">
                                         Passwords do not match.
                                     </small>
                                 </div>
                             </div>
                         </div>
-                        <div class="mt-4  input-text-color row">
+                        <div class="mt-4   row">
                             <div class="col-6">
                                 <div class="form-group">
                                     <div>
-                                        <input formControlName="dob" type="text" class="input-style" id="identifier"
-                                            autofocus placeholder=" " required>
-                                        <label for="identifier">Date of Birth</label>
+                                        <input formControlName="dob" type="date" class="input-style " placeholder=" ">
+                                        <label>Date of Birth</label>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="form-group">
                                     <div>
-                                        <select formControlName="gendger" class="input-style pb-2">
-                                            <option>Male</option>
-                                            <option>Female</option>
+                                        <select formControlName="gender" class="input-style pb-2 ">
+                                            <option value="1">Male</option>
+                                            <option value="0">Female</option>
                                         </select>
-                                        <label for="identifier">Gendger</label>
+                                        <label>Gendger</label>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mt-4  input-text-color row">
+                        <div class="mt-4   row">
                             <div class="col-6">
                                 <div class="form-group">
                                     <div>
-                                        <input formControlName="postal_code" type="text" class="input-style"
-                                            id="identifier" autofocus placeholder=" " required>
-                                        <label for="identifier">Postal Code</label>
+                                        <input formControlName="post_code" type="text" class="input-style"
+                                            placeholder=" ">
+                                        <label>Postal Code<small>*</small></label>
                                     </div>
                                 </div>
                             </div>
@@ -115,42 +125,44 @@
                                 <div class="form-group">
                                     <div>
                                         <input formArrayName="prefecture" type="text" class="input-style"
-                                            id="identifier" autofocus placeholder=" " required>
-                                        <label for="identifier">Prefecture</label>
+                                            placeholder=" ">
+                                        <label>Prefecture</label>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mt-4  input-text-color row">
+                        <div class="mt-4   row">
                             <div class="col-6">
                                 <div class="form-group">
                                     <div>
-                                        <input formControlName="city" type="text" class="input-style" id="identifier"
-                                            autofocus placeholder=" " required>
-                                        <label for="identifier">City</label>
+                                        <input formControlName="city" type="text" class="input-style" placeholder=" ">
+                                        <label>City</label>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="form-group">
                                     <div>
-                                        <input formControlName="address" type="text" class="input-style" id="identifier"
-                                            autofocus placeholder=" " required>
-                                        <label for="identifier">Address</label>
+                                        <input formControlName="address" type="text" class="input-style"
+                                            placeholder=" ">
+                                        <label>Address</label>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <br>
-                        <div class="px-3 mt-2">
-                            <button class="btn w-100 text-white font-weight-bold rounded-0" [disabled]="regForm.invalid"
-                                style="background-color: #f1c405;">
+                        <div class="px-3 mt-2 text-center">
+                            <button *ngIf="!postLoading" class="btn w-100 text-white font-weight-bold rounded"
+                                [disabled]="regForm.invalid" style="background-color: #f1c405;">
                                 Submit
                             </button>
+                            <div *ngIf="postLoading" class="spinner-border text-warning" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
                         </div>
                         <br>
                         <h6 class="text-center">
-                            <a routerLink="/login" class="input-text-color" style="text-decoration: none">
+                            <a routerLink="/login" class="text-muted" style="text-decoration: none">
                                 Already have account ? &nbsp;
                                 Login
                             </a>

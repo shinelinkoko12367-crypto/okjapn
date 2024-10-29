@@ -22,38 +22,39 @@ export class RegisterComponent {
         private router: Router
     ) {
         this.regForm = this.formBuilder.group({
-            fn: ['', [Validators.required]],
-            ln: ['', [Validators.required]],
-            email: ['', [Validators.required]],
-            phone: ['', [Validators.required]],
-            password: ['', [Validators.required, Validators.minLength(6)]],
-            confirmPassword: ['', Validators.required],
-            dob : ['', [Validators.required]],
-            gendger : ['', [Validators.required]],
-            postal_code : ['', [Validators.required]],
-            prefecture: ['', [Validators.required]],
-            city: ['', [Validators.required]],
-            address : ['', [Validators.required]],
+            first_name: ['', [Validators.required]],
+            last_name: ['', [Validators.required]],
+            email: ['', [Validators.email]],
+            phone: ['', [Validators.minLength(6)]],
+            password: ['', [Validators.required, Validators.minLength(8)]],
+            password_confirmation: ['', Validators.required],
+            dob: ['', []],
+            gender: ['1', []],
+            post_code: ['', []],
+            prefecture: ['', []],
+            city: ['', []],
+            address: ['', []],
             device_token: ['']
         },
-            { validators: confirmPasswordValidator('password', 'confirmPassword') }
+            { validators: confirmPasswordValidator('password', 'password_confirmation') }
         );
     }
     ngOnInit() {
-        // if (this.authService.isLoggedIn()) {
-        //     this.router.navigate(['/profile']);
-        //     return;
-        // }
+        if (this.authService.isLoggedIn()) {
+            this.router.navigate(['/profile']);
+            return;
+        }
     }
 
     login(): void {
         this.postLoading = true;
-        const { identifier, password, device_token } = this.regForm.value;
-        this.authService.login(identifier, password, device_token).subscribe(
+        const { first_name, last_name, email, phone, password, password_confirmation, dob, gender, post_code, prefecture, city, address, device_token } = this.regForm.value;
+        const input = { first_name, last_name, email, phone, password, password_confirmation, dob, gender, post_code, prefecture, city, address, device_token };
+        this.authService.register(input).subscribe(
             response => {
-                this.messageService.setMessage('Login Success', SuccessBGColor, SuccessIcon);
+                this.messageService.setMessage('Register Success', SuccessBGColor, SuccessIcon);
                 this.postLoading = false;
-                this.router.navigate(['/']);
+                this.router.navigate(['/profile']);
             },
             error => {
                 this.postLoading = false;

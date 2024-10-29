@@ -10,9 +10,9 @@
         <div *ngFor="let banner of banners; let i = index" class="carousel-item" [ngClass]="{'active': i === 0}">
             <a [href]="banner.link" target="_blank">
                 <img [src]="banner.image" class="d-block w-100 border rounded">
-                <div *ngIf="banner.title != null" class="carousel-caption d-none d-md-block  p-0">
+                <!-- <div *ngIf="banner.title != null" class="carousel-caption d-none d-md-block  p-0">
                     <h5 class="text-white p-1 rounded" style="background-color: rgba(0,0,0,0.4);">{{banner.title}}</h5>
-                </div>
+                </div> -->
             </a>
         </div>
     </div>

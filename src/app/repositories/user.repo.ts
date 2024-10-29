@@ -27,6 +27,21 @@ export class UserRepository {
         );
     }
 
+    register(input: Object): Observable<any> {
+        return this.http.post<any>(`${API_URL}user/auth/register`, input).pipe(
+            tap(response => {
+                if (response && response.data.token) {
+                    localStorage.setItem('profile', JSON.stringify(response.data.customer));
+                    localStorage.setItem('token', response.data.token);
+                }
+            }),
+            catchError(error => {
+                console.error('Login failed:', error);
+                return throwError(error);
+            })
+        );
+    }
+
     getUserById(userId: string): Observable<any> {
         return this.http.get<any>(`${API_URL}${userId}`).pipe(
             catchError(error => {

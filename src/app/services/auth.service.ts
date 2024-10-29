@@ -13,6 +13,11 @@ export class AuthService {
     login(identifier: string, password: string, device_token: string): Observable<any> {
         return this.userRepository.login(identifier, password, device_token);
     }
+    
+    
+    register(input : Object): Observable<any> {
+        return this.userRepository.register(input);
+    }
 
     logout(): void {
         localStorage.removeItem('authToken');
