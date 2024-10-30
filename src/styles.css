@@ -36,3 +36,27 @@ body {
     background-color: white;
 }
 
+
+@media only screen and (min-width: 768px) {
+    .hide-on-md {
+        display: none;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .hide-on-sm {
+        display: none;
+    }
+}
+
+@media only screen and (min-width: 600px) {
+    .hide_on_pc {
+        display: none;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .hide_on_moblie {
+        display: none;
+    }
+}

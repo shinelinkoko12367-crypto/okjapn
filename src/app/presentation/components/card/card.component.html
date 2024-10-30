@@ -46,11 +46,11 @@
                 </div>
                 <button *ngIf="product.cswofs == 1 || product.qty >= 1" (click)="addProductToCart(product)"
                     style="font-size: 12px;"
-                    class=" w-100 mt-2 border rounded primary-bg-color py-1 primary-text-color">
+                    class=" w-100 mt-2 border rounded-1  py-1 primary-text-color">
                     <i class="bi bi-cart-plus-fill"></i> Add to cart
                 </button>
                 <button *ngIf="product.cswofs == 0 && product.qty < 1 " style="font-size: 12px;"
-                    class=" w-100 mt-2 border rounded primary-bg-color py-1 primary-text-color">
+                    class=" w-100 mt-2 border rounded-1 bg-info py-1 primary-text-color">
                     <i class="bi bi-cart-plus-fill"></i> Add to cart
                 </button>
             </div>

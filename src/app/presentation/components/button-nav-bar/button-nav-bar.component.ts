@@ -10,22 +10,22 @@ export class ButtonNavBarComponent {
 		{
 			display : "Home",
 			route : "/",
-			icon : ""
+			icon : "bi bi-house-door-fill"
 		},
 		{
 			display : "Category",
 			route : "/favourite",
-			icon : ""
+			icon : "bi bi-list-check"
 		},
 		{
-			display : "Order",
+			display : "Cart",
 			route : "/order",
-			icon : ""
+			icon : "bi bi-cart2"
 		},
 		{
 			display : "Profile",
 			route : "/Profile",
-			icon : ""
+			icon : "bi bi-person"
 		}
 	];
 

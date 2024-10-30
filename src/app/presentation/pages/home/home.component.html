@@ -1,12 +1,12 @@
 <div  style="position: relative;">
     <app-top-bar></app-top-bar> 
-    <div style="height: 37px;"></div>
-    <div class="pt-2">
+    <div style="height: 47px;" class="hide-on-sm"></div>
+    <div>
         <!-- <app-header class="header-desktop"></app-header> -->
         <app-scrollable-navbar></app-scrollable-navbar>
     </div>
     <div class="row no-gutters bg-white px-md-5 m-0 p-0 pt-4">
-        <div class="col-md-4 p-2  rounded" style="background-color: #fcfcfe;">
+        <div class="col-md-4 p-2  hide-on-sm rounded" style="background-color: #fcfcfe;">
             <app-category></app-category>
         </div>
         <div class="col-md-8">
@@ -28,5 +28,5 @@
     <div class="pt-4">
         <app-footer></app-footer>
     </div>
-    <app-button-nav-bar class="button-nav-bar-mobile"></app-button-nav-bar>
+    <app-button-nav-bar class="hide-on-md"></app-button-nav-bar>
 </div>
