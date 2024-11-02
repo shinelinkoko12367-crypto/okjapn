@@ -1,5 +1,5 @@
-<div class="fixed-top primary-bg-color hide-on-sm">
-    <nav class="navbar navbar-expand-sm   w-100 py-1 ">
+<div class="fixed-top primary-bg-color hide-on-sm d-none">
+    <nav class="navbar navbar-expand-sm   w-100 py-3 ">
         <div class="container-fluid px-md-5 px-3 w-100 " style="z-index: 10000">
             <a class="navbar-brand primary-text-color " href="#">OK Store</a>
             <button class="navbar-toggler btn btn-sm" data-bs-toggle="collapse"
@@ -8,9 +8,9 @@
             </button>
             <div class="collapse  navbar-collapse  " id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto ">
-                    <!-- <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Home</a>
-                    </li>  -->
+                    <li class="nav-item">
+                        <input class="me-2 search-style " type="search" placeholder="&nbsp; Search">
+                    </li>
                 </ul>
                 <div class="d-md-flex  px-2 mb-md-0 mb-3 mt-md-0 mt-3 align-items-center" style="gap: 10px;">
                     <div>
@@ -21,8 +21,9 @@
                     <div class="d-flex justify-content-around   mt-md-0 mt-3 pr-3 " style="gap: 15px;width: 140px;">
                         <div data-bs-target="#exampleModalToggle" data-bs-toggle="modal" class="pl-3 position-relative"
                             style="cursor:pointer;font-size:20px;">
-                            <i class="bi bi-cart3"></i> 
-                            <span class="broder text-white" style="text-align: center; border-radius:50%;width: 23px; position: absolute;top:-8px;font-size:13px">{{carts.length}}</span>
+                            <i class="bi bi-cart3"></i>
+                            <span class="broder text-white"
+                                style="text-align: center; border-radius:50%;width: 23px; position: absolute;top:-8px;font-size:13px">{{carts.length}}</span>
                         </div>
                         <div routerLink="profile" style="cursor:pointer;font-size:20px;">
                             <i class="bi bi-person-circle"></i>
@@ -39,6 +40,35 @@
         </div>
     </nav>
 </div>
+
+<div class="fixed-top primary-bg-color  hide-on-sm ">
+    <div class="container-fluid px-md-5 px-3 w-100 py-4">
+        <div class="row">
+            <div class="col-md-3">
+                <a class="navbar-brand primary-text-color text-white  " href="#">
+                    <h3>OK Store</h3>
+                </a>
+            </div>
+            <div class="col-md-6" style="position: relative;">
+                <input class="search-style border-0" type="search" placeholder="&nbsp; Search in Shop">
+                <div class="rounded-end "
+                    style="position: absolute;top:0;right:10px;height:40px;width: 40px;background-color:#ffe1d2">
+                    <i class="bi bi-search mt-2" style="position: absolute;top:4px;left:12px"></i>
+                </div>
+            </div>
+            <div class="col-md-3  d-flex justify-content-around">
+                <div data-bs-target="#exampleModalToggle" data-bs-toggle="modal" class="pl-3 position-relative text-white "
+                    style="cursor:pointer;font-size:20px;">
+                    <i class="bi bi-cart3 fs-3"></i>
+                    <span class="broder text-white"
+                        style="text-align: center; border-radius:50%;width: 23px; position: absolute;top:-8px;font-size:13px">{{carts.length}}</span>
+                </div>
+                <img  src="assets/imgs/10422e3e-a46a-47a9-86db-6b47eeb6ad9a.png" style="height: 45px;width: 188px;" />
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="bg-white hide-on-md fixed-top">
     <div class="mx-1 p-1 d-flex" style="gap: 10px;">
         <input type="search" class="form-control form-control-sm rounded">
