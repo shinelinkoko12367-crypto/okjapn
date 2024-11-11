@@ -14,6 +14,9 @@ import { confirmPasswordValidator } from 'src/app/helper/confirm-password.valida
 export class RegisterComponent {
     regForm: FormGroup;
     postLoading: boolean = false;
+    passwordVisible = false;
+    confirmPasswordVisible = false;
+  
 
     constructor(
         private formBuilder: FormBuilder,
@@ -61,4 +64,11 @@ export class RegisterComponent {
             }
         );
     }
+    togglePasswordVisibility(): void {
+        this.passwordVisible = !this.passwordVisible;
+      }
+    
+      toggleConfirmPasswordVisibility(): void {
+        this.confirmPasswordVisible = !this.confirmPasswordVisible;
+      }
 }

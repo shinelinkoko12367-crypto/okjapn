@@ -13,6 +13,7 @@ import { MessageService } from 'src/app/services/message.service';
 export class LoginComponent {
     loginForm: FormGroup;
     postLoading: boolean = false;
+    passwordVisible = false;
 
     constructor(
         private formBuilder: FormBuilder,
@@ -28,8 +29,8 @@ export class LoginComponent {
     }
     ngOnInit() {
         if (this.authService.isLoggedIn()) {
-            this.router.navigate(['/profile']);
-            return;
+            // this.router.navigate(['/profile']);
+            // return;
         }
     }
 
@@ -47,4 +48,7 @@ export class LoginComponent {
             }
         );
     }
+    togglePasswordVisibility(): void {
+        this.passwordVisible = !this.passwordVisible;
+      }
 }

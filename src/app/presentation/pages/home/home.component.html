@@ -5,14 +5,12 @@
         <!-- <app-header class="header-desktop"></app-header> -->
         <app-scrollable-navbar></app-scrollable-navbar>
     </div>
-    <div class="row no-gutters bg-white px-md-5 m-0 p-0 pt-4">
-        <div class="col-md-4 p-2  hide-on-sm rounded" style="background-color: #fcfcfe;">
-            <app-category></app-category>
-        </div>
-        <div class="col-md-8">
+    <div class="row no-gutters bg-white  m-0 p-0 pt-4">
+        <div class="col-md-10 offset-md-1">
             <app-banner></app-banner>
         </div>
     </div>
+    <app-category></app-category>
     <div *ngIf="!fetchLoading" class="bg-white  w-100 pt-3 m-0 p-0">
         <div *ngFor="let collection of collections" class="pt-3  mt-2">
             <app-collection [name]="collection.name" [products]="collection.products"></app-collection>

@@ -63,9 +63,9 @@
                         </div>
                         <div class="mt-4  ">
                             <div class="form-group">
-                                <div>
-                                    <input formControlName="password" type="password" class="input-style"
-                                        placeholder=" ">
+                                <div class="position:relative">
+                                    <input formControlName="password" [type]="passwordVisible ? 'text' : 'password'"
+                                        class="input-style" placeholder=" ">
                                     <label>Password <small>*</small> </label>
                                     <div *ngIf="regForm.controls['password'].invalid && regForm.controls['password'].touched"
                                         class="text-danger">
@@ -75,18 +75,30 @@
                                             be at
                                             least 8 characters.</small>
                                     </div>
+                                    <span style="position: absolute;top:10px;right: 0px;" (click)="togglePasswordVisibility()" *ngIf="!passwordVisible">
+                                        <i class="bi bi-eye-fill"></i>
+                                    </span>
+                                    <span style="position: absolute;top:10px;right: 0px;" (click)="togglePasswordVisibility()" *ngIf="passwordVisible">
+                                        <i class="bi bi-eye-slash-fill"></i>
+                                    </span>
                                 </div>
                             </div>
                         </div>
                         <div class="mt-4  ">
                             <div class="form-group">
-                                <div>
-                                    <input formControlName="password_confirmation" type="password" class="input-style"
+                                <div class="position:relative">
+                                    <input formControlName="password_confirmation" [type]="confirmPasswordVisible ? 'text' : 'password'" class="input-style"
                                         placeholder=" ">
                                     <label>Confrim Password <small>*</small> </label>
                                     <small *ngIf="regForm.hasError('passwordMismatch')">
                                         Passwords do not match.
                                     </small>
+                                    <span style="position: absolute;top:10px;right: 0px;" (click)="toggleConfirmPasswordVisibility()" *ngIf="!confirmPasswordVisible">
+                                        <i class="bi bi-eye-fill"></i>
+                                    </span>
+                                    <span style="position: absolute;top:10px;right: 0px;" (click)="toggleConfirmPasswordVisibility()" *ngIf="confirmPasswordVisible">
+                                        <i class="bi bi-eye-slash-fill"></i>
+                                    </span>
                                 </div>
                             </div>
                         </div>
