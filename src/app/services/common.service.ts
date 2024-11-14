@@ -46,4 +46,11 @@ export class CommonServices {
         return this.repo.getProductByTargetAndName(target, name);
     }
 
+    orderNow(data : any): Observable<any> {
+        return this.repo.orderNow(data)
+    }
+    getPaymentLists(): Observable<any> {
+        return this.repo.getPaymentLists();
+    }
+
 }

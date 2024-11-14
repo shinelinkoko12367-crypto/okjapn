@@ -3,13 +3,19 @@
         <i class="bi bi-arrow-left" style="cursor:pointer"></i>
         &nbsp; CheckOut
     </div>
-    <div class="mx-md-5 mx-3 mt-4">
+    <div class="mx-md-5 mx-3 mt-4 pb-5">
         <div class="row m-0 p-0  rounded">
+            <div class="text-center">
+                <div *ngIf="isLoading" class="spinner-border text-warning" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+
             <div class="col-md-6">
                 <div class="p-3 rounded" style="background-color: #fcfcfe;">
                     <div class="row">
                         <div class="col-6">
-                            <label class="text-muted">Region</label>
+                            <label class="text-muted">Region </label>
                             <select class="form-select form-select-sm" [(ngModel)]="selectedRegionId"
                                 (change)="onRegionChange()">
                                 <option [value]="item.id" *ngFor="let item of regions">
@@ -29,28 +35,33 @@
                     </div>
                     <div class="mt-3">
                         <label class="text-muted">Address</label>
-                        <textarea class="form-control" id="exampleFormControlTextarea1" rows="2"></textarea>
+                        <textarea [(ngModel)]="address" class="form-control" id="exampleFormControlTextarea1"
+                            rows="2"></textarea>
                     </div>
                     <div class="row mt-3">
                         <div class="col-6">
                             <label class="text-muted">From</label>
-                            <input type="time" value="09:00" class="form-control form-control-sm">
+                            <input [(ngModel)]="time_from" type="time" value="09:00"
+                                class="form-control form-control-sm">
                         </div>
                         <div class="col-6">
                             <label class="text-muted">To</label>
-                            <input type="time" value="17:00" class="form-control form-control-sm">
+                            <input [(ngModel)]="time_to" type="time" value="17:00" class="form-control form-control-sm">
                         </div>
                     </div>
                     <div class="mt-3">
                         <label class="text-muted">Note</label>
-                        <textarea class="form-control" id="exampleFormControlTextarea1" rows="2"></textarea>
+                        <textarea [(ngModel)]="note" class="form-control" id="exampleFormControlTextarea1"
+                            rows="2"></textarea>
                     </div>
 
-                    <div class="mt-3">
+                    <div class="mt-3" *ngIf="attachedCouponList.length > 0">
                         <label class="text-muted">Use Coupon</label>
-                        <select class="form-select form-select-sm">
-                            <option *ngFor="let item of attachedCouponList">
-
+                        <select class="form-select form-select-sm" [(ngModel)]="selectedCouponId"
+                            (ngModelChange)="onCouponSelected()">
+                            <option>Select a coupon</option>
+                            <option *ngFor="let item of attachedCouponList" [value]="item.coupon.id">
+                                {{item.coupon.code}} ({{item.coupon.discount_value}}) off
                             </option>
                         </select>
                     </div>
@@ -85,15 +96,18 @@
                         </div>
                     </div>
                     <div class="row mt-1">
-                        <div class="col-6 text-muted">Discount ({{discountedObj.discount_percent}}%)</div>
+                        <div class="col-6 text-muted">Discount ({{discountedObj?.discount_percent}}%)</div>
                         <div class="col-6 text-muted text-end">
-                            {{discountedObj.discount_price}}
+                            {{discountedObj?.discount_price}}
                         </div>
                     </div>
-                    <div class="row mt-1">
-                        <div class="col-7 text-muted">Coupon Reward Price </div>
+                    <div class="row mt-1" *ngIf="selectedCoupon">
+                        <div class="col-7 text-muted">
+                            Coupon
+                            ({{selectedCoupon?.coupon.code}})
+                        </div>
                         <div class="col-5 text-muted text-end">
-                            0
+                            {{selectedCoupon?.coupon.discount_value}}
                         </div>
                     </div>
                     <div class="row mt-1">
@@ -102,9 +116,20 @@
                             {{ taxPercent / 100 * cartService.calculateTotal() }}
                         </div>
                     </div>
+                    <div class="row mt-1">
+                        <div class="col-6 text-muted">Grand Total</div>
+                        <div class="col-6 text-muted text-end">
+                            {{calculateGrandTotal() + location_fees + getKiloPrice()}}
+                        </div>
+                    </div>
                 </div>
-                <button class="w-100 mt-3 primary-bg-color primary-text-color btn btn-sm btn-light">Place Order</button>
-
+                <button (click)="orderNow()" [disabled]="postLoadingStatus"
+                    class="w-100 mt-3 border primary-bg-color primary-text-color btn btn-sm btn-light">
+                    <div *ngIf="postLoadingStatus" class="spinner-border text-secondary" role="status" style="height: 20px;width: 20px;">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    Place Order
+                </button>
             </div>
         </div>
     </div>

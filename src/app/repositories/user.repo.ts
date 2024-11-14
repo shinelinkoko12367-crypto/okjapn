@@ -59,4 +59,8 @@ export class UserRepository {
             })
         );
     }
+
+    getProfile(): Observable<any> {
+        return this.http.get<any>(`${API_URL}user/profile`);
+    }
 }

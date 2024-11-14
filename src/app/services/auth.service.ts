@@ -13,14 +13,15 @@ export class AuthService {
     login(identifier: string, password: string, device_token: string): Observable<any> {
         return this.userRepository.login(identifier, password, device_token);
     }
-    
-    
-    register(input : Object): Observable<any> {
+
+
+    register(input: Object): Observable<any> {
         return this.userRepository.register(input);
     }
 
     logout(): void {
-        localStorage.removeItem('authToken');
+        localStorage.removeItem('token');
+        localStorage.removeItem('profile');
     }
 
     isLoggedIn(): boolean {
@@ -29,5 +30,14 @@ export class AuthService {
 
     getUserDetails(userId: string): Observable<any> {
         return this.userRepository.getUserById(userId);
+    }
+
+    getUserFromLocalStorage(): any {
+        const profile = localStorage.getItem('profile');
+        return profile ? JSON.parse(profile) : null;
+    }
+
+    getProfile(): Observable<any> {
+        return this.userRepository.getProfile();
     }
 }

@@ -34,12 +34,12 @@ export class CommonRepo {
         return this.http.get<any[]>(API_URL + 'kilo-settings');
     }
 
-    getDiscountedAmount(price :number){
+    getDiscountedAmount(price: number) {
         return this.http.get<any>(`${API_URL}discount?total_sale_price=${price}`);
     }
 
-    getAttachedCoupon(c_id:number){
-        return this.http.get<any[]>(API_URL + 'get-attached-coupon/' + c_id);   
+    getAttachedCoupon(c_id: number) {
+        return this.http.get<any[]>(API_URL + 'get-attached-coupon/' + c_id);
     }
 
     getProductByTargetAndName(target: string, name: string): Observable<any[]> {
@@ -50,5 +50,13 @@ export class CommonRepo {
             return this.http.get<any[]>(API_URL + 'collections/' + name);
         }
         return this.http.get<any[]>(API_URL + 'products/category/' + name);
+    }
+
+    orderNow(data: any) {
+        return this.http.post<any[]>(API_URL + 'orders', data);
+    }
+
+    getPaymentLists() {
+        return this.http.get<any[]>(API_URL + 'payments/methods');
     }
 }

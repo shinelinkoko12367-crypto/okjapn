@@ -4,6 +4,7 @@ import { LoginComponent } from './presentation/pages/auth/login/login.component'
 import { RegisterComponent } from './presentation/pages/auth/register/register.component';
 import { CheckoutComponent } from './presentation/pages/checkout/checkout.component';
 import { HomeComponent } from './presentation/pages/home/home.component';
+import { PaymentComponent } from './presentation/pages/payment/payment.component';
 import { ProductDetailComponent } from './presentation/pages/product-detail/product-detail.component';
 import { ProductListComponent } from './presentation/pages/product-list/product-list.component';
 import { ProfileComponent } from './presentation/pages/profile/profile.component';
@@ -36,6 +37,10 @@ const routes: Routes = [
 	{
 		path: 'checkout',
 		component: CheckoutComponent
+	},
+	{
+		path: 'payment',
+		component: PaymentComponent
 	},
 	
 ];

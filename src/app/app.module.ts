@@ -30,6 +30,8 @@ import { GlobalHeaderInterceptor } from './interceptors/global-header.intercepto
 import { ErrorInterceptor } from './interceptors/http-error.interceptor';
 import { DatePipe } from '@angular/common';
 import { ProfileComponent } from './presentation/pages/profile/profile.component';
+import { PaymentComponent } from './presentation/pages/payment/payment.component';
+import { StoreModule } from '@ngrx/store';
 
 @NgModule({
   declarations: [
@@ -52,7 +54,8 @@ import { ProfileComponent } from './presentation/pages/profile/profile.component
     ProductListComponent,
     CollectionComponent,
     CheckoutComponent,
-    ProfileComponent
+    ProfileComponent,
+    PaymentComponent
   ],
   imports: [
     BrowserModule,
@@ -60,6 +63,7 @@ import { ProfileComponent } from './presentation/pages/profile/profile.component
     HttpClientModule,
     FormsModule,
     ReactiveFormsModule,
+    StoreModule.forRoot({}, {}),
   ],
   providers: [
     DatePipe,

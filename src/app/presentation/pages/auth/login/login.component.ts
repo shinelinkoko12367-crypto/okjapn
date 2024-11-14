@@ -29,8 +29,8 @@ export class LoginComponent {
     }
     ngOnInit() {
         if (this.authService.isLoggedIn()) {
-            // this.router.navigate(['/profile']);
-            // return;
+            this.router.navigate(['/profile']);
+            return;
         }
     }
 

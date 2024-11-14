@@ -1,9 +1,22 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { forkJoin } from 'rxjs';
+import { FailBGColor, ValidationErrorIcon } from 'src/app/config/app-config';
 import { AuthService } from 'src/app/services/auth.service';
 
 import { CartService } from 'src/app/services/cart.service';
 import { CommonServices } from 'src/app/services/common.service';
+import { MessageService } from 'src/app/services/message.service';
+
+import { StoreService } from '../../../state/app.store'
+import { orderSuccess, orderFailure } from '../../../state/order/order.actions';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
+
+
+
+
+
 @Component({
     selector: 'app-checkout',
     templateUrl: './checkout.component.html',
@@ -11,60 +24,77 @@ import { CommonServices } from 'src/app/services/common.service';
 })
 export class CheckoutComponent {
 
-
     carts: any[] = [];
+    user: any;
 
     regions: any[] = [];
     cities: any[] = [];
-    couponList: any[] = [];
-
+    taxPercent: number = 0;
     kiloSettings: any[] = [];
+    attachedCouponList: any[] = [];
+    discountedObj: any;
+    isLoading = true;
 
     selectedRegionId: number | null = null;
     selectedCityId: number | null = null;
     filteredCities: any[] = [];
-
-    taxPercent: number = 0;
     location_fees: number = 0;
-    discountedObj: any;
-    attachedCouponList : any[] = [];
+
+    selectedCouponId: number | undefined;
+    selectedCoupon: any = null;
+    note = '';
+    time_from = '';
+    time_to = '';
+    address = null;
+
+    postLoadingStatus = false;
+    orderResponse$: Observable<any> | undefined;
 
 
-    constructor(public cartService: CartService, private services: CommonServices, private router : Router ,      private authService: AuthService,
-        ) { }
+    constructor(
+        private store: StoreService,
+        public cartService: CartService,
+        private services: CommonServices,
+        private router: Router,
+        private authService: AuthService,
+        private messageServiec: MessageService
+    ) {
+        this.orderResponse$ = this.store.state;
+    }
 
     ngOnInit() {
         if (!this.authService.isLoggedIn()) {
             this.router.navigate(['/login']);
             return;
         }
-        this.cartService.currentCart.subscribe(cart => this.carts = cart);
-        this.services.getLocations().subscribe(
+        this.cartService.currentCart.subscribe(cart => {
+            this.carts = cart;
+        });
+
+        this.user = this.authService.getUserFromLocalStorage();
+
+        forkJoin({
+            locations: this.services.getLocations(),
+            tax: this.services.getTax(),
+            kiloSettings: this.services.getKiloSettings(),
+            attachedCoupons: this.services.getAttachedCoupon(this.user.id),
+            discountedAmount: this.services.getDiscountedAmount(this.cartService.calculateTotal())
+        }).subscribe(
             (response) => {
-                this.regions = response.data.regions;
-                this.cities = response.data.cities;
+                this.regions = response.locations.data.regions;
+                this.cities = response.locations.data.cities;
+                this.taxPercent = response.tax.data;
+                this.kiloSettings = response.kiloSettings.data;
+                this.attachedCouponList = response.attachedCoupons.data;
+                this.discountedObj = response.discountedAmount.data;
+                // console.log('Discounted Object:', this.discountedObj);
+                this.isLoading = false;
             },
-            (error) => { }
+            (error) => {
+                console.error('Error occurred during API calls:', error);
+                this.isLoading = false;
+            }
         );
-        this.services.getTax().subscribe(
-            (response) => {
-                this.taxPercent = response.data;
-            },
-            (error) => { }
-        );
-        this.services.getKiloSettings().subscribe(
-            (response) => {
-                this.kiloSettings = response.data;
-            },
-            (error) => { }
-        );
-        this.services.getAttachedCoupon(1).subscribe(
-            (response) => {
-                this.attachedCouponList = response.data;
-            },
-            (error) => { }
-        );
-        this.getDiscount();
     }
 
     onRegionChange() {
@@ -76,18 +106,89 @@ export class CheckoutComponent {
         this.location_fees = this.cities.find(city => city.id == this.selectedCityId)?.price || 0;
     }
 
-    getDiscount() {
-        this.services.getDiscountedAmount(this.cartService.calculateTotal()).subscribe(
-            (response) => {
-                this.discountedObj = response.data;
-            },
-            (error) => { }
-        );
-    }
-
     getKiloPrice() {
         const range = this.kiloSettings.find(range => this.cartService.calculateTotalKilo() >= range.from && this.cartService.calculateTotalKilo() <= range.to);
         return range ? range.price : 0;
+    }
+    onCouponSelected() {
+        this.selectedCoupon = this.attachedCouponList.find(item => this.selectedCouponId == item.coupon.id);
+        console.log(this.selectedCoupon);
+    }
+
+    calculateGrandTotal() {
+        const price = this.cartService.calculateTotal() || 0; // Assuming this returns the total price
+        const deliveryFees = this.location_fees + this.getKiloPrice() || 0;
+        const discount = this.discountedObj?.discount_price || 0;
+        const couponDiscount = this.selectedCoupon?.coupon.discount_value || 0;
+        const tax = (this.taxPercent / 100) * price || 0;
+        return price + deliveryFees - discount - couponDiscount + tax;
+    }
+
+    orderNow() {
+        if (this.selectedCityId == null || this.selectedCityId == undefined) {
+            this.messageServiec.setMessage("Please Select City", FailBGColor, ValidationErrorIcon);
+            return
+        }
+        if (this.address == null) {
+            this.messageServiec.setMessage("Please fill address", FailBGColor, ValidationErrorIcon);
+            return
+        }
+        this.postLoadingStatus = true;
+        const currentDate = new Date();
+        const formattedDate = currentDate.toISOString().split('T')[0];
+        const data = {
+            order_date: formattedDate,
+            customer_id: this.user.id,
+            coupon_id: this.selectedCouponId,
+            note: this.note,
+            time: `${this.time_from} "-" ${this.time_from}`,
+            shipping: {
+                city: this.selectedCityId,
+                address: this.address
+            },
+            items: this.getItems()
+        }
+        this.services.orderNow(data).subscribe(
+            (response) => {
+                this.postLoadingStatus = false;
+                this.store.dispatch(orderSuccess(response))
+                this.router.navigate(['/payment']);
+            },
+            (error) => {
+                this.store.dispatch(orderFailure(error));
+                this.postLoadingStatus = false;
+            })
+    }
+    getItems() {
+        return this.carts.map(product => {
+            return {
+                product_id: product.product.id,
+                variant_id: null,//product.product.variants.length > 0 ? product.product.variants[0].id : null, // Assuming variant_id is derived from product variants
+                qty: product.quantity,
+                price: this.getFinalPrice(product.product.base_price, product.product.discount_type, product.product.discount_value),
+                base_price: parseFloat(product.product.base_price)
+            };
+        });
+    }
+
+    getFinalPrice(basePrice: any, discountType: string, discountValue: any): string {
+        const price = parseFloat(basePrice);
+
+        if (isNaN(price)) {
+            return '0.00';
+        }
+
+        let finalPrice = price;
+
+        const discount = parseFloat(discountValue);
+
+        if (discountType === 'percentage' && !isNaN(discount)) {
+            const discountAmount = (price * discount) / 100;
+            finalPrice = price - discountAmount;
+        } else if (discountType == "fixed" && !isNaN(discount)) {
+            finalPrice = price - discount;
+        }
+        return finalPrice.toFixed(2);
     }
 
     goPreviousPage() {
