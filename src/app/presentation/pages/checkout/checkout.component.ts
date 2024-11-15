@@ -38,7 +38,7 @@ export class CheckoutComponent {
     selectedRegionId: number | null = null;
     selectedCityId: number | null = null;
     filteredCities: any[] = [];
-    location_fees: number = 0;
+    location_fees = 0;
 
     selectedCouponId: number | undefined;
     selectedCoupon: any = null;
@@ -112,7 +112,6 @@ export class CheckoutComponent {
     }
     onCouponSelected() {
         this.selectedCoupon = this.attachedCouponList.find(item => this.selectedCouponId == item.coupon.id);
-        console.log(this.selectedCoupon);
     }
 
     calculateGrandTotal() {
@@ -121,8 +120,24 @@ export class CheckoutComponent {
         const discount = this.discountedObj?.discount_price || 0;
         const couponDiscount = this.selectedCoupon?.coupon.discount_value || 0;
         const tax = (this.taxPercent / 100) * price || 0;
-        return price + deliveryFees - discount - couponDiscount + tax;
+
+        const grandTotal = parseFloat(price) + parseFloat(deliveryFees) + tax ;
+        
+        console.log('Cart Total:', typeof price);
+        console.log('Location Fees:', deliveryFees);
+        console.log('tax:', tax);
+
+        console.log('discount:', discount);
+        console.log('couponDiscount:', couponDiscount);
+
+        console.log(typeof  grandTotal);
+        
+    
+
+        // Round to 2 decimal places
+        return grandTotal - (discount + couponDiscount); //parseFloat(grandTotal.toFixed(2)); // Ensures two decimal precision
     }
+
 
     orderNow() {
         if (this.selectedCityId == null || this.selectedCityId == undefined) {

@@ -96,6 +96,12 @@
                         </div>
                     </div>
                     <div class="row mt-1">
+                        <div class="col-6 text-muted">Tax ({{taxPercent}} %)</div>
+                        <div class="col-6 text-muted text-end">
+                            {{ taxPercent / 100 * cartService.calculateTotal() }}
+                        </div>
+                    </div>
+                    <div class="row mt-1">
                         <div class="col-6 text-muted">Discount ({{discountedObj?.discount_percent}}%)</div>
                         <div class="col-6 text-muted text-end">
                             {{discountedObj?.discount_price}}
@@ -111,15 +117,9 @@
                         </div>
                     </div>
                     <div class="row mt-1">
-                        <div class="col-6 text-muted">Tax ({{taxPercent}} %)</div>
-                        <div class="col-6 text-muted text-end">
-                            {{ taxPercent / 100 * cartService.calculateTotal() }}
-                        </div>
-                    </div>
-                    <div class="row mt-1">
                         <div class="col-6 text-muted">Grand Total</div>
                         <div class="col-6 text-muted text-end">
-                            {{calculateGrandTotal() + location_fees + getKiloPrice()}}
+                            {{calculateGrandTotal()}}
                         </div>
                     </div>
                 </div>

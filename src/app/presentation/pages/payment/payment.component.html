@@ -1,25 +1,40 @@
 <div style="min-height:100vh" class="bg-white">
-    <div (click)="goPreviousPage()" class="px-4 py-1 primary-bg-color sticky-top d-flex justify-content-between">
+    <div (click)="goPreviousPage()"
+        class="px-4 py-1 primary-bg-color primary-text-color sticky-top d-flex justify-content-between">
         <div>
             <i class="bi bi-arrow-left" style="cursor:pointer"></i>
             &nbsp; Order Detail
         </div>
         <div>
-            {{previousOrder?.status}}
+            {{previousOrder.status}}
         </div>
     </div>
-    <div class="mx-md-3 mx-3 mt-4 pb-5" >
+    <div class="mx-md-3 mx-0 mt-md-4 mt-2 pb-5">
         <div class="row m-0 p-0  rounded">
-            <div class="col-md-3"></div>
-            <div class="col-md-5">
+            <div class="col-md-4 mt-2">
+                <div class="card p-2 border-0" style="background-color: #fcfcfe;">
+                    <h6 class="border-bottom pb-2 ">Items</h6>
+                    <div *ngFor="let item of previousOrder.items" class="d-flex">
+                        <div class="flex-shrink-0">
+                            <img [src]="item.product.thumbnail" style="height: 70px;" class="img-fluid rounded">
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <p class="m-0 p-0">{{item.product.name}}</p>
+                            <p class="m-0 p-0"><small>{{item.price}}</small></p>
+                            <p class="m-0 p-0"> <small>Qty : {{item.qty}}, {{item.qty}} kg,</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-2">
                 <div class="card border-0 p-3" style="background-color: #fcfcfe;">
                     <h6 class="border-bottom pb-2 ">Invoice</h6>
                     <div class="row">
-                        <div class="col-6">
+                        <div class="col-4">
                             Order No
                         </div>
-                        <div class="col-6 text-end mt-1">
-                            {{previousOrder?.order_no}}
+                        <div class="col-8 text-end mt-1">
+                            {{previousOrder.order_no}}
                         </div>
                     </div>
                     <div class="row">
@@ -27,7 +42,7 @@
                             Order Date
                         </div>
                         <div class="col-6 text-end ">
-                            {{previousOrder?.order_date}}
+                            {{previousOrder.order_date}}
                         </div>
                     </div>
                     <div class="row">
@@ -35,7 +50,7 @@
                             Price
                         </div>
                         <div class="col-6 text-end ">
-                            {{previousOrder?.total_sale_price}}
+                            {{previousOrder.total_sale_price}}
                         </div>
                     </div>
                     <div class="row mt-1">
@@ -43,7 +58,7 @@
                             Kg
                         </div>
                         <div class="col-6 text-end ">
-                            {{previousOrder?.total_kg}}
+                            {{previousOrder.total_kg}}
                         </div>
                     </div>
                     <div class="row mt-1">
@@ -51,7 +66,7 @@
                             Delliver Fees
                         </div>
                         <div class="col-6 text-end ">
-                            {{previousOrder?.total_kg_price + previousOrder?.location_fees}}
+                            {{previousOrder.total_kg_price + previousOrder.location_fees}}
                         </div>
                     </div>
                     <div class="row mt-1">
@@ -59,7 +74,7 @@
                             Coupon
                         </div>
                         <div class="col-6 text-end ">
-                            {{previousOrder?.coupon_reward}}
+                            {{previousOrder.coupon_reward}}
                         </div>
                     </div>
                     <div class="row mt-1">
@@ -67,7 +82,7 @@
                             Discount
                         </div>
                         <div class="col-6 text-end ">
-                            {{previousOrder?.total_discount}}
+                            {{previousOrder.total_discount}}
                         </div>
                     </div>
                     <div class="row mt-1">
@@ -75,7 +90,7 @@
                             Tax
                         </div>
                         <div class="col-6 text-end ">
-                            {{previousOrder?.total_kg}}
+                            {{previousOrder.total_kg}}
                         </div>
                     </div>
                     <div class="row mt-1">
@@ -83,7 +98,7 @@
                             Grand Total
                         </div>
                         <div class="col-6 text-end ">
-                            {{previousOrder?.grand_total}}
+                            {{previousOrder.grand_total}}
                         </div>
                     </div>
                 </div>
@@ -94,7 +109,7 @@
                             City
                         </div>
                         <div class="col-6 text-end ">
-                            {{previousOrder?.shipping.city}}
+                            {{previousOrder.shipping.city}}
                         </div>
                     </div>
                     <div class="row mt-1">
@@ -102,7 +117,7 @@
                             Address
                         </div>
                         <div class="col-6 text-end ">
-                            {{previousOrder?.shipping.address}}
+                            {{previousOrder.shipping.address}}
                         </div>
                     </div>
                     <div class="row mt-1">
@@ -110,16 +125,16 @@
                             Time
                         </div>
                         <div class="col-6 text-end ">
-                            {{previousOrder?.time}}
+                            {{previousOrder.time}}
                         </div>
                     </div>
                 </div>
                 <div class="card border-0 p-3 mt-2" style="background-color: #fcfcfe;">
                     <h6 class="border-bottom pb-2">Note</h6>
-                    {{previousOrder?.note}}
+                    {{previousOrder.note}}
                 </div>
             </div>
-            <div class="col-md-4 rounded" style="background-color: #fcfcfe;">
+            <div class="col-md-4 rounded mt-2" style="background-color: #fcfcfe;">
                 <div class="card border-0 p-2 " style="background-color: #fcfcfe;">
                     <h6 class="border-bottom pb-2">Pay With</h6>
                     <div class="text-center">
@@ -141,7 +156,8 @@
                             </div>
                         </div>
                     </div>
-                    <button data-bs-toggle="modal" data-bs-target="#PayNow" class="btn btn-sm mt-3 primary-bg-color">Pay
+                    <button data-bs-toggle="modal" data-bs-target="#PayNow"
+                        class="btn border primary-text-color btn-sm mt-3 primary-bg-color">Pay
                         Now</button>
                 </div>
             </div>
@@ -150,51 +166,80 @@
     <div class="modal fade" id="PayNow" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
-                <div class="modal-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            Your Current Poin 
-                        </div>
-                        <div>
-                            {{user.point}}
-                        </div>
-                    </div>
-                    <!-- <div class="d-flex align-items-center mt-3">
-                        <div class="flex-shrink-0"> 
-                            <img [src]="paymentLists[0].logo" style="height: 50px;" class="img-fluid rounded">
-                        </div>
-                        <div class="flex-grow-1 ms-3">
-                            {{paymentLists[0].name}} <br>
-                        </div>
-                    </div> -->
-                    <div class="d-flex justify-content-between mt-4">
-                        <div>
-                            Grand Total
-                        </div>
-                        <div>
-                            {{previousOrder?.grand_total}}
-                        </div>
-                    </div>
-                    <div class="d-flex justify-content-between mt-4">
-                        <div>
-                            Enter Amount 
-                        </div>
-                        <div>
-                            <input class="form-control form-control-sm">
-                        </div>
-                    </div>
-                    <div class="d-flex justify-content-between mt-4">
-                        <div>
-                            Use Point
-                        </div>
-                        <div>
-                            <input class="form-control form-control-sm">
-                        </div>
-                    </div>
-                    <input type="file" class="form-control form-control-sm mt-2">
+                <div class="modal-body p-2">
+                    <div style="background-color: #fcfcfe;border-radius: 8px;" class="p-3 pb-5  border">
+                        <div *ngIf="user.point > 0" class="d-flex justify-content-between mb-3">
+                            <div>
 
-                    <div class="float-end mt-4">
-                        <button type="button" class="btn btn-sm border primary-bg-color">Pay Now</button>
+                            </div>
+                            <div>
+                                <span class="badge bg-light text-muted "><i class="bi bi-exclamation-circle-fill"></i>
+                                    {{user.point}} Point Available</span>
+                            </div>
+                        </div>
+                        <!-- <div class="d-flex align-items-center mt-3">
+                            <div class="flex-shrink-0"> 
+                                <img [src]="paymentLists[0].logo" style="height: 50px;" class="img-fluid rounded">
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                {{paymentLists[0].name}} <br>
+                            </div>
+                        </div> -->
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                Order No
+                            </div>
+                            <div>
+                                {{previousOrder.order_no}}
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-3">
+                            <div>
+                                Grand Total
+                            </div>
+                            <div>
+                                {{previousOrder.grand_total}}
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-3">
+                            <div>
+                                Enter Amount
+                            </div>
+                            <div>
+                                <input [value]="previousOrder.grand_total" type="number" class="input-style text-end">
+                            </div>
+                        </div>
+                        <div *ngIf="user.point > 0" class="d-flex justify-content-between mt-3">
+                            <div>
+                                Use Point
+                            </div>
+                            <div>
+                                <input type="number" class="input-style">
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-3">
+                            <div>
+                                Outstanding
+                            </div>
+                            <div>
+                                
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-3">
+                            <div>
+                                Attach Payment Screenshot
+                            </div>
+                            <div>
+                                <button class="btn btn-sm bg-light px-3 primary-text-color"><i class="bi bi-cloud-arrow-up-fill"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="float-end mt-4">
+                            <button type="button" class="btn btn-sm border primary-text-color primary-bg-color">Pay
+                                Now</button>
+                        </div>
+                        <br>
                     </div>
                 </div>
             </div>

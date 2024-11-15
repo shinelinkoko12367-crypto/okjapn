@@ -1,0 +1,24 @@
+.input-style {
+    width: 100%;
+    background-color: transparent;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 1px solid #61efde ;
+    outline: none; 
+}
+
+.input-text-color{
+    color: #458B88;
+}
+
+/* Hide the up/down arrows in most browsers */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none; /* Chrome, Safari */
+    margin: 0; /* Remove margin */
+}
+
+input[type="number"] {
+    -moz-appearance: textfield; /* Firefox */
+}
