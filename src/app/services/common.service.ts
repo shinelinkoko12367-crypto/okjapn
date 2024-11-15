@@ -53,4 +53,8 @@ export class CommonServices {
         return this.repo.getPaymentLists();
     }
 
+    newPaymentTransaction(data : any): Observable<any> {
+        return this.repo.newPaymentTransaction(data);
+    }
+
 }

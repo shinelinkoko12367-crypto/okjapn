@@ -22,3 +22,7 @@ input[type="number"]::-webkit-inner-spin-button {
 input[type="number"] {
     -moz-appearance: textfield; /* Firefox */
 }
+
+.payment-bg-highlight{
+    border: 1px solid hsl(180, 100%, 53%);
+}

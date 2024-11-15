@@ -59,4 +59,8 @@ export class CommonRepo {
     getPaymentLists() {
         return this.http.get<any[]>(API_URL + 'payments/methods');
     }
+
+    newPaymentTransaction(data : any){
+        return this.http.post<any[]>(API_URL + 'payments/transaction/new',data);
+    }
 }

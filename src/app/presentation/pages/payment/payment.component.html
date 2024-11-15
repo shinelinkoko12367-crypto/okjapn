@@ -1,6 +1,6 @@
-<div style="min-height:100vh" class="bg-white">
+<div style="min-height:100vh;font-size: 15px;" class="bg-white">
     <div (click)="goPreviousPage()"
-        class="px-4 py-1 primary-bg-color primary-text-color sticky-top d-flex justify-content-between">
+        class="px-4 py-2 primary-bg-color primary-text-color sticky-top d-flex justify-content-between">
         <div>
             <i class="bi bi-arrow-left" style="cursor:pointer"></i>
             &nbsp; Order Detail
@@ -142,9 +142,11 @@
                             <span class="visually-hidden">Loading...</span>
                         </div>
                     </div>
-                    <div *ngFor="let paymentList of paymentLists" class="card border-0 p-1  mt-2"
-                        style="background-color: #f7f7fb;">
-                        <div class="d-flex align-items-center">
+                    <div *ngFor="let paymentList of paymentLists" class="card   p-1  mt-2"
+                        [ngClass]="{'payment-bg-highlight': paymentList.id === payments_id,'border-0': paymentList.id !== payments_id}"
+                        style="cursor: pointer;">
+
+                        <div class="d-flex align-items-center" (click)="changePayment(paymentList.id)">
                             <div class="flex-shrink-0">
                                 <img [src]="paymentList.logo" style="height: 50px;" class="img-fluid rounded">
                             </div>
@@ -154,6 +156,8 @@
                                     {{paymentList.address}}
                                 </span>
                             </div>
+                            <i *ngIf="paymentList.id === payments_id"
+                                class="bi primary-text-color bi-check-circle-fill"></i> &nbsp;&nbsp;
                         </div>
                     </div>
                     <button data-bs-toggle="modal" data-bs-target="#PayNow"
@@ -166,81 +170,100 @@
     <div class="modal fade" id="PayNow" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
-                <div class="modal-body p-2">
-                    <div style="background-color: #fcfcfe;border-radius: 8px;" class="p-3 pb-5  border">
-                        <div *ngIf="user.point > 0" class="d-flex justify-content-between mb-3">
-                            <div>
+                <div class="modal-body p-2 text-muted">
+                    <form [formGroup]="paymentForm" (ngSubmit)="payNow()" class="" method="POST"
+                        enctype="multipart/form-data">
+                        <div style="background-color: #fcfcfe;border-radius: 8px;" class="p-3 pb-5  border">
 
+                            <div *ngIf="user.point > 0" class="d-flex justify-content-between mb-3">
+                                <div>
+
+                                </div>
+                                <div>
+                                    <span class="badge bg-light text-muted "><i
+                                            class="bi bi-exclamation-circle-fill"></i>
+                                        {{user.point}} Point Available</span>
+                                </div>
                             </div>
-                            <div>
-                                <span class="badge bg-light text-muted "><i class="bi bi-exclamation-circle-fill"></i>
-                                    {{user.point}} Point Available</span>
+
+                            <div class="d-flex justify-content-between mt-3">
+                                <span>Payment</span>
+                                <span>
+                                    {{paymentObj?.name}}
+                                    <!-- <img [src]="paymentObj?.logo" style="height: 50px;" class="img-fluid rounded"> -->
+                                </span>
                             </div>
-                        </div>
-                        <!-- <div class="d-flex align-items-center mt-3">
-                            <div class="flex-shrink-0"> 
-                                <img [src]="paymentLists[0].logo" style="height: 50px;" class="img-fluid rounded">
+
+                            <div class="d-flex justify-content-between mt-3">
+                                <span>Order No</span>
+                                <span>{{previousOrder.order_no}}</span>
                             </div>
-                            <div class="flex-grow-1 ms-3">
-                                {{paymentLists[0].name}} <br>
-                            </div>
-                        </div> -->
-                        <div class="d-flex justify-content-between">
-                            <div>
-                                Order No
-                            </div>
-                            <div>
-                                {{previousOrder.order_no}}
-                            </div>
-                        </div>
-                        <div class="d-flex justify-content-between mt-3">
-                            <div>
+
+                            <div class="d-flex justify-content-between mt-3">
                                 Grand Total
+                                <span>{{previousOrder.grand_total}}</span>
                             </div>
-                            <div>
-                                {{previousOrder.grand_total}}
+
+                            <div class="d-flex justify-content-between mt-3">
+                                <div class="col-8 col-md-6">
+                                    Enter Amount
+                                </div>
+                                <div class="col-4 col-md-6">
+                                    <input formControlName="pay_amount" type="number" class="input-style text-end">
+                                </div>
                             </div>
-                        </div>
-                        <div class="d-flex justify-content-between mt-3">
-                            <div>
-                                Enter Amount
+
+                            <div *ngIf="user.point > 0" class="d-flex justify-content-between mt-3">
+                                <div class="col-4 col-md-6">
+                                    Use Point
+                                </div>
+                                <div class="col-4 col-md-6">
+                                    <input formControlName="use_point" type="number" class="input-style text-end"
+                                        max="{{user.point}}">
+                                    <div *ngIf="paymentForm.get('use_point').hasError('max')" class="text-end">
+                                        <small class="error-text "> {{user.point}} Point Available</small>
+                                    </div>
+                                </div>
                             </div>
-                            <div>
-                                <input [value]="previousOrder.grand_total" type="number" class="input-style text-end">
-                            </div>
-                        </div>
-                        <div *ngIf="user.point > 0" class="d-flex justify-content-between mt-3">
-                            <div>
-                                Use Point
-                            </div>
-                            <div>
-                                <input type="number" class="input-style">
-                            </div>
-                        </div>
-                        
-                        <div class="d-flex justify-content-between mt-3">
-                            <div>
+
+                            <div *ngIf="paymentForm.get('pay_amount')?.value < previousOrder.grand_total"
+                                class="d-flex justify-content-between mt-3">
                                 Outstanding
+                                <span>{{ previousOrder.grand_total - paymentForm.get('pay_amount')?.value }}</span>
                             </div>
-                            <div>
-                                
-                            </div>
-                        </div>
-                        <div class="d-flex justify-content-between mt-3">
-                            <div>
+
+
+                            <div class="d-flex justify-content-between mt-3">
                                 Attach Payment Screenshot
+                                <label for="paymentss"
+                                    class="btn btn-sm primary-bg-color border px-3 primary-text-color">
+                                    <i *ngIf="transaction_img_preview_url == undefined" class="bi bi-cloud-arrow-up-fill"></i>
+                                    <i *ngIf="transaction_img_preview_url != undefined" class="bi bi-arrow-counterclockwise"></i>
+                                </label>
+                                <input type="file" hidden id="paymentss" (change)="onFileSelected($event)"
+                                    accept="image/*">
+                                    
                             </div>
-                            <div>
-                                <button class="btn btn-sm bg-light px-3 primary-text-color"><i class="bi bi-cloud-arrow-up-fill"></i></button>
+
+                            <div class="mt-2">
+                                <img style="height: 200px;border-radius: 8px;" class="img-fluid"
+                                    *ngIf="transaction_img_preview_url" [src]="transaction_img_preview_url"
+                                    alt="Selected Image Preview" class="image-preview" />
                             </div>
+
+                            <div class="float-end mt-4 d-flex">
+                                <button *ngIf="!transactionLoading" type="submit" class="btn btn-sm border primary-text-color primary-bg-color">
+                                    Pay Now
+                                </button>
+                                <div class="text-center mx-2" *ngIf="transactionLoading">
+                                    <div  class="spinner-border text-warning" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
                         </div>
-                        
-                        <div class="float-end mt-4">
-                            <button type="button" class="btn btn-sm border primary-text-color primary-bg-color">Pay
-                                Now</button>
-                        </div>
-                        <br>
-                    </div>
+                    </form>
                 </div>
             </div>
         </div>
