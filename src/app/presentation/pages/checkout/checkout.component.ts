@@ -115,7 +115,7 @@ export class CheckoutComponent {
     }
 
     calculateGrandTotal() {
-        const price = this.cartService.calculateTotal() || 0; // Assuming this returns the total price
+        const price = this.cartService.calculateTotal() || 0; 
         const deliveryFees = this.location_fees + this.getKiloPrice() || 0;
         const discount = this.discountedObj?.discount_price || 0;
         const couponDiscount = this.selectedCoupon?.coupon.discount_value || 0;
@@ -123,19 +123,13 @@ export class CheckoutComponent {
 
         const grandTotal = parseFloat(price) + parseFloat(deliveryFees) + tax ;
         
-        console.log('Cart Total:', typeof price);
-        console.log('Location Fees:', deliveryFees);
-        console.log('tax:', tax);
-
-        console.log('discount:', discount);
-        console.log('couponDiscount:', couponDiscount);
-
-        console.log(typeof  grandTotal);
-        
-    
-
-        // Round to 2 decimal places
-        return grandTotal - (discount + couponDiscount); //parseFloat(grandTotal.toFixed(2)); // Ensures two decimal precision
+        // console.log('Cart Total:', typeof price);
+        // console.log('Location Fees:', deliveryFees);
+        // console.log('tax:', tax);
+        // console.log('discount:', discount);
+        // console.log('couponDiscount:', couponDiscount);
+        // console.log(typeof  grandTotal);
+        return grandTotal - (discount + couponDiscount); 
     }
 
 

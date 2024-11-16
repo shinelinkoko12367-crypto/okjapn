@@ -161,8 +161,7 @@
                         </div>
                     </div>
                     <button data-bs-toggle="modal" data-bs-target="#PayNow"
-                        class="btn border primary-text-color btn-sm mt-3 primary-bg-color">Pay
-                        Now</button>
+                        class="btn border primary-text-color btn-sm mt-3 primary-bg-color">Proceed to payment</button>
                 </div>
             </div>
         </div>
@@ -173,7 +172,8 @@
                 <div class="modal-body p-2 text-muted">
                     <form [formGroup]="paymentForm" (ngSubmit)="payNow()" class="" method="POST"
                         enctype="multipart/form-data">
-                        <div style="background-color: #fcfcfe;border-radius: 8px;" class="p-3 pb-5  border">
+                        <div *ngIf="user" style="background-color: #fcfcfe;border-radius: 8px;"
+                            class="p-3 pb-5  border">
 
                             <div *ngIf="user.point > 0" class="d-flex justify-content-between mb-3">
                                 <div>
@@ -187,14 +187,6 @@
                             </div>
 
                             <div class="d-flex justify-content-between mt-3">
-                                <span>Payment</span>
-                                <span>
-                                    {{paymentObj?.name}}
-                                    <!-- <img [src]="paymentObj?.logo" style="height: 50px;" class="img-fluid rounded"> -->
-                                </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between mt-3">
                                 <span>Order No</span>
                                 <span>{{previousOrder.order_no}}</span>
                             </div>
@@ -205,11 +197,22 @@
                             </div>
 
                             <div class="d-flex justify-content-between mt-3">
+                                <span>Payment</span>
+                                <span>
+                                    {{paymentObj?.name}}
+                                    <!-- <img [src]="paymentObj?.logo" style="height: 50px;" class="img-fluid rounded"> -->
+                                </span>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-3">
                                 <div class="col-8 col-md-6">
-                                    Enter Amount
+                                    Enter Pay Amount
                                 </div>
-                                <div class="col-4 col-md-6">
-                                    <input formControlName="pay_amount" type="number" class="input-style text-end">
+                                <div class="col-4 col-md-6 text-end">
+                                    <input *ngIf="payments_id != CashOnDeliveryID" formControlName="pay_amount"
+                                        type="number" class="input-style text-end">
+                                    <span
+                                        *ngIf="payments_id == CashOnDeliveryID">{{paymentForm.get('pay_amount')?.value}}</span>
                                 </div>
                             </div>
 
@@ -219,30 +222,37 @@
                                 </div>
                                 <div class="col-4 col-md-6">
                                     <input formControlName="use_point" type="number" class="input-style text-end"
-                                        max="{{user.point}}">
+                                        max="{{user.point}}" (keyup)="decreasePayamount()">
                                     <div *ngIf="paymentForm.get('use_point').hasError('max')" class="text-end">
                                         <small class="error-text "> {{user.point}} Point Available</small>
                                     </div>
                                 </div>
                             </div>
 
-                            <div *ngIf="paymentForm.get('pay_amount')?.value < previousOrder.grand_total"
-                                class="d-flex justify-content-between mt-3">
-                                Outstanding
-                                <span>{{ previousOrder.grand_total - paymentForm.get('pay_amount')?.value }}</span>
+                            <div *ngIf="paid_money > 0" class="d-flex justify-content-between mt-3">
+                                Paid Amount
+                                <span>{{ paid_money}}</span>
                             </div>
 
+                            <div *ngIf="paymentForm.get('pay_amount')?.value < previousOrder.grand_total"
+                                class="d-flex justify-content-between mt-3">
+                                Outstanding Amount
+                                <span>{{ previousOrder.grand_total - (paymentForm.get('pay_amount')?.value +
+                                    paymentForm.get('use_point')?.value + paid_money ) }}</span>
+                            </div>
 
-                            <div class="d-flex justify-content-between mt-3">
+                            <div *ngIf="payments_id != CashOnDeliveryID" class="d-flex justify-content-between mt-3">
                                 Attach Payment Screenshot
                                 <label for="paymentss"
                                     class="btn btn-sm primary-bg-color border px-3 primary-text-color">
-                                    <i *ngIf="transaction_img_preview_url == undefined" class="bi bi-cloud-arrow-up-fill"></i>
-                                    <i *ngIf="transaction_img_preview_url != undefined" class="bi bi-arrow-counterclockwise"></i>
+                                    <i *ngIf="transaction_img_preview_url == undefined"
+                                        class="bi bi-cloud-arrow-up-fill"></i>
+                                    <i *ngIf="transaction_img_preview_url != undefined"
+                                        class="bi bi-arrow-counterclockwise"></i>
                                 </label>
                                 <input type="file" hidden id="paymentss" (change)="onFileSelected($event)"
                                     accept="image/*">
-                                    
+
                             </div>
 
                             <div class="mt-2">
@@ -252,11 +262,16 @@
                             </div>
 
                             <div class="float-end mt-4 d-flex">
-                                <button *ngIf="!transactionLoading" type="submit" class="btn btn-sm border primary-text-color primary-bg-color">
+                                <button *ngIf="!transactionLoading && payments_id != CashOnDeliveryID " type="submit"
+                                    class="btn btn-sm border primary-text-color primary-bg-color">
                                     Pay Now
                                 </button>
+                                <button *ngIf="!transactionLoading && payments_id == CashOnDeliveryID " type="submit"
+                                    class="btn btn-sm border primary-text-color primary-bg-color">
+                                    Confirm
+                                </button>
                                 <div class="text-center mx-2" *ngIf="transactionLoading">
-                                    <div  class="spinner-border text-warning" role="status">
+                                    <div class="spinner-border text-warning" role="status">
                                         <span class="visually-hidden">Loading...</span>
                                     </div>
                                 </div>

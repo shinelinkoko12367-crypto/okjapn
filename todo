@@ -1,14 +1,3 @@
-{{URL}}/api/tax
-{{URL}}/api/kilo-settings
-{{URL}}/api/discount
-
-{{URL}}/api/get-attached-coupon/1
-{
-    "total_sale_price": 2000
-}
-
-
-
 {
     "status": "success",
     "message": "Login Success",
@@ -33,8 +22,3 @@
     }
 }
 
-{
-    "identifier" : "spidey@gmail.com",
-    "password" : "sDFASDLFJAS",
-    "device_token" : "asdads"
-}

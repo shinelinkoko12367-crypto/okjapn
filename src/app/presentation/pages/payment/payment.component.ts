@@ -4,7 +4,11 @@ import { AuthService } from 'src/app/services/auth.service';
 import { CommonServices } from 'src/app/services/common.service';
 import { StoreService } from 'src/app/state/app.store';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { TitleStrategy } from '@angular/router';
+import { Router, TitleStrategy } from '@angular/router';
+import { FakeOrderJSON } from 'src/app/config/fakedata';
+import { PrimaryPaymentID, CashOnDeliveryID } from 'src/app/config/staticdata';
+import { MessageService } from 'src/app/services/message.service';
+import { FailBGColor, ValidationErrorIcon } from 'src/app/config/app-config';
 
 @Component({
     selector: 'app-payment',
@@ -20,25 +24,30 @@ export class PaymentComponent {
     fetchLoadingStatus = true;
 
     constructor(
+        private messageServiec: MessageService,
+        private router: Router,
         private store: StoreService,
         private services: CommonServices,
         private authService: AuthService,) {
         this.orderResponse$ = this.store.state; // Select the order response from the store
     }
 
+    CashOnDeliveryID = CashOnDeliveryID;
     paymentForm: any;
-    payments_id = 5;
+    payments_id = PrimaryPaymentID;
     customers_id = 0;
-    orders_id = 0;
+    orders_id = 143;
     paymentObj: any;
     transaction_img_preview_url: undefined;
     transactionLoading = false;
+    paid_money = 0;
 
     previousOrder : any;
+    // previousOrder = FakeOrderJSON;
 
     ngOnInit() {
         this.orderResponse$.subscribe((response: any) => {
-            console.log('Order Response:', response);
+            // console.log('Order Response:', response);
             this.previousOrder = response.orderResponse.data;
             this.orders_id = response.orderResponse.data.id
         });
@@ -83,10 +92,35 @@ export class PaymentComponent {
     };
 
 
+    decreasePayamount() {
+        const usedPoints = this.paymentForm.get('use_point').value;
+        const pay_amount = this.previousOrder.grand_total
+
+        // Ensure usedPoints is a valid number and not greater than the available points
+        if (usedPoints > this.user.point) {
+            alert("You cannot use more points than available.");
+            return;
+        }
+
+        // Ensure that subtracting points doesn't result in negative pay amount
+        const newPayAmount = pay_amount - usedPoints;
+        if (newPayAmount < 0) {
+            alert("Pay amount cannot be less than zero.");
+            return;
+        }
+
+        // Update the pay_amount in the form with the new calculated value
+        this.paymentForm.patchValue({
+            pay_amount: newPayAmount
+        });
+    }
+
+
+
     private initForm = () => {
         this.paymentForm = new FormGroup({
             pay_amount: new FormControl(this.previousOrder.grand_total, [Validators.required, Validators.min(1)]),
-            use_point: new FormControl('', [Validators.max(this.user.point)]),
+            use_point: new FormControl(0, [Validators.max(this.user.point)]),
             transaction_img: new FormControl('', Validators.required)
         });
     }
@@ -96,18 +130,16 @@ export class PaymentComponent {
         formData.append('customers_id', this.customers_id.toString());
         formData.append('orders_id', this.orders_id.toString());
         formData.append('payments_id', this.payments_id.toString());
-
-        formData.append('pay_amount', form.pay_amount);
+        if (this.payments_id == this.CashOnDeliveryID) {
+            formData.append('pay_amount', form.pay_amount);
+        } else {
+            const p = this.previousOrder.grand_total + form.use_point;
+            formData.append('pay_amount', p);
+        }
         formData.append('use_point', form.use_point);
         if (this.transaction_img) {
             formData.append('transaction_img', this.transaction_img, this.transaction_img.name);
         }
-        console.log(formData.get("customers_id"));
-        console.log(formData.get("orders_id"));
-        console.log(formData.get("payments_id"));
-        console.log(formData.get("pay_amount"));
-        console.log(formData.get("use_point"));
-        console.log(formData.get("transaction_img"));
         return formData;
     }
 
@@ -117,7 +149,17 @@ export class PaymentComponent {
         this.services.newPaymentTransaction(formData).subscribe(
             (response) => {
                 this.transactionLoading = false;
-                console.log(response);
+                const order = response.data.orders;
+                const paid = order.paid_money + (order.use_point || 0);
+                if (order.grand_total == paid) {
+                    this.router.navigate(['/profile']);
+                }
+                if (paid < order.grand_total && this.payments_id != CashOnDeliveryID) {
+                    const message = `${order.grand_total - paid} Outstanding,Please pay ,proceed to confrim`;
+                    this.messageServiec.setMessage(message, FailBGColor, ValidationErrorIcon);
+                } else {
+                    this.router.navigate(['/profile']);
+                }
             },
             (error) => {
                 this.transactionLoading = false;
@@ -125,6 +167,29 @@ export class PaymentComponent {
     }
 }
 
+// {
+//     "id": 74,
+//     "customers_id": "1",
+//     "use_point": "0",
+//     "transaction_img": "https://api.okstore.infinitecraftglobaltrading.com/storage/transaction_img/MVTuWT9MfxzLJND7XKN6VBmbzKTuBIAdDdNudHnc.jpg",
+//     "orders": {
+//         "id": 143,
+//         "order_no": "ORD-20241116-psg0tI",
+//         "order_date": "2024-11-16",
+//         "grand_total": 15010,
+//         "paid_money": 15010,
+//         "used_point": 0,
+//         "shipping_address": "KPG",
+//         "delivery_fee": "10.00"
+//     },
+//     "payment": {
+//         "id": 4,
+//         "name": "Spidey Man",
+//         "address": "09787796698",
+//         "rate": null,
+//         "logo": "https://api.okstore.infinitecraftglobaltrading.com/uploads/payment/payment_66c10bf271855.jpg"
+//     }
+// }
 /*
 customers_id:1
 orders_id:101
@@ -132,34 +197,4 @@ payments_id:3
 use_point:100
 pay_amount:5200
 transaction_img
-*/
-
-/*
-{
-    "status": "success",
-    "message": "Payment Success",
-    "data": {
-        "id": 40,
-        "customers_id": "1",
-        "use_point": "10",
-        "transaction_img": "https://api.okstore.infinitecraftglobaltrading.com/storage/transaction_img/LjCLYMdGUGCsRRO20DOa6B8505fWaBpAJqlaE7pr.jpg",
-        "orders": {
-            "id": 138,
-            "order_no": "ORD-20241115-kg41bD",
-            "order_date": "2024-11-15",
-            "grand_total": 60010,
-            "paid_money": 60010,
-            "used_point": 10,
-            "shipping_address": "KPG",
-            "delivery_fee": "10.00"
-        },
-        "payment": {
-            "id": 5,
-            "name": "Cash-On-Delivery",
-            "address": "Cash-On-Delivery",
-            "rate": null,
-            "logo": "https://api.okstore.infinitecraftglobaltrading.com/uploads/payment/payment_66c10bf271855.jpg"
-        }
-    }
-}
 */
