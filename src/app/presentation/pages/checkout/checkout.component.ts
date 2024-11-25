@@ -13,7 +13,7 @@ import { orderSuccess, orderFailure } from '../../../state/order/order.actions';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 
-
+import { DeliTimes } from '../../../../app/config/staticdata'
 
 
 
@@ -43,12 +43,15 @@ export class CheckoutComponent {
     selectedCouponId: number | undefined;
     selectedCoupon: any = null;
     note = '';
-    time_from = '';
-    time_to = '';
     address = null;
+    postcode = null;
+    phone = null;
+    time = null;
 
     postLoadingStatus = false;
     orderResponse$: Observable<any> | undefined;
+
+    deliTimes = DeliTimes;
 
 
     constructor(
@@ -87,7 +90,7 @@ export class CheckoutComponent {
                 this.kiloSettings = response.kiloSettings.data;
                 this.attachedCouponList = response.attachedCoupons.data;
                 this.discountedObj = response.discountedAmount.data;
-                // console.log('Discounted Object:', this.discountedObj);
+                console.log('Discounted Object:', this.discountedObj);
                 this.isLoading = false;
             },
             (error) => {
@@ -115,21 +118,21 @@ export class CheckoutComponent {
     }
 
     calculateGrandTotal() {
-        const price = this.cartService.calculateTotal() || 0; 
+        const price = this.cartService.calculateTotal() || 0;
         const deliveryFees = this.location_fees + this.getKiloPrice() || 0;
-        const discount = this.discountedObj?.discount_price || 0;
+        const discount = this.discountedObj?.discounted || 0;
         const couponDiscount = this.selectedCoupon?.coupon.discount_value || 0;
         const tax = (this.taxPercent / 100) * price || 0;
 
-        const grandTotal = parseFloat(price) + parseFloat(deliveryFees) + tax ;
-        
+        const grandTotal = parseFloat(price) + parseFloat(deliveryFees) + tax;
+
         // console.log('Cart Total:', typeof price);
         // console.log('Location Fees:', deliveryFees);
         // console.log('tax:', tax);
         // console.log('discount:', discount);
         // console.log('couponDiscount:', couponDiscount);
         // console.log(typeof  grandTotal);
-        return grandTotal - (discount + couponDiscount); 
+        return grandTotal - (discount + couponDiscount);
     }
 
 
@@ -150,7 +153,9 @@ export class CheckoutComponent {
             customer_id: this.user.id,
             coupon_id: this.selectedCouponId,
             note: this.note,
-            time: `${this.time_from} "-" ${this.time_from}`,
+            time: this.time,
+            postcode: this.postcode,
+            phone: this.phone,
             shipping: {
                 city: this.selectedCityId,
                 address: this.address

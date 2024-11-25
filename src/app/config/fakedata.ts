@@ -26,6 +26,7 @@ export const FakeOrderJSON = {
             id: 276,
             qty: 1,
             price: "15000.0000",
+            unit_value: 1,
             product: {
                 name: "RJ45 network cable",
                 desc: "RJ45 network cable Lan Ethernet Cat 5e /5 m/10 m/15 m/20 M",

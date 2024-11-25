@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CartService } from 'src/app/services/cart.service';
-declare var bootstrap: any; 
+declare var bootstrap: any;
 
 @Component({
   selector: 'app-card',
@@ -22,5 +22,14 @@ export class CardComponent {
     const modalElement = document.getElementById('exampleModalToggle');
     const modal = new bootstrap.Modal(modalElement!);
     modal.show();
+  }
+
+  getDiscountedPrice(product: any): number {
+    if (product.discount.discount_type === 'fixed') {
+      return parseInt(product.base_price) - product.discount.discount_value;
+    } else if (product.discount.discount_type === 'percentage') {
+      return parseInt(product.base_price) - (product.base_price * (product.discount.discount_value / 100));
+    }
+    return product.base_price; // return base price if no discount
   }
 }

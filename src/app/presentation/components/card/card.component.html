@@ -4,7 +4,7 @@
             style="position: absolute; overflow: hidden; border: 1px solid rgb(241, 235, 235)">
             <div *ngIf="product.discount.discount_type" class="ribbon-wrap">
                 <div *ngIf="product.discount.discount_type == 'fixed'" class="ribbon">
-                    {{product.discount.discount_value}} off</div>
+                    {{product.discount.discount_value}} ¥ off</div>
                 <div *ngIf="product.discount.discount_type == 'percentage'" class="ribbon">
                     {{product.discount.discount_value}} %</div>
             </div>
@@ -25,8 +25,20 @@
                 <!-- {{product.cswofs}} |  {{product.qty}} |  -->
                 <div routerLink="/product/2323">
                     <h6 class="card-title  primary-text-color" style="font-size: 12px;cursor: pointer;">
-                        {{product.base_price}}
-                        <small class="text-muted">{{product.compare_at_price}}</small>
+                        <small *ngIf="product.discount.discount_type != null">
+                            <small *ngIf="product.discount.discount_type == 'fixed'" >
+                                {{ getDiscountedPrice(product) }} ¥  
+                            </small>
+                            <small *ngIf="product.discount.discount_type == 'percentage'" >
+                                {{ getDiscountedPrice(product) }} ¥
+                            </small>
+                        </small>
+                        <small *ngIf="!product.discount.discount_type">
+                            {{ product.base_price }} ¥
+                        </small>
+                        <small *ngIf="product.discount.discount_type" class="text-muted text-decoration-line-through">
+                            {{ product.base_price }} ¥
+                        </small>
                     </h6>
                 </div>
                 <h6 routerLink="/product/2323" class="card-title text-muted" style="font-size: 12px;cursor: pointer;">
@@ -49,7 +61,8 @@
                     class=" w-100 mt-2 border rounded-1  py-1 ">
                     <i class="bi bi-cart-plus-fill"></i> Add to cart
                 </button>
-                <button *ngIf="product.cswofs == 0 && product.qty < 1 " style="font-size: 12px;background-color: rgb(193, 193, 239);"
+                <button *ngIf="product.cswofs == 0 && product.qty < 1 "
+                    style="font-size: 12px;background-color: rgb(193, 193, 239);"
                     class=" w-100 mt-2 border rounded-1 bg-info py-1 ">
                     <i class="bi bi-cart-plus-fill"></i> Add to cart
                 </button>
