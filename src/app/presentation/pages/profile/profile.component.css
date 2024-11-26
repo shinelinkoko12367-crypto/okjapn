@@ -1,0 +1,8 @@
+.custom-icon-containger {
+    background-color: rgb(246, 225, 187);
+    border: 1px solid rgb(252, 95, 95);
+    border-radius: 50%;
+    height: 28px;
+    width: 29px;
+    padding-top: 2px;
+}

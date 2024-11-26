@@ -1,8 +1,15 @@
 <div class="d-flex text-center footer-nav w-100 bg-white py-2 px-4" style="z-index: 10000;">
-	<div *ngFor="let nav of navi" class=" footer-nav-item">
-		<div>
+	<div *ngFor="let nav of navi" class="footer-nav-item">
+		<div *ngIf="nav.isRoute" [routerLink]="nav.route">
+			<span [class]="nav.icon" [class.active-nav]="currentRoute === nav.route"></span>
+			<p class="footer-label">{{nav.display}} </p>
+		</div>
+
+		<div *ngIf="!nav.isRoute" data-bs-target="#exampleModalToggle" data-bs-toggle="modal">
 			<span [class]="nav.icon"></span>
 			<p class="footer-label">{{nav.display}}</p>
+			<span class="broder text-success"
+				style="text-align: center; border-radius:50%; width: 23px; position: absolute; top: 0px; font-size:13px">{{carts.length}}</span>
 		</div>
 	</div>
 </div>
