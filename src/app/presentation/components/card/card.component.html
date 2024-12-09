@@ -5,11 +5,11 @@
             <div *ngIf="product.discount.discount_type" class="ribbon-wrap">
                 <div *ngIf="product.discount.discount_type == 'fixed'" class="ribbon">
                     {{product.discount.discount_value}} ¥ off</div>
-                <div *ngIf="product.discount.discount_type == 'percentage'" class="ribbon">
-                    {{product.discount.discount_value}} %</div>
+                <div *ngIf="product.discount.discount_type == 'percent'" class="ribbon">
+                    {{product.discount.discount_value}} % off</div>
             </div>
             <div class="fav-container">
-                <div class="fav" style="padding-top: 2.1px;">
+                <div (click)="toggleFavorite(product.id)"  class="fav" style="padding-top: 2.1px;cursor:pointer">
                     <i class="bi bi-heart"></i>
                 </div>
             </div>
@@ -29,7 +29,7 @@
                             <small *ngIf="product.discount.discount_type == 'fixed'" >
                                 {{ getDiscountedPrice(product) }} ¥  
                             </small>
-                            <small *ngIf="product.discount.discount_type == 'percentage'" >
+                            <small *ngIf="product.discount.discount_type == 'percent'" >
                                 {{ getDiscountedPrice(product) }} ¥
                             </small>
                         </small>

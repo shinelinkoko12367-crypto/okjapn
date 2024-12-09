@@ -2,21 +2,20 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CollectionRepository } from '../repositories/collection.repository';
 import { CommonRepo } from '../repositories/common.repo';
+import { AuthService } from './auth.service';
 
 @Injectable({
     providedIn: 'root'
 })
 export class CommonServices {
 
-    constructor(private repo: CommonRepo) { }
+    constructor(private repo: CommonRepo, private authService: AuthService) { }
 
     public getBanners(): Observable<any> {
         return this.repo.getBanners();
     }
 
-    public getCategories(): Observable<any> {
-        return this.repo.getCategories();
-    }
+    
 
     public getTags(): Observable<any> {
         return this.repo.getTags();
@@ -34,7 +33,7 @@ export class CommonServices {
         return this.repo.getKiloSettings();
     }
 
-    public getAttachedCoupon(c_id:number): Observable<any> {
+    public getAttachedCoupon(c_id: number): Observable<any> {
         return this.repo.getAttachedCoupon(c_id);
     }
 
@@ -46,14 +45,14 @@ export class CommonServices {
         return this.repo.getProductByTargetAndName(target, name);
     }
 
-    orderNow(data : any): Observable<any> {
+    orderNow(data: any): Observable<any> {
         return this.repo.orderNow(data)
     }
     getPaymentLists(): Observable<any> {
         return this.repo.getPaymentLists();
     }
 
-    newPaymentTransaction(data : any): Observable<any> {
+    newPaymentTransaction(data: any): Observable<any> {
         return this.repo.newPaymentTransaction(data);
     }
 

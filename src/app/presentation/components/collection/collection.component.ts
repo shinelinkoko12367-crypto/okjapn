@@ -8,4 +8,8 @@ import { Component, Input } from '@angular/core';
 export class CollectionComponent {
   @Input() name: string = '';
   @Input() products: any = []
+  @Input() favoriteIDs: any = [];
+
+  
+
 }

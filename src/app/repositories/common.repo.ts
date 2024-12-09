@@ -22,6 +22,10 @@ export class CommonRepo {
         return this.http.get<any[]>(API_URL + 'tags');
     }
 
+    getUserDetails(): Observable<any> {
+        return this.http.get<any>(`${API_URL}user/profile`);
+    }
+
     getLocations(): Observable<any[]> {
         return this.http.get<any[]>(API_URL + 'locations');
     }
@@ -44,7 +48,7 @@ export class CommonRepo {
 
     getProductByTargetAndName(target: string, name: string): Observable<any[]> {
         if (target == 'tag') {
-            return this.http.get<any[]>(API_URL + 'products/tag/' + name);
+            return this.http.get<any[]>(API_URL + 'products/tags/' + name);
         }
         if (target == 'collection') {
             return this.http.get<any[]>(API_URL + 'collections/' + name);
@@ -60,7 +64,15 @@ export class CommonRepo {
         return this.http.get<any[]>(API_URL + 'payments/methods');
     }
 
-    newPaymentTransaction(data : any){
-        return this.http.post<any[]>(API_URL + 'payments/transaction/new',data);
+    newPaymentTransaction(data: any) {
+        return this.http.post<any[]>(API_URL + 'payments/transaction/new', data);
+    }
+
+    toggleFavorite(data: any) {
+        return this.http.post<any[]>(API_URL + 'favorite/toggle', data);
+    }
+
+    getFavoriteIDs(customer_id: number) {
+        return this.http.get<any[]>(API_URL + 'favorite/get-only-ids/?customer_id=' + customer_id);
     }
 }

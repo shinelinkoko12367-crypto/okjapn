@@ -5,6 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 import { API_URL } from '../config/url';
 
+
 @Injectable({
     providedIn: 'root'
 })
@@ -42,14 +43,7 @@ export class UserRepository {
         );
     }
 
-    getUserById(userId: string): Observable<any> {
-        return this.http.get<any>(`${API_URL}${userId}`).pipe(
-            catchError(error => {
-                console.error('Failed to fetch user:', error);
-                return throwError(error);
-            })
-        );
-    }
+
 
     updateUser(userId: string, userData: any): Observable<any> {
         return this.http.put<any>(`${API_URL}${userId}`, userData).pipe(
@@ -62,5 +56,23 @@ export class UserRepository {
 
     getProfile(): Observable<any> {
         return this.http.get<any>(`${API_URL}user/profile`);
+    }
+
+    updateProfile(data: any) {
+        return this.http.post<any>(`${API_URL}user/update`, data).pipe(
+            tap(response => {
+                if (response) {
+                    localStorage.setItem('profile', JSON.stringify(response.data));
+                }
+            }),
+            catchError(error => {
+                console.error('Update failed:', error);
+                return throwError(error);
+            })
+        );
+    }
+
+    updatePassword(data: any) {
+        return this.http.post<any>(`${API_URL}user/update/password`, data);
     }
 }

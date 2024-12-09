@@ -1,26 +1,29 @@
 import { Component } from '@angular/core';
-import { CommonServices } from 'src/app/services/common.service';
+import { CategoryServices } from 'src/app/services/category.service';
+
 
 @Component({
   selector: 'app-category',
   templateUrl: './category.component.html',
-
+  styleUrls: ['./category.component.css']
 })
 export class CategoryComponent {
 
   fetchLoading: boolean = true
   categories: any[] = [];
 
-  constructor(private services: CommonServices) { }
+  constructor(private services: CategoryServices) { }
   ngOnInit() {
-    this.services.getCategories().subscribe(
-      (response) => {
-        this.categories = response.data;
-        this.fetchLoading = false
-      },
-      (error) => {
-        this.fetchLoading = false
+    this.services.loading$.subscribe((loading) => {
+      this.fetchLoading = loading;
+    });
+
+    this.services.categories$.subscribe((categories) => {
+      if (categories.length === 0) {
+        this.services.getCategories();
+      } else {
+        this.categories = categories;
       }
-    );
+    });
   }
 }

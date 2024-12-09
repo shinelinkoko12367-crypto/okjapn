@@ -1,0 +1,44 @@
+.scrollable-container{
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+  .scrollable-navbar {
+    white-space: nowrap;
+    overflow-x: auto;
+    max-width:100vw;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  .scrollable-navbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .scrollable-navbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollable-item {
+    display: inline-block;
+  }
+  
+  .scroll-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.1);
+    border: none;
+    cursor: pointer;
+    /* padding: 10px;  */
+    z-index: 10;
+  }
+  
+  .scroll-arrow-left {
+    left: 6px;
+  }
+  
+  .scroll-arrow-right {
+    right: 0px;
+  }

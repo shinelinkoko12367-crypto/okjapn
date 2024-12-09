@@ -1,0 +1,61 @@
+<div (click)="goPreviousPage()" class="px-4 py-1 primary-bg-color sticky-top primary-text-color">
+    <i class="bi bi-arrow-left" style="cursor:pointer"></i>
+    &nbsp; Edit Profile
+</div>
+
+<div class="row mt-md-4 mt-md-2 mt-3  m-0 px-2">
+    <div class="col-md-4 offset-md-4 bg-light px-4 py-3 rounded">
+        <div>
+            First Name
+            <input *ngIf="loading" disabled class="form-control form-control-sm animated-background-edit-profile">
+            <input *ngIf="!loading" [(ngModel)]="first_name" class="form-control form-control-sm">
+        </div>
+        <div class="mt-2">
+            Last Name
+            <input *ngIf="loading" disabled class="form-control form-control-sm animated-background-edit-profile">
+            <input *ngIf="!loading" [(ngModel)]="last_name" class="form-control form-control-sm">
+        </div>
+        <div class="mt-2">
+            Email
+            <input *ngIf="loading" disabled class="form-control form-control-sm animated-background-edit-profile">
+            <input *ngIf="!loading" [(ngModel)]="email" class="form-control form-control-sm">
+        </div>
+        <div class="mt-2">
+            Phone
+            <input *ngIf="loading" disabled class="form-control form-control-sm animated-background-edit-profile">
+            <input *ngIf="!loading" [(ngModel)]="phone" class="form-control form-control-sm">
+        </div>
+        <div class="mt-2">
+            Gender
+            <input *ngIf="loading" disabled class="form-control form-control-sm animated-background-edit-profile">
+            <select *ngIf="!loading" [(ngModel)]="gender" class="form-control form-control-sm">
+                <option value="1">Male</option>
+                <option value="0">Female</option>
+            </select>
+        </div>
+        <div class="mt-2">
+            Date Of Birth
+            <input *ngIf="loading" disabled class="form-control form-control-sm animated-background-edit-profile">
+            <input *ngIf="!loading" [(ngModel)]="dob" type="date" class="form-control form-control-sm">
+        </div>
+        <div class="mt-2">
+            City
+            <input *ngIf="loading" disabled class="form-control form-control-sm animated-background-edit-profile">
+            <input *ngIf="!loading" [(ngModel)]="city" type="date" class="form-control form-control-sm">
+        </div>
+        <div class="mt-2">
+            Post Code
+            <input *ngIf="loading" disabled class="form-control form-control-sm animated-background-edit-profile">
+            <input *ngIf="!loading" [(ngModel)]="post_code" type="date" class="form-control form-control-sm">
+        </div>
+        <div class="mt-2">
+            Address
+            <input  *ngIf="loading" disabled class="form-control form-control-sm animated-background-edit-profile">
+            <textarea *ngIf="!loading" [(ngModel)]="address" class="form-control"></textarea>
+        </div>
+        <div class="mt-2">
+            <button (click)="update()" class="btn btn-sm border primary-bg-color primary-text-color">Update</button>
+        </div>
+    </div>
+</div>
+<br /><br /><br /><br />

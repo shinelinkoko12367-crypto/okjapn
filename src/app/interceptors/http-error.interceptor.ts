@@ -20,11 +20,12 @@ import {
     ValidationErrorIcon
 } from '../config/app-config';
 import { MessageService } from '../services/message.service';
+import { AuthService } from '../services/auth.service';
 
 @Injectable()
 export class ErrorInterceptor implements HttpInterceptor {
 
-    constructor(private messageService: MessageService) { }
+    constructor(private messageService: MessageService,private authService : AuthService) { }
 
     intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
         return next.handle(request).pipe(
@@ -72,6 +73,7 @@ export class ErrorInterceptor implements HttpInterceptor {
                 }
                 if (error.status === 401) {
                     this.messageService.setMessage(error.error.message, FailBGColor, UnauthorizedErrorIcon);
+                    this.authService.logout();
                 }
                 if (error.status === 500) {
                     this.messageService.setMessage("Server Error", FailBGColor, ServerErrorIcon);

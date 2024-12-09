@@ -1,7 +1,33 @@
-.search-style{
-    height: 40px;
+#popupBox {
+    position: absolute;
+    top: 50px;
+    left: 0;
     width: 100%;
-    border-radius: 4px;
-    border: 1px solid rgb(235, 235, 93);
     background-color: white;
+    border: 1px solid #ccc;
+    display: block;
+    z-index: 10;
+    height: auto;
+    /* overflow-y: auto; */
+    border-radius: 5px;
+}
+
+#suggestionsList {
+    list-style-type: none;
+    margin: 0;
+    padding: 10px;
+}
+
+#suggestionsList li {
+    padding: 8px;
+    cursor: pointer;
+}
+
+#suggestionsList li:hover {
+    background-color: #f0f0f0;
+}
+
+input:focus {
+    border: 2px solid #007bff; /* Example: blue border when input is focused */
+    outline: none; /* Remove default outline */
 }

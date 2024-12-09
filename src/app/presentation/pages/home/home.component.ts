@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CollectionServices } from 'src/app/services/collection.service';
+import { FavoriteServices } from 'src/app/services/favorite.service';
 
 @Component({
     selector: 'app-home',
@@ -10,11 +11,22 @@ export class HomeComponent {
 
     fetchLoading: boolean = true
     collections: any[] = [];
+    favoriteIDs: any;
 
-    constructor(private collectionServices: CollectionServices) { }
+    constructor(private collectionServices: CollectionServices,private favoriteSerivce : FavoriteServices) { }
     ngOnInit() {
         this.getlAll();
+        // this.favoriteSerivce.favoriteIDs$.subscribe((favoriteID) => {
+        //     if (favoriteID.length === 0) {
+        //         this.favoriteSerivce.getFavoriteIDs();
+        //     } else {
+        //         this.favoriteIDs = favoriteID;
+        //     }
+        // });
+        // console.log(this.favoriteIDs);
     }
+    
+    
     getlAll() {
         this.collectionServices.getAll().subscribe(
             (response) => {

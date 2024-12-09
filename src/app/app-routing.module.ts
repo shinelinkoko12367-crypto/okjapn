@@ -1,13 +1,17 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { LoginComponent } from './presentation/pages/auth/login/login.component';
-import { RegisterComponent } from './presentation/pages/auth/register/register.component';
+import { LoginComponent } from './presentation/pages/user/auth/login/login.component';
+import { RegisterComponent } from './presentation/pages/user/auth/register/register.component';
+import { CategoryComponent } from './presentation/pages/category/category.component';
 import { CheckoutComponent } from './presentation/pages/checkout/checkout.component';
 import { HomeComponent } from './presentation/pages/home/home.component';
 import { PaymentComponent } from './presentation/pages/payment/payment.component';
 import { ProductDetailComponent } from './presentation/pages/product-detail/product-detail.component';
 import { ProductListComponent } from './presentation/pages/product-list/product-list.component';
-import { ProfileComponent } from './presentation/pages/profile/profile.component';
+import { ProfileComponent } from './presentation/pages/user/profile/profile.component';
+import { EditProfileComponent } from './presentation/pages/user/edit-profile/edit-profile.component';
+import { ChangePasswordComponent } from './presentation/pages/user/change-password/change-password.component';
+import { FavoriteListComponent } from './presentation/pages/favorite-list/favorite-list.component';
 
 const routes: Routes = [
 	{
@@ -27,6 +31,20 @@ const routes: Routes = [
 		component: ProfileComponent
 	},
 	{
+		path: 'profile/edit',
+		component: EditProfileComponent
+	},
+	{
+		path: 'profile/change-password',
+		component: ChangePasswordComponent
+	},
+
+	{
+		path: 'favorite',
+		component: FavoriteListComponent
+	},
+
+	{
 		path: 'product/:uid',
 		component: ProductDetailComponent
 	},
@@ -41,6 +59,10 @@ const routes: Routes = [
 	{
 		path: 'payment',
 		component: PaymentComponent
+	},
+	{
+		path: 'categories',
+		component: CategoryComponent
 	},
 	
 ];

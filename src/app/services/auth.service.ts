@@ -1,6 +1,7 @@
 // src/app/services/auth.service.ts
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { CommonRepo } from '../repositories/common.repo';
 import { UserRepository } from '../repositories/user.repo';
 
 
@@ -8,7 +9,7 @@ import { UserRepository } from '../repositories/user.repo';
     providedIn: 'root'
 })
 export class AuthService {
-    constructor(private userRepository: UserRepository) { }
+    constructor(private userRepository: UserRepository, private common: CommonRepo) { }
 
     login(identifier: string, password: string, device_token: string): Observable<any> {
         return this.userRepository.login(identifier, password, device_token);
@@ -28,8 +29,8 @@ export class AuthService {
         return !!localStorage.getItem('token');
     }
 
-    getUserDetails(userId: string): Observable<any> {
-        return this.userRepository.getUserById(userId);
+    getUserDetails(): Observable<any> {
+        return this.common.getUserDetails();
     }
 
     getUserFromLocalStorage(): any {
@@ -39,5 +40,13 @@ export class AuthService {
 
     getProfile(): Observable<any> {
         return this.userRepository.getProfile();
+    }
+
+    updateProfile(data: any) {
+        return this.userRepository.updateProfile(data);
+    }
+
+    updatePassword(data: any) {
+        return this.userRepository.updatePassword(data);
     }
 }

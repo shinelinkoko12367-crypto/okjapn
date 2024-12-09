@@ -7,7 +7,7 @@ import { HomeComponent } from './presentation/pages/home/home.component';
 import { HeaderComponent } from './presentation/components/header/header.component';
 
 
-import { RegisterComponent } from './presentation/pages/auth/register/register.component';
+import { RegisterComponent } from './presentation/pages/user/auth/register/register.component';
 import { TopBarComponent } from './presentation/components/top-bar/top-bar.component';
 import { CardComponent } from './presentation/components/card/card.component';
 import { ProductDetailComponent } from './presentation/pages/product-detail/product-detail.component';
@@ -24,14 +24,21 @@ import { ProductListComponent } from './presentation/pages/product-list/product-
 import { CollectionComponent } from './presentation/components/collection/collection.component';
 import { CheckoutComponent } from './presentation/pages/checkout/checkout.component';
 
-import { LoginComponent } from './presentation/pages/auth/login/login.component';
+import { LoginComponent } from './presentation/pages/user/auth/login/login.component';
 import { ShowMessageComponent } from './presentation/components/show-message/show-message.component';
 import { GlobalHeaderInterceptor } from './interceptors/global-header.interceptor';
 import { ErrorInterceptor } from './interceptors/http-error.interceptor';
 import { DatePipe } from '@angular/common';
-import { ProfileComponent } from './presentation/pages/profile/profile.component';
+import { ProfileComponent } from './presentation/pages/user/profile/profile.component';
 import { PaymentComponent } from './presentation/pages/payment/payment.component';
 import { StoreModule } from '@ngrx/store';
+import { SearchPopupComponent } from './presentation/components/search-popup/search-popup.component';
+import { SearchInputComponent } from './presentation/components/search-input/search-input.component';
+import { EditProfileComponent } from './presentation/pages/user/edit-profile/edit-profile.component';
+import { ChangePasswordComponent } from './presentation/pages/user/change-password/change-password.component';
+import { FavoriteListComponent } from './presentation/pages/favorite-list/favorite-list.component';
+
+
 
 @NgModule({
   declarations: [
@@ -55,7 +62,12 @@ import { StoreModule } from '@ngrx/store';
     CollectionComponent,
     CheckoutComponent,
     ProfileComponent,
-    PaymentComponent
+    PaymentComponent,
+    SearchPopupComponent,
+    SearchInputComponent,
+    EditProfileComponent,
+    ChangePasswordComponent,
+    FavoriteListComponent
   ],
   imports: [
     BrowserModule,

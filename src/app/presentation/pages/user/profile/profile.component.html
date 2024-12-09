@@ -11,25 +11,26 @@
                     <div class=" border-0 p-0">
                         <div class="card-body p-md-4 p-2 d-flex" style="gap: 20px;">
                             <div class="pt-2">
-                                <img src="https://res.cloudinary.com/alexandracaulea/image/upload/v1582179610/user_fckc9f.jpg"
-                                    alt="User image" style="width: 70px;height:70px;border-radius: 50%;" />
+                                <img  [src]="profile?.avator" alt="avator" (error)="onImageError($event)"
+                                    style="width: 70px;height:70px;border-radius: 50%;" />
+                                    
                             </div>
                             <div class="pt-2">
-                                <h6 class="card-title mt-2">Full Name</h6>
-                                <p class="card-text">Welcome Member</p>
+                                <h6 class="card-title mt-2">{{profile?.first_name}} {{profile?.last_name}}</h6>
+                                <p class="card-text">{{profile?.member}} Member</p>
                             </div>
                         </div>
                     </div>
                     <div class="bg-info d-flex align-items-center justify-content-between px-2 py-2">
-                        <span>dfjdk322@gml.com</span>
-                        <span class="text-end">30</span>
+                        <span>{{profile.email}}</span>
+                        <span class="text-end">{{profile.point}}</span>
                     </div>
                 </div>
                 <div class="col-md-6 px-0 offset-md-3 mt-2 rounded">
-                    <div class="p-2 d-flex justify-content-between align-items-center"
-                        style="background-color: #fcfcfe;">
+                    <div routerLink="/profile/edit" class="p-2 d-flex justify-content-between align-items-center"
+                        style="background-color: #fcfcfe;cursor: pointer;">
                         <div class="text-danger">
-                            <button class="text-danger custom-icon-containger"><i
+                            <button  class="text-danger custom-icon-containger"><i
                                     class="bi bi-person-fill"></i></button>
                             &nbsp; Edit Profile
                         </div>
@@ -37,8 +38,8 @@
                             <i class="bi bi-arrow-right-circle"></i>
                         </div>
                     </div>
-                    <div class="p-2 d-flex justify-content-between align-items-center mt-2"
-                        style="background-color: #fcfcfe;">
+                    <div routerLink="/profile/change-password"  class="p-2 d-flex justify-content-between align-items-center mt-2"
+                        style="background-color: #fcfcfe;cursor: pointer;">
                         <div class="text-danger">
                             <button class="text-danger custom-icon-containger">
                                 <i class="bi bi-key-fill"></i>
@@ -50,7 +51,7 @@
                         </div>
                     </div>
                     <div class="p-2 d-flex justify-content-between align-items-center mt-2"
-                        style="background-color: #fcfcfe;">
+                        style="background-color: #fcfcfe;cursor: pointer;">
                         <div class="text-danger">
                             <button class="text-danger custom-icon-containger">
                                 <i class="bi bi-clock-history"></i>
@@ -62,7 +63,7 @@
                         </div>
                     </div>
                     <div class="p-2 d-flex justify-content-between align-items-center mt-2"
-                        style="background-color: #fcfcfe;">
+                        style="background-color: #fcfcfe;cursor: pointer;">
                         <div class="text-danger">
                             <button class="text-danger custom-icon-containger">
                                 <i class="bi bi-person-badge"></i>
@@ -74,7 +75,7 @@
                         </div>
                     </div>
                     <div class="p-2 d-flex justify-content-between align-items-center mt-2"
-                        style="background-color: #fcfcfe;">
+                        style="background-color: #fcfcfe;cursor: pointer;">
                         <div class="text-danger">
                             <button class="text-danger custom-icon-containger">
                                 <i class="bi bi-chat-right-text-fill"></i>
@@ -85,8 +86,8 @@
                             <i class="bi bi-arrow-right-circle"></i>
                         </div>
                     </div>
-                    <div class="p-2 d-flex justify-content-between align-items-center mt-2"
-                        style="background-color: #fcfcfe;">
+                    <div routerLink="/favorite" class="p-2 d-flex justify-content-between align-items-center mt-2"
+                        style="background-color: #fcfcfe;cursor: pointer;">
                         <div class="text-danger">
                             <button class="text-danger custom-icon-containger">
                                 <i class="bi bi-heart-fill"></i>
@@ -98,9 +99,9 @@
                         </div>
                     </div>
                     <div class="p-2 d-flex justify-content-between align-items-center mt-2"
-                        style="background-color: #fcfcfe;">
+                        style="background-color: #fcfcfe;cursor: pointer;">
                         <div class="text-danger">
-                            <button class="text-danger custom-icon-containger">
+                            <button (click)="Logout()" class="text-danger custom-icon-containger">
                                 <i class="bi bi-box-arrow-right"></i>
                             </button>
                             &nbsp; Logout

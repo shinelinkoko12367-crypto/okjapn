@@ -57,47 +57,8 @@
 }
 
 
-$font: "Roboto", sans-serif;
-$bgColor: #fff;
-$fbBgColor: #fff;
-//$fbBorder: 1px solid;
-//$fbBorderColor: #e5e6e9 #dfe0e4 #d0d1d5;
-//$fbBorderRadius: 3px;
-$fontColor: #333;
-$weight300: 300;
-//$maxWidth: 472px;
-//$minHeight: 200px;
+
 @import url("https://fonts.googleapis.com/css?family=Roboto:300,400");
-
-body {
-    background-color: $bgColor;
-    width: 1212px;
-    margin: 0 auto;
-}
-
-.timeline-wrapper h2 {
-    text-align: center;
-    color: $fontColor;
-    font-family: $font;
-    font-weight: $weight300;
-}
-
-.timeline-wrapper {
-    margin-top: 5%;
-}
-
-.timeline-item {
-    background: $fbBgColor;
-    //border: $fbBorder;
-    //border-color: $fbBorderColor;
-    //border-radius: $fbBorderRadius;
-    padding: 4px;
-    //margin: 0 auto;
-    //max-width: $maxWidth;
-    //min-height: $minHeight;
-    width: 190px;
-    display: inline-block;
-}
 
 @keyframes placeHolderShimmer {
     0% {

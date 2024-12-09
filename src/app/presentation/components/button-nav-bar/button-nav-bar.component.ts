@@ -17,10 +17,10 @@ export class ButtonNavBarComponent {
 			bootstrapModal: null,
 		},
 		{
-			display: "Category",
+			display: "Favourite",
 			isRoute: true,
-			route: "/favourite",
-			icon: "bi bi-list-check",
+			route: "/favorite",
+			icon: "bi bi-heart",
 			bootstrapModal: null,
 		},
 		{

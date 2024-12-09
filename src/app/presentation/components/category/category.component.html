@@ -1,12 +1,19 @@
-<div class="bg-white px-md-5 pt-4">
+<!-- <div class="bg-white px-md-5 pt-4">
     <div>
         <div class=" px-3 pt-2 pb-4 rounded" style="background-color: rgb(252, 252, 254);">
             <h6 class="d-flex justify-content-between" >
                 Categories  
             </h6>
             <div class="border-bottom"></div>
-            <div class="row mt-2 m-0 p-0">
-                <div *ngFor="let category of categories"  [routerLink]="['/product', 'category', category.name]" class="col-md-2 mt-1 p-1 col-6">
+            <div class="d-flex" style="max-width: 100%;gap: 30px;">
+                <div *ngFor="let category of categories"  [routerLink]="['/product', 'category', category.name]" class="">
+                    <div class="p-1 border rounded text-center text-muted" style="background-color: #ffffff;cursor: pointer;position: relative;">
+                        <span style="position: absolute;top:8px" class="badge text-bg-light rounded-pill text-muted">{{category.products_count}}</span>
+                        <img  [src]="'https://api.okstore.infinitecraftglobaltrading.com/'+ category.img"  style="width: 100%; height: 70px; object-fit: contain;">
+                        <small>&nbsp;{{category.name}}</small>
+                    </div>
+                </div>
+                <div *ngFor="let category of categories"  [routerLink]="['/product', 'category', category.name]" class="">
                     <div class="p-1 border rounded text-center text-muted" style="background-color: #ffffff;cursor: pointer;position: relative;">
                         <span style="position: absolute;top:8px" class="badge text-bg-light rounded-pill text-muted">{{category.products_count}}</span>
                         <img  [src]="'https://api.okstore.infinitecraftglobaltrading.com/'+ category.img"  style="width: 100%; height: 70px; object-fit: contain;">
@@ -16,6 +23,31 @@
             </div>
         </div>
     </div>    
+</div> -->
+
+<div class="px-md-5 mt-4">
+    <div style="background-color: rgb(252, 252, 254);" class="p-3 rounded">
+
+        <h6 class="d-flex justify-content-between">
+            Categories
+        </h6>
+        <div class="border-bottom"></div>
+        <div class="mt-2">
+            <div id="navbarScroll m-0 p-0">
+                <ul class="mb-2 mb-lg-0 scrollable-navbar m-0 p-0">
+                    <li *ngFor="let category of categories" class="mx-1 btn btn-sm border"
+                        [routerLink]="['/product', 'category', category.name]">
+                        <a class="" style="font-size: 13px;">
+                            <img [src]="'https://api.okstore.infinitecraftglobaltrading.com/'+ category.img"
+                                style="width: 100%; height: 50px; object-fit: contain;">
+                            <br>
+                            {{category.name}}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
 </div>
 
 <!-- 
