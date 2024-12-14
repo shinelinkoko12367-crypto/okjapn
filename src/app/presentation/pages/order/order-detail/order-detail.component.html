@@ -1,0 +1,140 @@
+<div (click)="goPreviousPage()"
+    class="px-4 py-2 primary-bg-color sticky-top primary-text-color d-flex justify-content-between">
+    <div>
+        <i class="bi bi-arrow-left" style="cursor:pointer"></i>
+        &nbsp; Orders
+    </div>
+    <span class="badge  primary-text-color" *ngIf="!loading">
+        {{order_no}}
+    </span>
+</div>
+
+
+<div class="mx-md-3 mx-0 mt-md-4 mt-2 pb-5">
+    <div class="row m-0 p-0  rounded">
+        <div class="col-md-4 mt-2">
+            <div class="card p-2 border-0" style="background-color: #fcfcfe;">
+                <h6 class="border-bottom pb-2 ">Items</h6>
+                <div *ngFor="let item of order.items" class="d-flex">
+                    <div class="flex-shrink-0 mt-2">
+                        <img (error)="onImageError($event)" [src]="item.product.thumbnail" style="height: 70px;" class="img-fluid rounded">
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <p class="m-0 p-0">{{item.product.name}}</p>
+                        <p class="m-0 p-0"><small>{{item.price}}</small></p>
+                        <p class="m-0 p-0"> <small>Qty : {{item.qty}}, {{item.qty}} kg,</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mt-2">
+            <div class="card border-0 p-3" style="background-color: #fcfcfe;">
+                <h6 class="border-bottom pb-2 ">Invoice</h6>
+                <div class="row">
+                    <div class="col-4">
+                        Order No
+                    </div>
+                    <div class="col-8 text-end mt-1">
+                        {{order.order_no}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        Order Date
+                    </div>
+                    <div class="col-6 text-end ">
+                        {{order.order_date}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        Price
+                    </div>
+                    <div class="col-6 text-end ">
+                        {{order.total_sale_price}}
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col-6">
+                        Kg
+                    </div>
+                    <div class="col-6 text-end ">
+                        {{order.total_kg}} kg
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col-6">
+                        Delliver Fees
+                    </div>
+                    <div class="col-6 text-end ">
+                        {{order.total_kg_price + order.location_fees}}
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col-6">
+                        Coupon
+                    </div>
+                    <div class="col-6 text-end ">
+                        {{order.coupon_reward}}
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col-6">
+                        Discount
+                    </div>
+                    <div class="col-6 text-end ">
+                        {{order.total_discount}}
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col-6">
+                        Tax
+                    </div>
+                    <div class="col-6 text-end ">
+                        {{order.tax}}
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col-6">
+                        Grand Total
+                    </div>
+                    <div class="col-6 text-end ">
+                        {{order.grand_total}}
+                    </div>
+                </div>
+            </div>
+            <div class="card border-0 p-3 mt-2" style="background-color: #fcfcfe;">
+                <h6 class="border-bottom pb-2">Shipping</h6>
+                <div class="row mt-1">
+                    <div class="col-6">
+                        City
+                    </div>
+                    <div class="col-6 text-end ">
+                        {{order.city.name}}
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col-6">
+                        Address
+                    </div>
+                    <div class="col-6 text-end ">
+                        {{order.shipping_address}}
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col-6">
+                        Time
+                    </div>
+                    <div class="col-6 text-end ">
+                        {{order.time}}
+                    </div>
+                </div>
+            </div>
+            <div class="card border-0 p-3 mt-2" style="background-color: #fcfcfe;">
+                <h6 class="border-bottom pb-2">Note</h6>
+                {{order.note}}
+            </div>
+        </div>
+        
+    </div>
+</div>

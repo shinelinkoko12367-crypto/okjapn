@@ -15,7 +15,7 @@ export class CommonServices {
         return this.repo.getBanners();
     }
 
-    
+
 
     public getTags(): Observable<any> {
         return this.repo.getTags();
@@ -48,12 +48,21 @@ export class CommonServices {
     orderNow(data: any): Observable<any> {
         return this.repo.orderNow(data)
     }
+
     getPaymentLists(): Observable<any> {
         return this.repo.getPaymentLists();
     }
 
     newPaymentTransaction(data: any): Observable<any> {
         return this.repo.newPaymentTransaction(data);
+    }
+
+    getOrderSummary(c_id: number, from: any, to: any): Observable<any> {
+        return this.repo.getOrderSummary(c_id, from, to);
+    }
+
+    getOrderDetail(c_id: number, order_no: string,): Observable<any> {
+        return this.repo.getOrderDetail(c_id, order_no);
     }
 
 }

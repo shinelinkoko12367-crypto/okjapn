@@ -37,6 +37,8 @@ import { SearchInputComponent } from './presentation/components/search-input/sea
 import { EditProfileComponent } from './presentation/pages/user/edit-profile/edit-profile.component';
 import { ChangePasswordComponent } from './presentation/pages/user/change-password/change-password.component';
 import { FavoriteListComponent } from './presentation/pages/favorite-list/favorite-list.component';
+import { OrderListComponent } from './presentation/pages/order/order-list/order-list.component';
+import { OrderDetailComponent } from './presentation/pages/order/order-detail/order-detail.component';
 
 
 
@@ -67,7 +69,9 @@ import { FavoriteListComponent } from './presentation/pages/favorite-list/favori
     SearchInputComponent,
     EditProfileComponent,
     ChangePasswordComponent,
-    FavoriteListComponent
+    FavoriteListComponent,
+    OrderListComponent,
+    OrderDetailComponent
   ],
   imports: [
     BrowserModule,

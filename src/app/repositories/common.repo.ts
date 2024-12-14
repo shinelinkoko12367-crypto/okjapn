@@ -75,4 +75,13 @@ export class CommonRepo {
     getFavoriteIDs(customer_id: number) {
         return this.http.get<any[]>(API_URL + 'favorite/get-only-ids/?customer_id=' + customer_id);
     }
+
+
+    getOrderSummary(c_id: number, from: any, to: any) {
+        return this.http.get<any[]>(API_URL + `orders/summary/?c_id= ${c_id}&from=${from}&to=${to}`);
+    }
+
+    getOrderDetail(c_id: number, order_no: string) {
+        return this.http.get<any[]>(API_URL + `orders/detail/?c_id= ${c_id}&order_no=${order_no}`);
+    }
 }
