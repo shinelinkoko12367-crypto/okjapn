@@ -49,4 +49,9 @@ export class FavoriteServices {
         return this.repo.toggleFavorite(data);
     }
 
+
+    getFavorite(c_id: number): Observable<any> {
+        return this.repo.getFavorite(c_id);
+    }
+
 }

@@ -3,20 +3,9 @@
     &nbsp; Favorite
 </div>
 
-<div class="row mt-md-4 mt-md-2 mt-4  m-0 px-2">
-    
+<div *ngIf="loading">
+    <app-card-loading></app-card-loading>
 </div>
-
-
-
-
-
-<!-- "first_name": "Ok ",
-"last_name": "Store",
-"email": "okstore@gmail.com",
-"phone": null,
-"gender": "0",
-"dob": "26-05-2000",
-"city": "mdy",
-"post_code": "1234",
-"address": "Aung Thekite", -->
+<div *ngIf="!loading">
+    <app-card [products]="favorite"></app-card>
+</div>

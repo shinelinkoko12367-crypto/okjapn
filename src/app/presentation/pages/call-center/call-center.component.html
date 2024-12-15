@@ -1,0 +1,45 @@
+<div (click)="goPreviousPage()"
+    class="px-2 py-2 primary-bg-color sticky-top primary-text-color d-flex justify-content-between align-items-center">
+    <div>
+        <i class="bi bi-arrow-left" style="cursor:pointer"></i>
+        &nbsp; Call Center
+    </div>
+    <span class="badge font-12   primary-text-color" *ngIf="!loading">
+
+    </span>
+</div>
+
+
+<div class="row mt-md-4 mt-md-2 mt-3  m-0 mx-2">
+    <div class="col-md-4 offset-md-4 bg-light  py-3 rounded">
+        <div>
+            <h6>
+                Call us on mobile
+            </h6>
+            <h6 class="ms-1 text-muted">0978773232232 / 0942323023</h6>
+            <button class="btn btn-sm primary-bg-color text-white w-100 mt-2">
+                <i class="bi bi-phone" > Call us </i>
+            </button>
+        </div>
+        <hr>
+        <div>
+            <h6>
+                Reach us online
+            </h6>
+            <button class="btn btn-sm primary-bg-color   text-white  mt-2">
+                <i class="bi bi-phone" > Messenger </i>
+            </button>
+            &nbsp;
+            <button class="btn btn-sm primary-bg-color   text-white  mt-2">
+                <i class="bi bi-phone" > Viber</i>
+            </button>
+            &nbsp;
+            <button class="btn btn-sm primary-bg-color   text-white  mt-2">
+                <i class="bi bi-phone" > Telegarm</i>
+            </button> <br>
+            <button class="btn btn-sm primary-bg-color   text-white  mt-2 ">
+                <i class="bi bi-phone" > Email</i>
+            </button>
+        </div>
+    </div>
+</div>

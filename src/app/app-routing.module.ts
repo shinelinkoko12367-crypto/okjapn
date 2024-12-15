@@ -14,6 +14,9 @@ import { ChangePasswordComponent } from './presentation/pages/user/change-passwo
 import { FavoriteListComponent } from './presentation/pages/favorite-list/favorite-list.component';
 import { OrderListComponent } from './presentation/pages/order/order-list/order-list.component';
 import { OrderDetailComponent } from './presentation/pages/order/order-detail/order-detail.component';
+import { NotiComponent } from './presentation/pages/notifications/noti/noti.component';
+import { CallCenterComponent } from './presentation/pages/call-center/call-center.component';
+import { MembershipComponent } from './presentation/pages/membership/membership.component';
 
 const routes: Routes = [
 	{
@@ -74,6 +77,18 @@ const routes: Routes = [
 	{
 		path: 'orders/detail/:no',
 		component: OrderDetailComponent
+	},
+	{
+		path: 'noti',
+		component: NotiComponent
+	},
+	{
+		path: 'call-center',
+		component: CallCenterComponent
+	},
+	{
+		path: 'membership',
+		component: MembershipComponent
 	},
 ];
 

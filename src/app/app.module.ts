@@ -39,6 +39,9 @@ import { ChangePasswordComponent } from './presentation/pages/user/change-passwo
 import { FavoriteListComponent } from './presentation/pages/favorite-list/favorite-list.component';
 import { OrderListComponent } from './presentation/pages/order/order-list/order-list.component';
 import { OrderDetailComponent } from './presentation/pages/order/order-detail/order-detail.component';
+import { NotiComponent } from './presentation/pages/notifications/noti/noti.component';
+import { CallCenterComponent } from './presentation/pages/call-center/call-center.component';
+import { MembershipComponent } from './presentation/pages/membership/membership.component';
 
 
 
@@ -71,7 +74,10 @@ import { OrderDetailComponent } from './presentation/pages/order/order-detail/or
     ChangePasswordComponent,
     FavoriteListComponent,
     OrderListComponent,
-    OrderDetailComponent
+    OrderDetailComponent,
+    NotiComponent,
+    CallCenterComponent,
+    MembershipComponent
   ],
   imports: [
     BrowserModule,
