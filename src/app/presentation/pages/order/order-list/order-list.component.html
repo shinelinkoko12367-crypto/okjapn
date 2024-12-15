@@ -1,4 +1,5 @@
-<div (click)="goPreviousPage()" class="px-4 py-2 primary-bg-color sticky-top primary-text-color d-flex justify-content-between">
+<div (click)="goPreviousPage()"
+    class="px-4 py-2 primary-bg-color sticky-top primary-text-color d-flex justify-content-between">
     <div>
         <i class="bi bi-arrow-left" style="cursor:pointer"></i>
         &nbsp; Orders
@@ -24,14 +25,20 @@
     </div>
 </div>
 
-<div *ngIf="!loading" class="row mt-md-4 mt-md-2 mt-3 px-md-5 mx-md-5  m-0 px-2">
+<div *ngIf="!loading && orderlist.length <= 0" class="row mt-md-4 mt-md-2 mt-3 px-md-5 mx-md-5  m-0 px-2">
+    <div class="mt-2 col-md-6 text-center  offset-md-3 bg-light px-3 py-4 text-muted rounded border">
+        Order Not Found <i class="bi bi-cart-x-fill"></i>
+    </div>
+</div>
+
+<div *ngIf="!loading && orderlist.length > 0" class="row mt-md-4 mt-md-2 mt-3 px-md-5 mx-md-5  m-0 px-2">
     <div class="mt-2 col-md-6 offset-md-3  py-2 rounded p-0">
         <div class="d-flex m-0 p-0" style="gap: 10px;">
-            <input type="date" class="form-control form-control-sm">
-            <input type="date" class="form-control form-control-sm">
+            <input [(ngModel)]="from" type="date" class="form-control form-control-sm">
+            <input [(ngModel)]="to" type="date" (change)="search()" class="form-control form-control-sm">
         </div>
     </div>
-    <div [routerLink]="'/orders/detail/'+item.order_no" *ngFor="let item of orderlist"
+    <div [routerLink]="'/orders/detail/'+item.order_no" *ngFor="let item of orderlist" style="cursor: pointer;"
         class="mt-2 col-md-6 offset-md-3 bg-light px-3 py-2 rounded border">
         <div class="d-flex justify-content-between">
             <div class="text-muted font-13">
@@ -51,4 +58,5 @@
         </div>
     </div>
 </div>
+
 <br /><br /><br /><br />

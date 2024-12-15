@@ -11,7 +11,10 @@ import { CommonServices } from 'src/app/services/common.service';
 export class OrderListComponent {
 
 	orderlist: any[] = [];
+	from = ''
+	to = ''
 	loading = true;
+	user: any;
 	constructor(
 		private authService: AuthService,
 		private router: Router,
@@ -24,10 +27,24 @@ export class OrderListComponent {
 			this.router.navigate(['/login']);
 			return;
 		}
-		const user = this.authService.getUserFromLocalStorage();
-		this.commonService.getOrderSummary(user.id, null, null).subscribe((res) => {
+		this.user = this.authService.getUserFromLocalStorage();
+		this.commonService.getOrderSummary(this.user.id, null, null).subscribe((res) => {
 			this.loading = false;
-			this.orderlist = res.data;
+			this.orderlist = res.data.orders;
+			this.from = res.data.filter.from;
+			this.to = res.data.filter.to;
+		}, (err) => {
+			this.loading = false;
+		});
+	}
+
+	search() {
+		this.loading = true
+		this.commonService.getOrderSummary(this.user.id, this.from, this.to).subscribe((res) => {
+			this.loading = false;
+			this.orderlist = res.data.orders;
+			this.from = res.data.filter.from;
+			this.to = res.data.filter.to;
 		}, (err) => {
 			this.loading = false;
 		});

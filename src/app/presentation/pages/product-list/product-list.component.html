@@ -1,27 +1,18 @@
-<div style="position: relative;min-height:100vh">
-    <app-top-bar></app-top-bar>
-    <div class="bg-white">
-        <div style="height: 36px;"></div>
-        <div class="bg-white  w-100 pt-3 m-0 pt-0 pb-5  px-5">
-            <h5 class="mt-2 border-bottom pb-2">{{target}} / {{name}}</h5>
-            <div class="mx-2">
-                <app-card [products]="products"></app-card>
-            </div>
-        </div>
-        <div *ngIf="!fetchLoading && products.length < 1" class="pb-5">
-            <h4 class="text-danger my-5  text-center">No Items</h4>
-        </div>
-    </div>
-
-    <div *ngIf="fetchLoading" class="bg-white pt-3 px-3  b-5">
-        <div class="px-md-4 pb-5">
-            <div *ngFor="let num of [1,2,3]">
-                <app-card-loading></app-card-loading>
-            </div>
-        </div>
-    </div>
-    <div class="pt-4">
-        <app-footer></app-footer>    
-    </div>
-    <!-- <app-button-nav-bar class="button-nav-bar-mobile"></app-button-nav-bar> -->
+<app-top-bar></app-top-bar>
+<div style="height: 100px;" class="hide-on-sm"></div>
+<div class="px-md-5">
+    <h6 class="mt-2 mx-2 border-bottom pb-2">{{target}} / {{name}}</h6>
+    <app-card [products]="products"></app-card>
 </div>
+<br><br><br><br>
+<div *ngIf="!fetchLoading && products.length < 1" class="pb-5">
+    <h4 class="text-danger my-5  text-center">No Item Found</h4>
+</div>
+<div *ngIf="fetchLoading" class="bg-white pt-3 px-3  b-5">
+    <div class="px-md-4 pb-5">
+        <div *ngFor="let num of [1,2,3]">
+            <app-card-loading></app-card-loading>
+        </div>
+    </div>
+</div>
+<app-button-nav-bar class="hide-on-md"></app-button-nav-bar>

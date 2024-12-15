@@ -1,7 +1,9 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { DOMAIN } from 'src/app/config/url';
 import { AuthService } from 'src/app/services/auth.service';
 import { CommonServices } from 'src/app/services/common.service';
+
 
 @Component({
 	selector: 'app-order-detail',
@@ -10,10 +12,10 @@ import { CommonServices } from 'src/app/services/common.service';
 })
 export class OrderDetailComponent {
 
-	order: any = {}; 
-
+	order: any = {};
 	loading = true;
 	order_no = '';
+	domain = DOMAIN;
 	constructor(
 		private authService: AuthService,
 		private router: Router,
@@ -35,7 +37,6 @@ export class OrderDetailComponent {
 
 		this.commonService.getOrderDetail(user.id, this.order_no).subscribe((res) => {
 			this.loading = false;
-			console.log(res);
 			this.order = res.data;
 		}, (err) => {
 			this.loading = false;
@@ -46,7 +47,7 @@ export class OrderDetailComponent {
 		window.history.back();
 	}
 	onImageError(event: Event): void {
-        const imgElement = event.target as HTMLImageElement;
-        imgElement.src = 'https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png'; // Add the path to your fake image here
-    }
+		const imgElement = event.target as HTMLImageElement;
+		imgElement.src = 'https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png'; // Add the path to your fake image here
+	}
 }
