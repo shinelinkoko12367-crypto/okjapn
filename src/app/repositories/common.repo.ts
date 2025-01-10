@@ -76,6 +76,10 @@ export class CommonRepo {
         return this.http.get<any[]>(API_URL + 'favorite?customer_id=' + customer_id);
     }
 
+    getNoti(customer_id: number) {
+        return this.http.get<any[]>(API_URL + 'noti?customer_id=' + customer_id);
+    }
+
     getFavoriteIDs(customer_id: number) {
         return this.http.get<any[]>(API_URL + 'favorite/get-only-ids/?customer_id=' + customer_id);
     }

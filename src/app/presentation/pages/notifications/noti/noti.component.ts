@@ -10,15 +10,15 @@ import { CommonServices } from 'src/app/services/common.service';
 })
 export class NotiComponent {
 
-  orderlist: any[] = [];
-  from = ''
-  to = ''
+  system: any[] = [];
+  transactions: any[] = [];
   loading = true;
-  user: any;
+  tab = "System";
+  user : any;
   constructor(
     private authService: AuthService,
     private router: Router,
-    private commonService: CommonServices
+    private serivce: CommonServices
   ) {
 
   }
@@ -28,27 +28,21 @@ export class NotiComponent {
       return;
     }
     this.user = this.authService.getUserFromLocalStorage();
-    this.commonService.getOrderSummary(this.user.id, null, null).subscribe((res) => {
-      this.loading = false;
-      this.orderlist = res.data.orders;
-      this.from = res.data.filter.from;
-      this.to = res.data.filter.to;
+    this.serivce.getNoti(this.user.id).subscribe((res) => {
+      this.transactions = res.data.transactions;
+      this.system = res.data.system;
+      console.log(this.system)
+      
+      this.loading = false
     }, (err) => {
-      this.loading = false;
-    });
+      this.loading = false
+    })
   }
 
-  search() {
-    this.loading = true
-    this.commonService.getOrderSummary(this.user.id, this.from, this.to).subscribe((res) => {
-      this.loading = false;
-      this.orderlist = res.data.orders;
-      this.from = res.data.filter.from;
-      this.to = res.data.filter.to;
-    }, (err) => {
-      this.loading = false;
-    });
+  changeTab(name : string){
+    this.tab = name;
   }
+
 
   goPreviousPage(): void {
     window.history.back();
