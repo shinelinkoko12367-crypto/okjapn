@@ -4,7 +4,7 @@
             style="position: absolute; overflow: hidden; border: 1px solid rgb(241, 235, 235)">
             <div *ngIf="product.discount.discount_type" class="ribbon-wrap">
                 <div *ngIf="product.discount.discount_type == 'fixed'" class="ribbon">
-                    {{product.discount.discount_value}} ¥ off</div>
+                    {{product.discount.discount_value}} 円 off</div>
                 <div *ngIf="product.discount.discount_type == 'percent'" class="ribbon">
                     {{product.discount.discount_value}} % off</div>
             </div>
@@ -27,17 +27,17 @@
                     <h6 class="card-title  primary-text-color" style="font-size: 12px;cursor: pointer;">
                         <small *ngIf="product.discount.discount_type != null">
                             <small *ngIf="product.discount.discount_type == 'fixed'" >
-                                {{ getDiscountedPrice(product) }} ¥  
+                                {{ getDiscountedPrice(product) }} 円  
                             </small>
                             <small *ngIf="product.discount.discount_type == 'percent'" >
-                                {{ getDiscountedPrice(product) }} ¥
+                                {{ getDiscountedPrice(product) }} 円
                             </small>
                         </small>
                         <small *ngIf="!product.discount.discount_type">
-                            {{ product.base_price }} ¥
+                            {{ product.base_price }} 円
                         </small>
                         <small *ngIf="product.discount.discount_type" class="text-muted text-decoration-line-through">
-                            {{ product.base_price }} ¥
+                            {{ product.base_price }} 円
                         </small>
                     </h6>
                 </div>

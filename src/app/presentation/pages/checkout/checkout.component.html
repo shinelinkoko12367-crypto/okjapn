@@ -44,12 +44,17 @@
                     </div>
                     <div class="mt-3">
                         <label class="text-muted">Phone</label>
-                        <input [(ngModel)]="phone" type="tel" class="form-control form-control-sm" rows="2" />
+                        <input [(ngModel)]="phone" type="tel" class="form-control form-control-sm" rows="2" placeholder="" />
                     </div>
                     <div class=" mt-3">
                         <label class="text-muted">Time </label>
-                        <select class="form-select form-select-sm" [(ngModel)]="time">
-                            <option  *ngFor="let time of deliTimes">{{time}}</option>
+                        <select *ngIf="current_lang == 'en'" class="form-select form-select-sm" [(ngModel)]="time">
+                            <option>Afternoon</option>
+                            <option *ngFor="let time of deliTimes">{{time}} PM</option>
+                        </select>
+                        <select *ngIf="current_lang == 'jp'" class="form-select form-select-sm" [(ngModel)]="time">
+                            <option selected>希望なし</option>
+                            <option  *ngFor="let time of deliTimes">{{time}} 1時</option>
                         </select>
                     </div>
                     <div class="mt-3">
@@ -80,7 +85,7 @@
                         <div class="col-6 text-muted">Price</div>
                         <div class="col-6 text-muted">
                             <p *ngIf="carts.length > 0" class="fw-bold text-end p-0 m-0 " style="font-size: 13px;">
-                                &nbsp;&nbsp; {{ cartService.calculateTotal() }} ¥
+                                &nbsp;&nbsp; {{ cartService.calculateTotal() }} 円
                             </p>
                         </div>
                     </div>
@@ -95,13 +100,13 @@
                     <div class="row mt-1">
                         <div class="col-6 text-muted">Delliver Fees</div>
                         <div class="col-6 text-muted text-end">
-                            {{location_fees + getKiloPrice()}} ¥
+                            {{location_fees + getKiloPrice()}} 円
                         </div>
                     </div>
                     <div class="row mt-1">
                         <div class="col-6 text-muted">Tax ({{taxPercent}} %)</div>
                         <div class="col-6 text-muted text-end">
-                            {{ taxPercent / 100 * cartService.calculateTotal() }} ¥
+                            {{ taxPercent / 100 * cartService.calculateTotal() }} 円
                         </div>
                     </div>
                     <div class="row mt-1">
@@ -110,7 +115,7 @@
                             <span *ngIf="discountedObj?.discount_type == 'fixed'">off</span>)
                         </div>
                         <div class="col-6 text-muted text-end">
-                            {{discountedObj?.discounted}} ¥
+                            {{discountedObj?.discounted}} 円
                         </div>
                     </div>
                     <div class="row mt-1" *ngIf="selectedCoupon">
@@ -119,13 +124,13 @@
                             ({{selectedCoupon?.coupon.code}})
                         </div>
                         <div class="col-5 text-muted text-end">
-                            {{selectedCoupon?.coupon.discount_value}} ¥
+                            {{selectedCoupon?.coupon.discount_value}} 円
                         </div>
                     </div>
                     <div class="row mt-1">
                         <div class="col-6 text-muted">Grand Total</div>
                         <div class="col-6 text-muted text-end">
-                            {{calculateGrandTotal()}} ¥
+                            {{calculateGrandTotal()}} 円
                         </div>
                     </div>
                 </div>

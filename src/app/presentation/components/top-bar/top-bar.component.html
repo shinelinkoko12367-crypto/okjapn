@@ -1,4 +1,7 @@
 <div class="fixed-top primary-bg-color hide-on-sm">
+    <!-- <button class="btn btn-sm w-100">
+        {{ translate('greeting') }}
+    </button> -->
     <div class="container-fluid px-md-5 px-3 w-100 py-4">
         <div class="row">
             <div class="col-md-3">
@@ -24,7 +27,17 @@
                 <div routerLink="/noti" class="pl-3  text-white" style="cursor:pointer;font-size:20px;">
                     <i class="bi bi-bell-fill fs-3"></i>
                 </div>
-                
+                <div  class="pl-3  text-white" style="cursor:pointer;font-size:20px;">
+                    <div class="dropdown">
+                        <button class="btn btn-sm text-white  dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-translate fs-3"></i>
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                          <li><button type="button" (click)="switchLanguage('en')" class="dropdown-item">English</button></li>
+                          <li><button type="button" (click)="switchLanguage('jp')" class="dropdown-item">Japan</button></li>
+                        </ul>
+                      </div>
+                </div>              
             </div>
         </div>
     </div>
@@ -150,4 +163,4 @@
             </div>
         </div>
     </nav>
-</div> -->
+</div> --> 

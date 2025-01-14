@@ -14,6 +14,7 @@ import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 
 import { DeliTimes } from '../../../../app/config/staticdata'
+import { TranslationService } from 'src/app/services/translation.service';
 
 
 
@@ -24,6 +25,7 @@ import { DeliTimes } from '../../../../app/config/staticdata'
 })
 export class CheckoutComponent {
 
+    current_lang = '';
     carts: any[] = [];
     user: any;
 
@@ -60,18 +62,23 @@ export class CheckoutComponent {
         private services: CommonServices,
         private router: Router,
         private authService: AuthService,
-        private messageServiec: MessageService
+        private messageServiec: MessageService,
+        private translationService: TranslationService
     ) {
         this.orderResponse$ = this.store.state;
     }
 
     ngOnInit() {
+        this.current_lang = this.translationService.getCurrentLang();
         if (!this.authService.isLoggedIn()) {
             this.router.navigate(['/login']);
             return;
         }
         this.cartService.currentCart.subscribe(cart => {
             this.carts = cart;
+            if(this.carts.length < 1){
+                this.router.navigate(['/']);
+            }
         });
 
         this.user = this.authService.getUserFromLocalStorage();
@@ -166,6 +173,7 @@ export class CheckoutComponent {
             (response) => {
                 this.postLoadingStatus = false;
                 this.store.dispatch(orderSuccess(response))
+                this.cartService.clearCart();
                 this.router.navigate(['/payment']);
             },
             (error) => {
@@ -208,4 +216,7 @@ export class CheckoutComponent {
     goPreviousPage() {
         window.history.back();
     }
+    translate(key: string): string {
+        return this.translationService.translate(key);
+      }
 }

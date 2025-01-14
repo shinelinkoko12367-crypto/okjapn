@@ -32,7 +32,7 @@
                             <span class="fw-bold" style="font-size: 13px;">
                                 {{ getFinalPrice(item.quantity * item.product.base_price,
                                 item.product.discount.discount_type,
-                                item.product.discount.discount_value) }} ¥
+                                item.product.discount.discount_value) }} 円
                             </span>
                         </div>
                         <div (click)="removeFromCart(item.product)" class="col-md-1  text-center"
@@ -50,7 +50,7 @@
                         </div>
                         <div class="offset-md-3  col-md-4 p-2 ">
                             <p *ngIf="carts.length > 0" class="fw-bold text-end p-0 m-0 " style="font-size: 13px;">
-                                Total Price &nbsp;&nbsp; {{ calculateTotal() }} ¥
+                                Total Price &nbsp;&nbsp; {{ calculateTotal() }} 円
                             </p>
                         </div>
                     </div>
@@ -87,7 +87,7 @@
                 <span class="fw-bold" style="font-size: 13px;">
                     {{ getFinalPrice(item.quantity * item.product.base_price,
                     item.product.discount.discount_type,
-                    item.product.discount.discount_value) }} ¥  
+                    item.product.discount.discount_value) }} 円
                 </span>
             </div>
             <div (click)="removeFromCart(item.product)" class="col-md-1 text-center" style="cursor: pointer">

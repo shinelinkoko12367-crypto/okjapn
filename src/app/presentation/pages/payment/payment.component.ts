@@ -42,12 +42,15 @@ export class PaymentComponent {
     transactionLoading = false;
     paid_money = 0;
 
-    previousOrder : any;
+    previousOrder: any;
     // previousOrder = FakeOrderJSON;
 
     ngOnInit() {
         this.orderResponse$.subscribe((response: any) => {
             // console.log('Order Response:', response);
+            if (response.orderResponse == null) {
+                this.router.navigate(['/']);
+            }
             this.previousOrder = response.orderResponse.data;
             this.orders_id = response.orderResponse.data.id
         });
@@ -158,6 +161,8 @@ export class PaymentComponent {
                     const message = `${order.grand_total - paid} Outstanding,Please pay ,proceed to confrim`;
                     this.messageServiec.setMessage(message, FailBGColor, ValidationErrorIcon);
                 } else {
+                    this.removeBackdrop();
+
                     this.router.navigate(['/profile']);
                 }
             },
@@ -165,6 +170,13 @@ export class PaymentComponent {
                 this.transactionLoading = false;
             });
     }
+    removeBackdrop() {
+        const backdrop = document.querySelector('.modal-backdrop');
+        if (backdrop) {
+            backdrop.remove();
+        }
+    }
+
 }
 
 // {

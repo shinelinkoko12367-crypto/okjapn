@@ -1,5 +1,5 @@
 <div style="min-height:100vh;font-size: 15px;" class="bg-white">
-    <div (click)="goPreviousPage()"
+    <div 
         class="px-4 py-2 primary-bg-color primary-text-color sticky-top d-flex justify-content-between">
         <div>
             <i class="bi bi-arrow-left" style="cursor:pointer"></i>
@@ -50,7 +50,7 @@
                             Price
                         </div>
                         <div class="col-6 text-end ">
-                            {{previousOrder.total_sale_price}}
+                            {{previousOrder.total_sale_price}} 円
                         </div>
                     </div>
                     <div class="row mt-1">
@@ -66,7 +66,7 @@
                             Delliver Fees
                         </div>
                         <div class="col-6 text-end ">
-                            {{previousOrder.total_kg_price + previousOrder.location_fees}}
+                            {{previousOrder.total_kg_price + previousOrder.location_fees}} 円
                         </div>
                     </div>
                     <div class="row mt-1">

@@ -28,7 +28,7 @@
                     </div>
                     <div class="flex-grow-1 ms-3">
                         <p class="m-0 p-0">{{item.product.name}}</p>
-                        <p class="m-0 p-0"><small>{{item.price}} ¥</small></p>
+                        <p class="m-0 p-0"><small>{{item.price}} 円</small></p>
                         <p class="m-0 p-0"> <small>Qty : {{item.qty}}, {{item.qty}} kg,</small></p>
                     </div>
                 </div>
@@ -58,7 +58,7 @@
                         Price
                     </div>
                     <div class="col-6 text-end text-muted ">
-                        {{order.total_sale_price}} ¥
+                        {{order.total_sale_price}} 円
                     </div>
                 </div>
                 <div class="row mt-1">
@@ -74,7 +74,7 @@
                         Delliver Fees
                     </div>
                     <div class="col-6 text-end text-muted">
-                        {{order.total_kg_price + order.location_fees}} ¥
+                        {{order.total_kg_price + order.location_fees}} 円
                     </div>
                 </div>
                 <div class="row mt-1">
@@ -82,7 +82,7 @@
                         Coupon
                     </div>
                     <div class="col-6 text-end text-muted">
-                        {{order.coupon_reward}} ¥
+                        {{order.coupon_reward}} 円
                     </div>
                 </div>
                 <div class="row mt-1">
@@ -90,7 +90,7 @@
                         Discount
                     </div>
                     <div class="col-6 text-end text-muted ">
-                        {{order.total_discount}} ¥
+                        {{order.total_discount}} 円
                     </div>
                 </div>
                 <div class="row mt-1">
@@ -98,7 +98,7 @@
                         Tax
                     </div>
                     <div class="col-6 text-end text-muted ">
-                        {{order.tax}} ¥
+                        {{order.tax}} 円
                     </div>
                 </div>
                 <div class="row mt-1">
@@ -106,7 +106,7 @@
                         Grand Total
                     </div>
                     <div class="col-6 text-end text-muted ">
-                        {{order.grand_total}} ¥
+                        {{order.grand_total}} 円
                     </div>
                 </div>
             </div>
@@ -156,7 +156,7 @@
                                 Pay amount
                             </div>
                             <div class="col-6 text-end ">
-                                {{item.pay_amount}} ¥
+                                {{item.pay_amount}} 円
                             </div>
                             <div class="col-6">
                                 Use point
