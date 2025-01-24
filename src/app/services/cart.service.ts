@@ -64,7 +64,7 @@ export class CartService {
 
             const finalPrice = this.getFinalPrice(basePrice, discountType, discountValue);
             return total + (parseFloat(finalPrice) * item.quantity);
-        }, 0).toFixed(2);
+        }, 0);
     }
 
     calculateTotalKilo() {

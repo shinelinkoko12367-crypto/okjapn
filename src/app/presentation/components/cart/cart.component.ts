@@ -52,12 +52,12 @@ export class CartComponent implements OnInit {
         }
     }
 
-    getFinalPrice(basePrice: any, discountType: string, discountValue: any): string {
+    getFinalPrice(basePrice: any, discountType: string, discountValue: any): number {
 
         const price = parseFloat(basePrice);
 
         if (isNaN(price)) {
-            return '0.00';
+            return 0;
         }
 
         let finalPrice = price;
@@ -70,7 +70,7 @@ export class CartComponent implements OnInit {
         } else if (discountType == "fixed" && !isNaN(discount)) {
             finalPrice = price - discount;
         }
-        return finalPrice.toFixed(2);
+        return finalPrice;
     }
 
 }
