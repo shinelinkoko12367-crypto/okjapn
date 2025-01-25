@@ -9,19 +9,34 @@
     </span>
 </div>
 
-<div class="d-flex justify-content-between mt-0 pt-0  m-0">
-    <button (click)="changeTab('System')" [class]="tab == 'System' ? 'border-bottom' : '' " class="btn w-50 bg-light   rounded-0 ">
+<div *ngIf="show">
+    <div class="row mt-md-4 mt-md-2 mt-3 px-md-5 mx-md-5  m-0 px-2">
+        <div class="col-md-6 offset-md-3 bg-light px-3 py-2 rounded">
+            <button (click)="showNit(0)" class="btn btn-sm float-end">
+                <i class="bi bi-x-circle-fill"></i>
+            </button>
+            <h5>{{show.title}}</h5> 
+            <p>{{show.message}}</p>
+            <img *ngIf="show.image_url" [src]="show.image_url" class="img-fluid">
+        </div>
+    </div>
+</div>
+
+<div *ngIf="!show" class="d-flex justify-content-between mt-0 pt-0  m-0">
+    <button (click)="changeTab('System')" [class]="tab == 'System' ? 'border-bottom' : '' "
+        class="btn w-50 bg-light   rounded-0 ">
         System
     </button>
     <button class="btn  bg-light  rounded-0 ">
         /
     </button>
-    <button (click)="changeTab('Transactions')" [class]="tab == 'Transactions' ? 'border-bottom' : '' " class="btn w-50 bg-light rounded-0 py-0">
+    <button (click)="changeTab('Transactions')" [class]="tab == 'Transactions' ? 'border-bottom' : '' "
+        class="btn w-50 bg-light rounded-0 py-0">
         Transactions
     </button>
 </div>
 
-<div  *ngIf="loading" class="row mt-md-4 mt-md-2 mt-3 px-md-5 mx-md-5  m-0 px-2">
+<div *ngIf="loading" class="row mt-md-4 mt-md-2 mt-3 px-md-5 mx-md-5  m-0 px-2">
     <div *ngFor="let product of [1, 2, 3, 4, 5,6]"
         class="mt-2 col-md-6 offset-md-3 bg-light px-3 py-2 rounded animated-background-edit-profile">
         <div class="d-flex justify-content-between">
@@ -34,28 +49,34 @@
         </div>
     </div>
 </div>
-<div *ngIf="!loading && tab == 'System'" class="row mt-md-4 mt-md-2 mt-2 px-md-5 mx-md-5  m-0 px-2">
-    <div *ngFor="let item of system"
-        class="mt-2 col-md-6 offset-md-3 bg-light px-3 py-2 rounded animated-background-edit-profile">
+<div *ngIf="!loading && tab == 'System' && !show" class="row mt-md-4 mt-md-2 mt-2 px-md-5 mx-md-5  m-0 px-2">
+    <div *ngFor="let item of system" 
+        class="mt-2 col-md-6 offset-md-3 border  px-3 py-2 rounded animated-background-edit-profile">
         {{item.title}}
+        <button (click)="showNit(item.id)" class="btn btn-sm float-end" >
+            <i class="bi bi-arrow-right"></i>
+        </button>
     </div>
 </div>
-<div *ngIf="!loading && tab == 'System' && system.length < 1 " class="row mt-md-4 mt-md-2 mt-2 px-md-5 mx-md-5  m-0 px-2">
-    <div
-        class="mt-2 col-md-6 offset-md-3 bg-light px-3 py-2 rounded animated-background-edit-profile">
+<div *ngIf="!loading && tab == 'System' && system.length < 1 "
+    class="row mt-md-4 mt-md-2 mt-2 px-md-5 mx-md-5  m-0 px-2">
+    <div class="mt-2 col-md-6 offset-md-3 bg-light px-3 py-2 rounded animated-background-edit-profile">
         No Record
     </div>
 </div>
 
-<div *ngIf="!loading && tab == 'Transactions'" class="row mt-md-4 mt-md-2 mt-2 px-md-5 mx-md-5  m-0 px-2">
-    <div *ngFor="let item of transactions"
-        class="mt-2 col-md-6 offset-md-3 bg-light px-3 py-2 rounded animated-background-edit-profile">
-        {{item.title}}
+<div *ngIf="!loading && tab == 'Transactions' && !show" class="row mt-md-4 mt-md-2 mt-2 px-md-5 mx-md-5  m-0 px-2">
+    <div (click)="showNit(item.id)"  *ngFor="let item of transactions" [class]="{'bg-light': item.is_read == 0}"
+        class="mt-2 col-md-6 offset-md-3 border  px-3 py-2 rounded">
+        {{item.title}} 
+        <button class="btn btn-sm float-end" >
+            <i class="bi bi-arrow-right"></i>
+        </button>
     </div>
 </div>
-<div *ngIf="!loading && tab == 'Transactions' && transactions.length < 1 " class="row mt-md-4 mt-md-2 mt-2 px-md-5 mx-md-5  m-0 px-2">
-    <div 
-        class="mt-2 col-md-6 offset-md-3 text-center bg-light px-3 py-2 rounded animated-background-edit-profile">
+<div *ngIf="!loading && tab == 'Transactions' && transactions.length < 1 "
+    class="row mt-md-4 mt-md-2 mt-2 px-md-5 mx-md-5  m-0 px-2">
+    <div class="mt-2 col-md-6 offset-md-3 text-center bg-light px-3 py-2 rounded animated-background-edit-profile">
         No Record
     </div>
 </div>

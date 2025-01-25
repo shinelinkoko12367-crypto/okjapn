@@ -92,4 +92,8 @@ export class CommonRepo {
     getOrderDetail(c_id: number, order_no: string) {
         return this.http.get<any[]>(API_URL + `orders/detail/?c_id= ${c_id}&order_no=${order_no}`);
     }
+
+    readNoti(id:number){
+        return this.http.post<any[]>(API_URL + `noti/${id}`,{});
+    }
 }

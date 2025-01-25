@@ -67,4 +67,8 @@ export class CommonServices {
         return this.repo.getNoti(c_id);
     }
 
+    readNoti(id:number){
+        return this.repo.readNoti(id);
+    }
+
 }
