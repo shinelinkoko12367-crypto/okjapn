@@ -2,7 +2,11 @@
 <div style="height: 100px;" class="hide-on-sm"></div>
 <div class="px-md-5">
     <h6 class="mt-2 mx-2 border-bottom pb-2">{{target}} / {{name}}</h6>
-    <app-card [products]="products"></app-card>
+    <div class="row mt-1 px-2 mx-0">
+        <div *ngFor="let product of products" class="col-md-2 col-6 mt-2 px-1">
+            <app-card [product]="product"></app-card>
+        </div>
+    </div>
 </div>
 <br><br><br><br>
 <div *ngIf="!fetchLoading && products.length < 1" class="pb-5">

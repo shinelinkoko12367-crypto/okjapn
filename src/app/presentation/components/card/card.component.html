@@ -1,71 +1,202 @@
-<div class="row mt-1 px-2 mx-0">
-    <div *ngFor="let product of products" class="col-md-2 col-6 mt-2 px-1">
-        <div class="card rounded position-relative hover-card"
-            style="position: absolute; overflow: hidden; border: 1px solid rgb(241, 235, 235)">
-            <div *ngIf="product.discount.discount_type" class="ribbon-wrap">
-                <div *ngIf="product.discount.discount_type == 'fixed'" class="ribbon">
-                    {{product.discount.discount_value}} 円 off</div>
-                <div *ngIf="product.discount.discount_type == 'percent'" class="ribbon">
-                    {{product.discount.discount_value}} % off</div>
+<div *ngIf="!isDetail" class="card rounded position-relative hover-card"
+    style="position: absolute; overflow: hidden; border: 1px solid rgb(241, 235, 235)">
+    <div *ngIf="product.discount.discount_type" class="ribbon-wrap">
+        <div *ngIf="product.discount.discount_type == 'fixed'" class="ribbon">
+            {{product.discount.discount_value}} 円 off</div>
+        <div *ngIf="product.discount.discount_type == 'percent'" class="ribbon">
+            {{product.discount.discount_value}} % off</div>
+    </div>
+    <div class="fav-container">
+        <div (click)="toggleFavorite(product.uuid)" class="fav" style="padding-top: 2.1px;cursor:pointer">
+            <i class="bi bi-heart"></i>
+        </div>
+    </div>
+    <img loading="lazy" routerLink="/product/{{product.uuid}}" class="card-img hover-img" [src]="product.thumbnail"
+        alt="Card image cap" (error)="onImageError($event)"
+        style="cursor: pointer;width: 100%; height: 150px; object-fit: cover;">
+    <div *ngIf="product.cswofs == 0 && product.qty < 1 " class="sold_out_container">
+        <button class="sold_out btn btn-sm py-0">SOLD OUT</button>
+    </div>
+    <div *ngIf="product.cswofs == 0 && product.qty > 0" class="sold_out_container">
+        <button class="sold_out btn btn-sm py-0">{{product.qty}} Available</button>
+    </div>
+    <div class="card-body primary-text-color cb px-md-1 px-1" style="background-color: rgb(251, 251, 251);">
+        <!-- {{product.cswofs}} |  {{product.qty}} |  -->
+        <div routerLink="/product/{{product.uuid}}">
+            <h6 class="card-title  primary-text-color" style="font-size: 12px;cursor: pointer;">
+                <small *ngIf="product.discount.discount_type != null">
+                    <small *ngIf="product.discount.discount_type == 'fixed'">
+                        {{ getDiscountedPrice(product) }} 円
+                    </small>
+                    <small *ngIf="product.discount.discount_type == 'percent'">
+                        {{ getDiscountedPrice(product) }} 円
+                    </small>
+                </small>
+                <small *ngIf="!product.discount.discount_type">
+                    {{ product.base_price }} 円
+                </small>
+                <small *ngIf="product.discount.discount_type" class="text-muted text-decoration-line-through">
+                    {{ product.base_price }} 円
+                </small>
+            </h6>
+        </div>
+        <h6 routerLink="/product/{{product.uuid}}" class="card-title text-muted"
+            style="font-size: 12px;cursor: pointer;">
+            {{product.name}}
+        </h6>
+        <div class="d-flex justify-content-between" style="font-size: 12px;">
+            <div>
+                <i class="bi bi-star-fill start"></i>
+                <i class="bi bi-star-fill start"></i>
+                <i class="bi bi-star-fill start"></i>
+                <i class="bi bi-star-fill start"></i>
+                <i class="bi bi-star-half start"></i>
             </div>
-            <div class="fav-container">
-                <div (click)="toggleFavorite(product.id)"  class="fav" style="padding-top: 2.1px;cursor:pointer">
-                    <i class="bi bi-heart"></i>
+            <div class="text-muted cmt" style="font-size: 12px;">
+                <small>{{product.cmt_count}} Comment</small>
+            </div>
+        </div>
+        <button *ngIf="product.cswofs == 1 || product.qty >= 1" (click)="addProductToCart(product)"
+            style="font-size: 12px;" class="primary-bg-color primary-text-color w-100 mt-2 border rounded-1  py-1 ">
+            <i class="bi bi-cart-plus-fill"></i> Add to cart
+        </button>
+        <button *ngIf="product.cswofs == 0 && product.qty < 1 " style="font-size: 12px;"
+            class="primary-bg-color primary-text-color w-100 mt-2 border rounded-1 bg-info py-1 ">
+            <i class="bi bi-cart-plus-fill"></i> Add to cart
+        </button>
+    </div>
+</div>
+
+<div *ngIf="isDetail">
+
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="d-flex justify-content-end">
+                    <button (click)="zoomIn()" type="button" class="btn btn-sm "> <i class="bi bi-zoom-in"></i></button>
+                    <button (click)="zoomOut()" type="button" class="btn btn-sm "> <i class="bi bi-zoom-out"></i></button>
+                    <button (click)="fullScreen()" type="button" class="btn btn-sm "> <i class="bi bi-fullscreen"></i></button>
+                    <button type="button" class="btn btn-sm " data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg"></i></button>
                 </div>
-            </div>
-            <img class="card-img hover-img" [src]="product.thumbnail" alt="Card image cap"
-                (error)="onImageError($event)" style="width: 100%; height: 150px; object-fit: cover;">
-            <div *ngIf="product.cswofs == 0 && product.qty < 1 " class="sold_out_container">
-                <button class="sold_out btn btn-sm py-0">SOLD OUT</button>
-            </div>
-            <div *ngIf="product.cswofs == 0 && product.qty > 0" class="sold_out_container">
-                <button class="sold_out btn btn-sm py-0">{{product.qty}} Available</button>
-            </div>
-            <div class="card-body primary-text-color cb px-md-1 px-1" style="background-color: rgb(251, 251, 251);">
-                <!-- {{product.cswofs}} |  {{product.qty}} |  -->
-                <div routerLink="/product/2323">
-                    <h6 class="card-title  primary-text-color" style="font-size: 12px;cursor: pointer;">
-                        <small *ngIf="product.discount.discount_type != null">
-                            <small *ngIf="product.discount.discount_type == 'fixed'" >
-                                {{ getDiscountedPrice(product) }} 円  
-                            </small>
-                            <small *ngIf="product.discount.discount_type == 'percent'" >
-                                {{ getDiscountedPrice(product) }} 円
-                            </small>
-                        </small>
-                        <small *ngIf="!product.discount.discount_type">
-                            {{ product.base_price }} 円
-                        </small>
-                        <small *ngIf="product.discount.discount_type" class="text-muted text-decoration-line-through">
-                            {{ product.base_price }} 円
-                        </small>
-                    </h6>
-                </div>
-                <h6 routerLink="/product/2323" class="card-title text-muted" style="font-size: 12px;cursor: pointer;">
-                    {{product.name}}
-                </h6>
-                <div class="d-flex justify-content-between" style="font-size: 12px;">
-                    <div>
-                        <i class="bi bi-star-fill start"></i>
-                        <i class="bi bi-star-fill start"></i>
-                        <i class="bi bi-star-fill start"></i>
-                        <i class="bi bi-star-fill start"></i>
-                        <i class="bi bi-star-half start"></i>
+                <div class="modal-body p-1">
+                    <div class="d-flex justify-content-between">
+                        <button class="btn btn-sm" (click)="changeCurrentViewImg(currentIndex,'arrow','back')"><i class="bi bi-arrow-left"></i></button>
+                        <img style="height:400px;z-index: 1000;" [style.transform]="'scale(' + zoomLevel + ')'"
+                        class="img-fluid rounded mt-1"  [src]="currentViewImg" >
+                        <button class="btn btn-sm" (click)="changeCurrentViewImg(currentIndex,'arrow','forward')"><i class="bi bi-arrow-right"></i></button>
                     </div>
-                    <div class="text-muted cmt" style="font-size: 12px;">
-                        <small>{{product.cmt_count}} Comment</small>
+                    <div class="d-flex justify-content-center mt-2">
+                        <img  [ngClass]="{ 'current-view-img-border': i === currentIndex }" (click)="changeCurrentViewImg(i)" *ngFor="let media of imgArray, let i = index"
+                        style="height: 50px;cursor: pointer;" class="img-fluid mx-1 rounded" [src]="media.path" alt="Card image cap">
                     </div>
                 </div>
-                <button *ngIf="product.cswofs == 1 || product.qty >= 1" (click)="addProductToCart(product)"
-                    style="font-size: 12px;background-color: rgb(193, 193, 239);"
-                    class=" w-100 mt-2 border rounded-1  py-1 ">
-                    <i class="bi bi-cart-plus-fill"></i> Add to cart
-                </button>
-                <button *ngIf="product.cswofs == 0 && product.qty < 1 "
-                    style="font-size: 12px;background-color: rgb(193, 193, 239);"
-                    class=" w-100 mt-2 border rounded-1 bg-info py-1 ">
-                    <i class="bi bi-cart-plus-fill"></i> Add to cart
-                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4  bg-light pt-2 rounded">
+            <button class="btn btn-sm" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+            <i class="bi bi-arrows-fullscreen"></i>
+        </button>
+            <div class="d-flex justify-content-center">
+                <img  [src]="currentViewImg" class="img-fluid rounded"  style="height: 300px;cursor: pointer;" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+            </div>
+            <div class="d-flex justify-content-center my-3" style="gap: 5px;">
+                <img [ngClass]="{ 'current-view-img-border': i === currentIndex }" (click)="changeCurrentViewImg(i)" *ngFor="let media of imgArray,let i = index"
+                    style="height: 50px;cursor: pointer;" class="img-fluid rounded" [src]="media.path" alt="Card image cap">
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="bg-light py-2 px-3 rounded" style="min-height: 175px; background-color: rgb(251, 251, 251);">
+                <div class="row">
+                    <div class="col-6">
+                        {{product.name}}
+                    </div>
+                    <div class="col-6 d-flex align-items-center">
+
+                        <!-- <button class="btn border py-0 btn-sm" (click)="decreaseQty(item)">-</button>
+                            <span class="btn btn-sm text-center mx-2">{{ item.quantity || 1 }}</span>
+                            <button class="btn border py-0 btn-sm" (click)="increaseQty(item)">+</button> -->
+                        <button *ngIf="product.cswofs == 1 || product.qty >= 1" (click)="addProductToCart(product)"
+                            style="font-size: 12px;"
+                            class="primary-bg-color primary-text-color  mt-2 border rounded-1  py-1 ">
+                            <i class="bi bi-cart-plus-fill"></i> Add to cart
+                        </button>
+                        <button *ngIf="product.cswofs == 0 && product.qty < 1 " style="font-size: 12px;"
+                            class="primary-bg-color primary-text-color  mt-2 border rounded-1 bg-info py-1 ">
+                            <i class="bi bi-cart-plus-fill"></i> Add to cart
+                        </button>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-6">
+                        Price
+                        <span *ngIf="product.discount.discount_type">
+                            (<span *ngIf="product.discount.discount_type == 'fixed'">
+                                {{product.discount.discount_value}} 円 off</span>
+                            <span *ngIf="product.discount.discount_type == 'percent'">
+                                {{product.discount.discount_value}} % off</span>)
+                        </span>
+                    </div>
+                    <div class="col-6">
+                        <h6 class="primary-text-color">
+                            <span *ngIf="product.discount.discount_type != null">
+                                <span *ngIf="product.discount.discount_type == 'fixed'">
+                                    {{ getDiscountedPrice(product) }} 円
+                                </span>
+                                <span *ngIf="product.discount.discount_type == 'percent'">
+                                    {{ getDiscountedPrice(product) }} 円
+                                </span>
+                            </span>
+                            <span *ngIf="!product.discount.discount_type">
+                                {{ product.base_price }} 円
+                            </span>
+                            <span *ngIf="product.discount.discount_type"
+                                class="text-muted text-decoration-line-through">
+                                {{ product.base_price }} 円
+                            </span>
+                        </h6>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-6">
+                        Weight
+                    </div>
+                    <div class="col-6">
+                        <span> {{product.unit.value}} {{product.unit.abbreviation}} </span>
+                    </div>
+                </div>
+                <div *ngIf="product.brand" class="row mt-2">
+                    <div class="col-6">
+                        Brand
+                    </div>
+                    <div class="col-6">
+                        <span>{{product.brand.name}}</span>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-6">
+                        Category
+                    </div>
+                    <div class="col-6">
+                        <span *ngIf="product.category">{{product.category.name}}</span>
+                    </div>
+                </div>
+                <!-- <div class="row">
+                <div class="col-6">
+                    Size
+                </div>
+                <div class="col-6">
+                    <button class="btn rounded-circle mr-2 border">S</button>
+                    <button class="btn rounded-circle mr-2 border">M</button>
+                    <button class="btn rounded-circle mr-2 border">L</button>
+                </div>
+            </div> -->
+            </div>
+            <div class="bg-light mt-1 pt-3 pb-5 px-3 rounded" style="min-height: 175px; ">
+                <div [innerHTML]="product.desc"></div>
             </div>
         </div>
     </div>

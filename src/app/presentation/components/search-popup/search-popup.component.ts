@@ -9,7 +9,7 @@ import { TagServices } from 'src/app/services/tag.service';
 })
 export class SearchPopupComponent {
 	@Input() searchTerm: string = '';
-	@Input() filteredSuggestions: string[] = [];
+	@Input() filteredSuggestions: any;
 	@Input() showPopup: boolean = false;
 	@Output() suggestionSelect = new EventEmitter<string>();
 

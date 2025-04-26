@@ -9,7 +9,6 @@ export class CollectionComponent {
   @Input() name: string = '';
   @Input() products: any = []
   @Input() favoriteIDs: any = [];
-
-  
+  @Input() showLink : boolean = true;
 
 }

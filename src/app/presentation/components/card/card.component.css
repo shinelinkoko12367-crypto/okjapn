@@ -75,6 +75,10 @@
     transform: scale(1.1); /* Zoom effect */
 }
 
+.current-view-img-border{
+    border: 1px solid red;
+    transform: scale(1.2); /* Zoom effect */
+}
 
 .sold_out_container{
     position: absolute;

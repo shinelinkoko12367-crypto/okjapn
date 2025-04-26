@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Output, Input, HostListener } from '@angular/core';
+import { ProductState } from 'src/app/state/product.state';
 
 @Component({
   selector: 'app-search-input',
@@ -8,14 +9,21 @@ import { Component, EventEmitter, Output, Input, HostListener } from '@angular/c
 export class SearchInputComponent {
 
   searchTerm: string = '';
-  suggestions: string[] = ['Product 1', 'Product 2', 'Product 3', 'Product 4', 'Product 5'];
-  filteredSuggestions: string[] = [];
+  suggestions: { name: string; uuid: string }[] = [];
+
+  filteredSuggestions: { name: string; uuid: string }[] = [];
   showPopup: boolean = false;
+  constructor(private productState: ProductState) {}
+
+  ngOnInit(): void {
+    this.suggestions = this.productState.nameAndUUID();
+    // console.log(this.suggestions);
+  }
 
   onSearch(): void {
     if (this.searchTerm.length > 0) {
       this.filteredSuggestions = this.suggestions.filter(suggestion =>
-        suggestion.toLowerCase().includes(this.searchTerm.toLowerCase())
+        suggestion.name.toLowerCase().includes(this.searchTerm.toLowerCase())
       );
     } else {
       this.filteredSuggestions = [];

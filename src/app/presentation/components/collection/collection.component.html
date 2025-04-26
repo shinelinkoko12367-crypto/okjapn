@@ -1,11 +1,14 @@
 <div class="px-md-5">
-    {{favoriteIDs}}
     <div class=" px-3 pt-2 pb-4 rounded" style="background-color: rgb(252, 252, 254);">
-        <h6 class="d-flex justify-content-between" [routerLink]="['/product', 'collection', name]">
+        <h6 class="d-flex primary-text-color justify-content-between" [routerLink]="['/product', 'collection', name]">
             {{name}}
-            <a style="font-size: 14px;">See All <i class="bi bi-arrow-return-right pt-1"></i></a>
+            <a *ngIf="showLink" style="font-size: 14px;">See All <i class="bi bi-arrow-return-right pt-1"></i></a>
         </h6>
         <div class="border-bottom"></div>
-        <app-card  [products]="products"></app-card>
+        <div class="row mt-1 px-2 mx-0">
+            <div *ngFor="let product of products" class="col-md-2 col-6 mt-2 px-1">
+                <app-card [product]="product"></app-card>
+            </div>
+        </div>
     </div>
 </div>

@@ -16,4 +16,10 @@ export class CollectionRepository {
     getByName(name: any): Observable<any[]> {
         return this.http.get<any[]>(this.url + `/get/by-name?name=${name}`);
     }
+    getAllProduct(): Observable<any[]> {
+        return this.http.get<any[]>(`${API_URL}products`);
+    }
+    getProductDetail(id : number): Observable<any[]> {
+        return this.http.get<any[]>(`${API_URL}products/${id}`);
+    }
 }

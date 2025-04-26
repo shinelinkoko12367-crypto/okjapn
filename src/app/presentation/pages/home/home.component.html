@@ -1,6 +1,8 @@
 <div style="position: relative;">
-    <app-top-bar></app-top-bar>
-    <app-search-input></app-search-input>
+    <div *ngIf="!allProductLoading">
+        <app-top-bar></app-top-bar>
+        <app-search-input></app-search-input>
+    </div>
     <div style="height: 50px;" class="hide-on-sm"></div>
     <div class="row no-gutters bg-white  m-0 p-0 pt-5">
         <div class="col-md-10 offset-md-1">
@@ -10,9 +12,17 @@
     <app-category></app-category>
     <div *ngIf="!fetchLoading" class="bg-white  w-100 pt-3 m-0 p-0">
         <div *ngFor="let collection of collections" class="pt-3  mt-2">
-            <app-collection [favoriteIDs]="favoriteIDs" [name]="collection.name" [products]="collection.products"></app-collection>
+            <app-collection [favoriteIDs]="favoriteIDs" [name]="collection.name"
+                [products]="collection.products"></app-collection>
         </div>
     </div>
+    <div *ngIf="!fetchLoading" class="bg-white  w-100 pt-3 m-0 p-0">
+        <div class="pt-3  mt-2">
+            <app-collection [showLink]=false [favoriteIDs]="favoriteIDs" name="All"
+                [products]="allProducts"></app-collection>
+        </div>
+    </div>
+
     <div *ngIf="fetchLoading" class="bg-white pt-3 px-3  b-5">
         <div class="px-md-4 pb-5">
             <div *ngFor="let num of [1,2,3]">

@@ -16,5 +16,11 @@ export class CollectionServices {
     public getByName(name: string): Observable<any> {
         return this.collectionRepository.getByName(name);
     }
+    public getAllProduct(): Observable<any> {
+        return this.collectionRepository.getAllProduct();
+    }
+    public getProductDetail(id:number): Observable<any> {
+        return this.collectionRepository.getProductDetail(id);
+    }
 
 }

@@ -1,96 +1,36 @@
-<div class="d-flex justify-content-between mx-4 p-2">
+<div class="d-flex primary-bg-color primary-text-color justify-content-between  p-2">
     <div (click)="goBack()">
         <i class="bi bi-arrow-left"></i>
-        &nbsp; Product title
+        <span *ngIf="!fetchLoading">
+            {{product?.name}}
+        </span>
     </div>
-    <div>
-        <i class="bi bi-share-fill"></i> &nbsp;&nbsp;
-        <i class="bi bi-cart-fill"></i>
-    </div>
+    <button data-bs-target="#exampleModalToggle" data-bs-toggle="modal" class="btn btn-sm me-3 py-0">
+        <i class="bi bi-bag-check-fill"></i>
+        <span class="broder text-white"
+        style="text-align: center; border-radius:50%;width: 23px; position: absolute;top:0px;font-size:13px">{{carts.length}}</span>
+    </button>
 </div>
-<div class="bg-white px-md-2">
+
+<div class="bg-white px-md-2 mt-3">
     <div class="container pt-2">
-        <div class="row">
-            <div class="col-md-4">
-                <div class="primary-bg-color">
-                    <img class="current-view-img" src="https://via.placeholder.com/350x150" alt="Card image cap">
-                </div>
-                <div class="d-flex my-2" style="gap: 5px;">
-                    <img class="img-item" src="https://via.placeholder.com/350x150" alt="Card image cap">
-                    <img class="img-item" src="https://via.placeholder.com/350x150" alt="Card image cap">
-                    <img class="img-item" src="https://via.placeholder.com/350x150" alt="Card image cap">
-                </div>
+        <div *ngIf="fetchLoading" class="row">
+            <div class="col-md-4 animated-background rounded" style="height: 350px;">
             </div>
             <div class="col-md-8">
-                <div class="row">
-                    <div class="col-6">
-                        Product Name
-                    </div>
-                    <div class="col-6">
-                        <button class="btn"> <i class="bi bi-plus-circle-fill"></i> </button>
-                        <button class="btn"> <i class="bi bi-dash-circle-fill"></i> </button>
-                    </div>
+                <div class="animated-background rounded mx-2" style="height: 175px;">
                 </div>
-                <div class="row">
-                    <div class="col-6">
-                        Price
-                    </div>
-                    <div class="col-6">
-                        <span>$ 19.9 <small class="text-muted"> <s>$19.99</s> </small> </span>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-6">
-                        Brand
-                    </div>
-                    <div class="col-6">
-                        <span>Brand A </span>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-6">
-                        Brand
-                    </div>
-                    <div class="col-6">
-                        <span>T-Shirts </span>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-6">
-                        Size
-                    </div>
-                    <div class="col-6">
-                        <button class="btn rounded-circle mr-2 border">S</button>
-                        <button class="btn rounded-circle mr-2 border">M</button>
-                        <button class="btn rounded-circle mr-2 border">L</button>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-6">
-                        Size
-                    </div>
-                    <div class="col-6">
-                        <button class="btn rounded-circle">Y</button>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-6">
-                        Description
-                    </div>
-                    <div class="col-6">
-                        Description
-                    </div>
-                </div>
-                <div class="mt-2">
-                    Rating : 4.5 - Review : 10k+ - Sold : 26k+
+                <div class="animated-background rounded mx-2 mt-1" style="height: 175px;">
                 </div>
             </div>
         </div>
-        <div class="mt-2">
+        
+        <app-card  *ngIf="!fetchLoading"  [isDetail]=true [product]="product"></app-card>
+        <div class="mt-4">
             <h6 class="border-bottom my-2">Review & Comment</h6>
             <div class="row px-3 mt-3">
-                <div class="col-md-3 p-2 bg-light rounded-lg">
-                    <div class="d-flex justify-content-between">
+                <div class="col-md-3 p-2 bg-light animated-background rounded">
+                    <!-- <div class="d-flex justify-content-between">
                         <div style="width: 120px; background-color:rgba(240, 248, 255,0.4);border-radius: 8px;">
                             <div class="d-flex align-items-center justify-content-around">
                                 <div class="">
@@ -120,9 +60,9 @@
                             may be used as a placeholder before the final copy is available.
                         </p>
                         <div class="d-flex justify-content-end">
-                            <small  >1 month ago</small> 
+                            <small>1 month ago</small>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
             </div>
             <br><br><br>
