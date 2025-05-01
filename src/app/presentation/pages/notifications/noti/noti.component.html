@@ -10,13 +10,16 @@
 </div>
 
 <div *ngIf="show">
-    <div class="row mt-md-4 mt-md-2 mt-3 px-md-5 mx-md-5  m-0 px-2">
-        <div class="col-md-6 offset-md-3 bg-light px-3 py-2 rounded">
+    <div class="row mt-md-4 mt-md-2 mt-3 px-md-5 mx-md-5  m-0">
+        <div class="col-md-6 offset-md-3 bg-light px-md-2 py-2 rounded">
             <button (click)="showNit(0)" class="btn btn-sm float-end">
                 <i class="bi bi-x-circle-fill"></i>
             </button>
-            <h5>{{show.title}}</h5> 
-            <p>{{show.message}}</p>
+            <h6>
+                {{show.title}}
+                <a [routerLink]="['/orders/detail', show.description]" *ngIf="show.for == 'order_confirm'" class="btn btn-sm border">Detail</a>
+            </h6>
+            <div [innerHTML]="show.message"></div>
             <img *ngIf="show.image_url" [src]="show.image_url" class="img-fluid">
         </div>
     </div>
@@ -49,13 +52,17 @@
         </div>
     </div>
 </div>
-<div *ngIf="!loading && tab == 'System' && !show" class="row mt-md-4 mt-md-2 mt-2 px-md-5 mx-md-5  m-0 px-2">
-    <div *ngFor="let item of system" 
-        class="mt-2 col-md-6 offset-md-3 border  px-3 py-2 rounded animated-background-edit-profile">
-        {{item.title}}
-        <button (click)="showNit(item.id)" class="btn btn-sm float-end" >
-            <i class="bi bi-arrow-right"></i>
-        </button>
+<div *ngIf="!loading && tab == 'System' && !show" class="row mt-md-4 mt-md-2  px-md-5 mx-md-5  mx-1">
+    <div *ngFor="let item of system" (click)="showNit(item.id)"
+        class="col-md-6 offset-md-3 border-bottom   py-3  animated-background-edit-profile">
+        <div style="position: relative;">
+            {{item.title}}
+            <button class="btn  btn-sm float-end">
+                <i class="bi bi-arrow-right"></i>
+            </button>
+            <div class="text-muted" style="position:absolute; top: 20px;left: 4px;"><small>{{item.created_at}}</small>
+            </div>
+        </div>
     </div>
 </div>
 <div *ngIf="!loading && tab == 'System' && system.length < 1 "
@@ -65,13 +72,17 @@
     </div>
 </div>
 
-<div *ngIf="!loading && tab == 'Transactions' && !show" class="row mt-md-4 mt-md-2 mt-2 px-md-5 mx-md-5  m-0 px-2">
-    <div (click)="showNit(item.id)"  *ngFor="let item of transactions" [class]="{'bg-light': item.is_read == 0}"
-        class="mt-2 col-md-6 offset-md-3 border  px-3 py-2 rounded">
-        {{item.title}} 
-        <button class="btn btn-sm float-end" >
-            <i class="bi bi-arrow-right"></i>
-        </button>
+<div *ngIf="!loading && tab == 'Transactions' && !show" class="row mt-md-4 mt-md-2  px-md-5 mx-md-5  mx-1">
+    <div (click)="showNit(item.id)" *ngFor="let item of transactions" [class]="{'bg-light': item.is_read == 0}"
+        class=" col-md-6 offset-md-3 border-bottom   py-3  animated-background-edit-profile">
+        <div style="position: relative;">
+            {{item.title}}
+            <button class="btn  btn-sm float-end">
+                <i class="bi bi-arrow-right"></i>
+            </button>
+            <div class="text-muted" style="position:absolute; top: 20px;left: 4px;"><small>{{item.created_at}}</small>
+            </div>
+        </div>
     </div>
 </div>
 <div *ngIf="!loading && tab == 'Transactions' && transactions.length < 1 "
