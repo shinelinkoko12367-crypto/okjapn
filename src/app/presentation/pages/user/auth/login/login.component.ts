@@ -41,7 +41,9 @@ export class LoginComponent {
             response => {
                 this.messageService.setMessage('Login Success', SuccessBGColor, SuccessIcon);
                 this.postLoading = false;
-                this.router.navigate(['/']);
+                this.router.navigate(['/']).then(() => {
+                    window.location.reload();
+                });
             },
             error => {
                 this.postLoading = false;

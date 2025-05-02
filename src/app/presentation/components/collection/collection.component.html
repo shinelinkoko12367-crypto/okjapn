@@ -5,7 +5,7 @@
             <a *ngIf="showLink" style="font-size: 14px;">See All <i class="bi bi-arrow-return-right pt-1"></i></a>
         </h6>
         <div class="border-bottom"></div>
-        <div class="row mt-1 px-2 mx-0">
+        <div class="row mt-1 px-md-2 mx-0">
             <div *ngFor="let product of products" class="col-md-2 col-6 mt-2 px-1">
                 <app-card [product]="product"></app-card>
             </div>
