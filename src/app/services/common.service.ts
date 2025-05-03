@@ -71,4 +71,11 @@ export class CommonServices {
         return this.repo.readNoti(id);
     }
 
+    getMembership(){
+        return this.repo.getMembership();
+    }
+    sendMembership(id:number){
+        return this.repo.sendMembership(id);
+    }
+
 }

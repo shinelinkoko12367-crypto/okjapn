@@ -96,4 +96,11 @@ export class CommonRepo {
     readNoti(id:number){
         return this.http.post<any[]>(API_URL + `noti/${id}`,{});
     }
+
+    getMembership(){
+        return this.http.get<any[]>(API_URL + `membership`);
+    }
+    sendMembership(id : number){
+        return this.http.get<any[]>(API_URL + `user/member-request?customer_id=${id}`);
+    }
 }
