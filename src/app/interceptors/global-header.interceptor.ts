@@ -11,8 +11,10 @@ export class GlobalHeaderInterceptor implements HttpInterceptor {
         const modifiedRequest = request.clone({
             setHeaders: {
                 ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
+                'came_from': 'web',
             },
         });
         return next.handle(modifiedRequest);
     }
 }
+
