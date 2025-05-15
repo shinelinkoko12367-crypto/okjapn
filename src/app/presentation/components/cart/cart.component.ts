@@ -64,7 +64,7 @@ export class CartComponent implements OnInit {
 
         const discount = parseFloat(discountValue);
 
-        if (discountType === 'percentage' && !isNaN(discount)) {
+        if (discountType === 'percent' && !isNaN(discount)) {
             const discountAmount = (price * discount) / 100;
             finalPrice = price - discountAmount;
         } else if (discountType == "fixed" && !isNaN(discount)) {

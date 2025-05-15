@@ -26,9 +26,12 @@ export class CardComponent {
     ngOnInit() {
         this.currentViewImg = this.product.thumbnail;
         this.imgArray.push({ type: "thumbnail", path: this.product.thumbnail })
-        this.product.medias.forEach((element: any) => {
-            this.imgArray.push({ type: "medias", path: element.url })
-        });
+
+        if (Array.isArray(this.product.medias) && this.product.medias.length > 0) {
+            this.product.medias.forEach((element: any) => {
+                this.imgArray.push({ type: "medias", path: element.url })
+            });
+        }
     }
 
     addProductToCart(product: any) {

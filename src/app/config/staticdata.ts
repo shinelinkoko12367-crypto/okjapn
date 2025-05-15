@@ -1,5 +1,5 @@
-export const PrimaryPaymentID = 5;
-export const CashOnDeliveryID = 5;
+export const PrimaryPaymentID = 3;
+export const CashOnDeliveryID = 3;
 
 
 export const DeliTimes = [
