@@ -22,5 +22,8 @@ export class CollectionServices {
     public getProductDetail(id:number): Observable<any> {
         return this.collectionRepository.getProductDetail(id);
     }
+    public getProductComment(id:number): Observable<any> {
+        return this.collectionRepository.getProductComment(id);
+    }
 
 }

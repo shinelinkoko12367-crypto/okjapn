@@ -22,4 +22,7 @@ export class CollectionRepository {
     getProductDetail(id : number): Observable<any[]> {
         return this.http.get<any[]>(`${API_URL}products/${id}`);
     }
+    getProductComment(id : number): Observable<any[]> {
+        return this.http.get<any[]>(`${API_URL}comments/get-by-product-id/${id}`);
+    }
 }

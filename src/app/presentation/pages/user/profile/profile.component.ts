@@ -41,12 +41,15 @@ export class ProfileComponent {
         );
     }
 
+    ProfileImgloading: boolean = true;
+    onImageLoad() {
+        this.ProfileImgloading = false;
+    }
     onImageError(event: Event): void {
         const imgElement = event.target as HTMLImageElement;
         imgElement.src = this.avatarUrl;
     }
-
-    Logout(){
+    Logout() {
         this.authService.logout();
         this.router.navigate(['/login']);
     }
