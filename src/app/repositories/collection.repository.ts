@@ -19,10 +19,13 @@ export class CollectionRepository {
     getAllProduct(): Observable<any[]> {
         return this.http.get<any[]>(`${API_URL}products`);
     }
-    getProductDetail(id : number): Observable<any[]> {
+    getProductDetail(id: number): Observable<any[]> {
         return this.http.get<any[]>(`${API_URL}products/${id}`);
     }
-    getProductComment(id : number): Observable<any[]> {
+    getProductComment(id: number): Observable<any[]> {
         return this.http.get<any[]>(`${API_URL}comments/get-by-product-id/${id}`);
+    }
+    postProductComment(pid: number, userid: number, comment: string) {
+        return this.http.post<any[]>(`${API_URL}comments`,{user_id: userid ,product_id : pid,comment});
     }
 }

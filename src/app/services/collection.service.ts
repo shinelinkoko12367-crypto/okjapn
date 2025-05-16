@@ -25,5 +25,8 @@ export class CollectionServices {
     public getProductComment(id:number): Observable<any> {
         return this.collectionRepository.getProductComment(id);
     }
+    public postProductComment(product_id : number ,user_id : number, comment : string) :  Observable<any> {
+        return this.collectionRepository.postProductComment(product_id,user_id,comment);
+    }
 
 }

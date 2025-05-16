@@ -24,97 +24,70 @@
                 </div>
             </div>
         </div>
-        <app-card *ngIf="!fetchLoading" [isDetail]=true [product]="product"></app-card>
-        <div class="mt-4">
-            <h6 class="border-bottom my-2 text-muted d-flex justify-content-between pb-1">
-                Review & Comment
-                <button class="btn btn-sm border" data-bs-toggle="modal" data-bs-target="#exampleModal"
-                    style="height: 30px;">
-                    <i class="bi bi-chat-right-text-fill text-muted py-0"></i>
-                    Add
-                </button>
-            </h6>
-            <div *ngIf="commentLoading">
-                <div class="row">
-                    <div *ngFor="let item of [1, 2, 3, 4, 5,6]" class="col-md-3">
-                        <div class="animated-background mt-1 rounded">
+        <div class="row">
+            <div class="col-12 col-md-10 offset-md-1">
+                <app-card *ngIf="!fetchLoading" [isDetail]=true [product]="product"></app-card>
+                <div class="mt-4">
+                    <h6 class="border-bottom my-2 text-muted d-flex justify-content-between pb-1">Review & Comment </h6>
+                    <div class="p-1 d-flex">
+                        <img [src]="authUserAvator" class="border" style="width: 40px; height: 40px; border-radius: 50%"
+                            (error)="onImageError($event, authUserFirstName, authUserLastName)" />
+                        <div class="ms-2 flex-grow-1" (focusin)="showButtons = true" (focusout)="hideWithDelay()">
+                            <input type="text" class="form-control w-100 form-control-sm custom-input"
+                                [(ngModel)]="comment" placeholder="Add a comment" />
+                            <div *ngIf="sendCommentLoading" class="spinner-border text-warning mt-1" role="status" style="width: 20px;height: 20px;">
+                                <span class="sr-only"></span>
+                            </div>
+                            <div *ngIf="showButtons && hasAuth" class="action-buttons mt-2">
+                                <button class="btn btn-sm bg-light" type="button" (click)="showButtons = false">
+                                    Cancel
+                                </button>
+                                <button class="btn btn-sm bg-light mx-2" type="button" (click)="send()">
+                                    Submit
+                                </button>
+
+                            </div>
+                            <div *ngIf="showButtons && !hasAuth" class="mt-2 text-muted">
+                                Want to join the conversation? <button routerLink="/login"
+                                    class="btn btn-sm primary-bg-color primary-text-color">Login</button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-            <div class="row px-3 mt-3">
-                <div *ngFor="let comment of comments" class="col-md-3 p-2 bg-light  rounded">
-                    <div class="d-flex justify-content-between">
-                        <div style="width: 80%;border-radius: 8px;">
-                            <div class="d-flex align-items-center justify-content-start">
-                                <div class="">
+                    <div *ngIf="commentLoading">
+                        <div *ngFor="let item of [1, 2, 3, 4, 5,6]" class="">
+                            <div class="animated-background mt-1 rounded" style="height: 100px;">
+                            </div>
+                        </div>
+                    </div>
+                    <div *ngIf="commentLoading == false &&  comments.length < 1" class="text-center mt-2 text-muted">
+                        <i class="bi bi-chat-right-text-fill"></i>
+                        No Comments Yet
+                    </div>
+
+                    <div class="mx-1 mt-3">
+                        <div *ngFor="let comment of comments" class="bg-light mt-1 p-1 rounded">
+                            <div class="d-flex ">
+                                <div>
                                     <img [src]="comment.customer.avatar" class="border"
                                         style="width: 40px;height:40px;border-radius: 50%;"
                                         (error)="onImageError($event,comment.customer.first_name,comment.customer.last_name)" />
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="px-2" style="font-size:15px">
-                                        {{comment.customer.first_name}} {{comment.customer.last_name}}
+                                <div class="flex-grow-1">
+                                    <div class="px-2 d-flex justify-content-between" style="font-size:15px">
+                                        <div>
+                                            {{comment.customer.first_name}} {{comment.customer.last_name}}
+                                        </div>
+                                        <small>{{comment.date}}</small>
                                     </div>
-                                    <div class="px-2" style="font-size:11px"><i class="bi bi-geo-alt-fill"></i>
-                                        {{comment.customer.address}}</div>
+                                    <p class="px-2">
+                                        {{comment.comment}}
+                                    </p>
                                 </div>
                             </div>
                         </div>
-                        <div>
-                            <small>
-                                <i class="bi bi-star-fill primary-text-color"></i>
-                                <i class="bi bi-star-fill primary-text-color"></i>
-                                <i class="bi bi-star-fill primary-text-color"></i>
-                                <i class="bi bi-star-half primary-text-color"></i>
-                            </small>
-                        </div>
                     </div>
-                    <div class="p-2">
-                        <p>
-                            {{comment.comment}}
-                        </p>
-                        <div class="d-flex justify-content-end">
-                            <small>{{comment.date}}</small>
-                        </div>
-                    </div>
+                    <br><br><br>
                 </div>
-            </div>
-            <div *ngIf="commentLoading == false &&  comments.length < 1" class="text-center text-muted">
-                <i class="bi bi-chat-right-text-fill"></i>
-                No Comments Yet
-            </div>
-            <br><br><br>
-        </div>
-    </div>
-</div>
-
-
-<!-- Modal -->
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-body p-2">
-                 <div style="width: 80%;border-radius: 8px;">
-                            <div class="d-flex align-items-center justify-content-start">
-                                <div class="">
-                                    <img class="border"
-                                        style="width: 40px;height:40px;border-radius: 50%;"
-                                         />
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="px-2" style="font-size:15px">
-                                        dd
-                                    </div>
-                                    
-                                </div>
-                            </div>
-                        </div>
-                <button type="button" class="float-end btn btn-sm" data-bs-dismiss="modal">
-                    <i class="bi bi-x-lg"></i>
-                </button>
-                <br>
-                <textarea class="border w-100 rounded"></textarea>
             </div>
         </div>
     </div>
