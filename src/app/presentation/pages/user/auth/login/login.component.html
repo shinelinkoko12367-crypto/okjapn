@@ -40,9 +40,11 @@
                         </div>
                         <div class="py-3 input-text-color d-flex justify-content-between my-2">
                             <div><input type="checkbox"> Remember me</div>
-                            <a routerLink="/register" class="input-text-color">Register</a>
+                            <div>
+                                 No account? <a routerLink="/register" class="input-text-color">Register</a>
+                            </div>
                         </div>
-                        <div class="px-3 mt-3 text-center">
+                        <div class="px-3 mt- text-center">
                             <button *ngIf="!postLoading" type="submit"
                                 class="btn w-100 text-white font-weight-bold rounded-0"
                                 style="background-color: #f1c405;" [disabled]="loginForm.invalid">
@@ -52,9 +54,12 @@
                                 <span class="visually-hidden">Loading...</span>
                             </div>
                         </div>
-                        <br><br>
                     </div>
                 </form>
+                <div class="w-100 text-center">
+                    <a routerLink="/reset-password" class="input-text-color">Forgot password</a>
+                </div>
+                 <br/>
             </div>
         </div>
     </div>

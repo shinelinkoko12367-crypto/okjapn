@@ -76,7 +76,7 @@ export class ErrorInterceptor implements HttpInterceptor {
                     this.authService.logout();
                 }
                 if (error.status === 500) {
-                    this.messageService.setMessage("Server Error", FailBGColor, ServerErrorIcon);
+                    this.messageService.setMessage(error.error.message, FailBGColor, ServerErrorIcon);
                 }
                 return throwError(error);
             })

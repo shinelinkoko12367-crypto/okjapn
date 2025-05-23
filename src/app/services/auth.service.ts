@@ -49,4 +49,12 @@ export class AuthService {
     updatePassword(data: any) {
         return this.userRepository.updatePassword(data);
     }
+
+    searchIdentifier(identifier : string){
+         return this.userRepository.searchIdentifier(identifier);
+    }
+
+    resetPassword(identifier : string){
+         return this.userRepository.resetPassword(identifier);
+    }
 }

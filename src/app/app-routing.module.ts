@@ -17,6 +17,7 @@ import { OrderDetailComponent } from './presentation/pages/order/order-detail/or
 import { NotiComponent } from './presentation/pages/notifications/noti/noti.component';
 import { CallCenterComponent } from './presentation/pages/call-center/call-center.component';
 import { MembershipComponent } from './presentation/pages/membership/membership.component';
+import { ResetPasswordComponent } from './presentation/pages/user/auth/reset-password/reset-password.component';
 
 const routes: Routes = [
 	{
@@ -30,6 +31,10 @@ const routes: Routes = [
 	{
 		path: 'register',
 		component: RegisterComponent
+	},
+	{
+		path: 'reset-password',
+		component: ResetPasswordComponent
 	},
 	{
 		path: 'profile',

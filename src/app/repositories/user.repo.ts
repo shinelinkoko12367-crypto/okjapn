@@ -75,4 +75,12 @@ export class UserRepository {
     updatePassword(data: any) {
         return this.http.post<any>(`${API_URL}user/update/password`, data);
     }
+
+    searchIdentifier(identifier : string){
+         return this.http.post<any>(`${API_URL}search-identifier`, {identifier});
+    }
+
+    resetPassword(identifier : string){
+         return this.http.post<any>(`${API_URL}reset-password`, {identifier});
+    }
 }

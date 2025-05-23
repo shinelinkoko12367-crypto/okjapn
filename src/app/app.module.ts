@@ -42,6 +42,8 @@ import { OrderDetailComponent } from './presentation/pages/order/order-detail/or
 import { NotiComponent } from './presentation/pages/notifications/noti/noti.component';
 import { CallCenterComponent } from './presentation/pages/call-center/call-center.component';
 import { MembershipComponent } from './presentation/pages/membership/membership.component';
+import { ResetPasswordComponent } from './presentation/pages/user/auth/reset-password/reset-password.component';
+import { AuthHeaderComponent } from './presentation/pages/user/auth/auth-header/auth-header.component';
 
 
 
@@ -77,7 +79,9 @@ import { MembershipComponent } from './presentation/pages/membership/membership.
     OrderDetailComponent,
     NotiComponent,
     CallCenterComponent,
-    MembershipComponent
+    MembershipComponent,
+    ResetPasswordComponent,
+    AuthHeaderComponent
   ],
   imports: [
     BrowserModule,
