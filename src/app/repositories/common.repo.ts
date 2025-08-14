@@ -46,14 +46,17 @@ export class CommonRepo {
         return this.http.get<any[]>(API_URL + 'get-attached-coupon/' + c_id);
     }
 
-    getProductByTargetAndName(target: string, name: string): Observable<any[]> {
+    getProductByTargetAndName(target: string, name: string, fullurl: any): Observable<any[]> {
         if (target == 'tag') {
             return this.http.get<any[]>(API_URL + 'products/tags/' + name);
         }
         if (target == 'collection') {
             return this.http.get<any[]>(API_URL + 'collections/' + name);
         }
-        return this.http.get<any[]>(API_URL + 'products/category/' + name);
+        if (target == 'category') {
+            return this.http.get<any[]>(API_URL + 'products/category/' + name);
+        }
+        return this.http.get<any[]>(fullurl);
     }
 
     orderNow(data: any) {
@@ -93,14 +96,14 @@ export class CommonRepo {
         return this.http.get<any[]>(API_URL + `orders/detail/?c_id= ${c_id}&order_no=${order_no}`);
     }
 
-    readNoti(id:number){
-        return this.http.post<any[]>(API_URL + `noti/${id}`,{});
+    readNoti(id: number) {
+        return this.http.post<any[]>(API_URL + `noti/${id}`, {});
     }
 
-    getMembership(){
+    getMembership() {
         return this.http.get<any[]>(API_URL + `membership`);
     }
-    sendMembership(id : number){
+    sendMembership(id: number) {
         return this.http.get<any[]>(API_URL + `user/member-request?customer_id=${id}`);
     }
 }

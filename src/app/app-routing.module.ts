@@ -18,6 +18,7 @@ import { NotiComponent } from './presentation/pages/notifications/noti/noti.comp
 import { CallCenterComponent } from './presentation/pages/call-center/call-center.component';
 import { MembershipComponent } from './presentation/pages/membership/membership.component';
 import { ResetPasswordComponent } from './presentation/pages/user/auth/reset-password/reset-password.component';
+import { ReferralComponent } from './presentation/pages/user/referral/referral.component';
 
 const routes: Routes = [
 	{
@@ -94,6 +95,10 @@ const routes: Routes = [
 	{
 		path: 'membership',
 		component: MembershipComponent
+	},
+	{
+		path: 'referral',
+		component: ReferralComponent
 	},
 ];
 

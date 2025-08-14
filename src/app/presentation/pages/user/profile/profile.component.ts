@@ -31,7 +31,8 @@ export class ProfileComponent {
         this.authService.getUserDetails().subscribe(
             response => {
                 this.profile = response.data;
-                console.log(this.profile);
+                // console.log(this.profile);
+                localStorage.setItem("own_referral_code",this.profile.own_referral_code);
                 this.avatarUrl = this.avatarService.generateAvatar(this.profile.first_name, this.profile.last_name);
                 this.loading = false;
             },

@@ -17,7 +17,7 @@ interface Message {
 export class AppComponent {
 	title = 'ok-store';
 	hasMessage: Message | null = null;
-	constructor(private themeService: ThemeService, private messageService: MessageService,private translationService: TranslationService) { }
+	constructor(private themeService: ThemeService, private messageService: MessageService, private translationService: TranslationService) { }
 
 	ngOnInit() {
 		this.translationService.loadLanguage('en');
@@ -26,8 +26,8 @@ export class AppComponent {
 			document.body.classList.add(theme);
 		});
 		this.messageService.message$.subscribe(message => {
-            this.hasMessage = message;
-        });
+			this.hasMessage = message;
+		});
 	}
 
 

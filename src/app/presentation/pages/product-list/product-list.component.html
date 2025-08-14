@@ -2,13 +2,25 @@
 <div style="height: 100px;" class="hide-on-sm"></div>
 <div class="px-md-5">
     <h6 class="mt-2 mx-2 border-bottom pb-2">{{target}} / {{name}}</h6>
-    <div class="row mt-1 px-2 mx-0">
+    <div *ngIf="!fetchLoading" class="row mt-1 px-2 mx-0">
         <div *ngFor="let product of products" class="col-md-2 col-6 mt-2 px-1">
             <app-card [product]="product"></app-card>
         </div>
+        <br /><br /><br /><br />
     </div>
 </div>
-<br><br><br><br>
+<div>
+    <br/>
+    <div *ngIf="!fetchLoading" class="d-flex justify-content-center" style="gap: 10px;">
+        <button [disabled]="!previousUrl"  (click)="nextData(previousUrl)" class="btn btn-sm primary-bg-color border float-end">
+            <i class="bi bi-arrow-left-circle-fill"></i>
+        </button>
+        <button [disabled]="!nextUrl"  (click)="nextData(nextUrl)" class="btn btn-sm primary-bg-color border float-end"><i
+                class="bi bi-arrow-right-circle-fill"></i></button>
+        
+    </div>
+    <br/><br/><br/><br/>
+</div>
 <div *ngIf="!fetchLoading && products.length < 1" class="pb-5">
     <h4 class="text-danger my-5  text-center">No Item Found</h4>
 </div>
@@ -19,4 +31,5 @@
         </div>
     </div>
 </div>
+
 <app-button-nav-bar class="hide-on-md"></app-button-nav-bar>

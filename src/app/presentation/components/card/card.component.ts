@@ -47,7 +47,7 @@ export class CardComponent {
         } else if (product.discount.discount_type === 'percent') {
             return parseInt(product.base_price) - (product.base_price * (product.discount.discount_value / 100));
         }
-        return product.base_price; // return base price if no discount
+        return parseInt(product.base_price); // return base price if no discount
     }
 
     toggleFavorite(product_id: number) {

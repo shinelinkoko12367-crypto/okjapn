@@ -44,6 +44,8 @@ import { CallCenterComponent } from './presentation/pages/call-center/call-cente
 import { MembershipComponent } from './presentation/pages/membership/membership.component';
 import { ResetPasswordComponent } from './presentation/pages/user/auth/reset-password/reset-password.component';
 import { AuthHeaderComponent } from './presentation/pages/user/auth/auth-header/auth-header.component';
+import { TurnstileComponent } from './turnstile/turnstile.component';
+import { ReferralComponent } from './presentation/pages/user/referral/referral.component';
 
 
 
@@ -81,7 +83,9 @@ import { AuthHeaderComponent } from './presentation/pages/user/auth/auth-header/
     CallCenterComponent,
     MembershipComponent,
     ResetPasswordComponent,
-    AuthHeaderComponent
+    AuthHeaderComponent,
+    ReferralComponent,
+    // TurnstileComponent
   ],
   imports: [
     BrowserModule,

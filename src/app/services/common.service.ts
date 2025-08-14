@@ -39,8 +39,8 @@ export class CommonServices {
         return this.repo.getDiscountedAmount(price);
     }
 
-    getProductByTargetAndName(target: string, name: string): Observable<any> {
-        return this.repo.getProductByTargetAndName(target, name);
+    getProductByTargetAndName(target: string, name: string,fullurl :any): Observable<any> {
+        return this.repo.getProductByTargetAndName(target, name,fullurl);
     }
 
     orderNow(data: any): Observable<any> {

@@ -37,7 +37,8 @@ export class RegisterComponent {
             prefecture: ['', []],
             city: ['', []],
             address: ['', []],
-            device_token: ['']
+            device_token: [''],
+            fri_referral_code : ''
         },
             { validators: confirmPasswordValidator('password', 'password_confirmation') }
         );
@@ -51,8 +52,8 @@ export class RegisterComponent {
 
     login(): void {
         this.postLoading = true;
-        const { first_name, last_name, email, phone, password, password_confirmation, dob, gender, post_code, prefecture, city, address, device_token } = this.regForm.value;
-        const input = { first_name, last_name, email, phone, password, password_confirmation, dob, gender, post_code, prefecture, city, address, device_token };
+        const { first_name, last_name, email, phone, password, password_confirmation, dob, gender, post_code, prefecture, city, address, device_token,fri_referral_code } = this.regForm.value;
+        const input = { first_name, last_name, email, phone, password, password_confirmation, dob, gender, post_code, prefecture, city, address, device_token,fri_referral_code };
         this.authService.register(input).subscribe(
             response => {
                 this.messageService.setMessage('Register Success', SuccessBGColor, SuccessIcon);

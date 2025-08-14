@@ -85,7 +85,7 @@
                         <div class="col-6 text-muted">Price</div>
                         <div class="col-6 text-muted">
                             <p *ngIf="carts.length > 0" class="fw-bold text-end p-0 m-0 " style="font-size: 13px;">
-                                &nbsp;&nbsp; {{ cartService.calculateTotal() }} 円
+                                &nbsp;&nbsp; {{ cartService.calculateTotal()  | number:'1.0-0'}} 円
                             </p>
                         </div>
                     </div>
@@ -93,14 +93,14 @@
                         <div class="col-6 text-muted">Kg</div>
                         <div class="col-6 text-muted">
                             <p *ngIf="carts.length > 0" class="fw-bold text-end p-0 m-0 " style="font-size: 13px;">
-                                &nbsp;&nbsp; {{cartService.calculateTotalKilo()}} Kg
+                                &nbsp;&nbsp; {{cartService.calculateTotalKilo() | number:'1.1-1'}} Kg
                             </p>
                         </div>
                     </div>
                     <div class="row mt-1">
                         <div class="col-6 text-muted">Delliver Fees</div>
                         <div class="col-6 text-muted text-end">
-                            {{location_fees + getKiloPrice()}} 円
+                            {{location_fees + getKiloPrice()  | number:'1.0-0'}} 円
                         </div>
                     </div>
                     <div class="row mt-1">
@@ -130,7 +130,7 @@
                     <div class="row mt-1">
                         <div class="col-6 text-muted">Grand Total</div>
                         <div class="col-6 text-muted text-end">
-                            {{calculateGrandTotal()}} 円
+                            {{calculateGrandTotal()  | number:'1.0-0'}} 円
                         </div>
                     </div>
                 </div>

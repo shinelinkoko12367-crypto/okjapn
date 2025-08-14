@@ -23,25 +23,25 @@
     <div class="card-body primary-text-color cb px-md-1 px-1" style="background-color: rgb(251, 251, 251);">
         <!-- {{product.cswofs}} |  {{product.qty}} |  -->
         <div routerLink="/product/{{product.uuid}}">
-            <h6 class="card-title  primary-text-color" style="font-size: 12px;cursor: pointer;">
+            <h6 class="card-title  primary-text-color">
                 <small *ngIf="product.discount.discount_type != null">
                     <small *ngIf="product.discount.discount_type == 'fixed'">
-                        {{ getDiscountedPrice(product) }} 円
+                        {{ getDiscountedPrice(product)  | number:'1.0-0' }} 円
                     </small>
                     <small *ngIf="product.discount.discount_type == 'percent'">
-                        {{ getDiscountedPrice(product) }} 円
+                        {{ getDiscountedPrice(product)   | number:'1.0-0'}} 円
                     </small>
                 </small>
                 <small *ngIf="!product.discount.discount_type">
-                    {{ product.base_price }} 円
+                    {{ product.base_price  | number:'1.0-0' }} 円
                 </small>
                 <small *ngIf="product.discount.discount_type" class="text-muted text-decoration-line-through">
-                    {{ product.base_price }} 円
+                    {{ product.base_price  | number:'1.0-0' }} 円
                 </small>
             </h6>
         </div>
         <h6 routerLink="/product/{{product.uuid}}" class="card-title text-muted"
-            style="font-size: 12px;cursor: pointer;">
+            style="cursor: pointer;font-size: 14px;">
             {{product.name}}
         </h6>
         <div class="d-flex justify-content-between" style="font-size: 12px;">
@@ -57,16 +57,17 @@
             </div>
         </div>
         <button *ngIf="product.cswofs == 1 || product.qty >= 1" (click)="addProductToCart(product)"
-            style="font-size: 12px;" class="primary-bg-color primary-text-color w-100 mt-2 border rounded-1  py-1 ">
+            style="font-size: 14px;" class="primary-bg-color primary-text-color w-100 mt-2 border rounded-1  py-1 ">
             <i class="bi bi-cart-plus-fill"></i> Add to cart
         </button>
-        <button *ngIf="product.cswofs == 0 && product.qty < 1 " style="font-size: 12px;"
+        <button *ngIf="product.cswofs == 0 && product.qty < 1 " style="font-size: 14px;"
             class="primary-bg-color primary-text-color w-100 mt-2 border rounded-1 bg-info py-1 ">
             <i class="bi bi-cart-plus-fill"></i> Add to cart
         </button>
     </div>
 </div>
 
+<!-- Detail -->
 <div *ngIf="isDetail">
 
     <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
@@ -82,7 +83,7 @@
                 <div class="modal-body p-1">
                     <div class="d-flex justify-content-between">
                         <button class="btn btn-sm" (click)="changeCurrentViewImg(currentIndex,'arrow','back')"><i class="bi bi-arrow-left"></i></button>
-                        <img style="height:400px;z-index: 1000;" [style.transform]="'scale(' + zoomLevel + ')'"
+                        <img style="z-index: 1000;" [style.transform]="'scale(' + zoomLevel + ')'"
                         class="img-fluid rounded mt-1"  [src]="currentViewImg" >
                         <button class="btn btn-sm" (click)="changeCurrentViewImg(currentIndex,'arrow','forward')"><i class="bi bi-arrow-right"></i></button>
                     </div>
@@ -112,7 +113,9 @@
             <div class="bg-light py-2 px-3 rounded" style="min-height: 175px; background-color: rgb(251, 251, 251);">
                 <div class="row">
                     <div class="col-6">
+                        <h6>
                         {{product.name}}
+                        </h6>
                     </div>
                     <div class="col-6 d-flex align-items-center">
 
@@ -120,11 +123,11 @@
                             <span class="btn btn-sm text-center mx-2">{{ item.quantity || 1 }}</span>
                             <button class="btn border py-0 btn-sm" (click)="increaseQty(item)">+</button> -->
                         <button *ngIf="product.cswofs == 1 || product.qty >= 1" (click)="addProductToCart(product)"
-                            style="font-size: 12px;"
+                            style="font-size: 14px;"
                             class="primary-bg-color primary-text-color  mt-2 border rounded-1  py-1 ">
                             <i class="bi bi-cart-plus-fill"></i> Add to cart
                         </button>
-                        <button *ngIf="product.cswofs == 0 && product.qty < 1 " style="font-size: 12px;"
+                        <button *ngIf="product.cswofs == 0 && product.qty < 1 " style="font-size: 14px;"
                             class="primary-bg-color primary-text-color  mt-2 border rounded-1 bg-info py-1 ">
                             <i class="bi bi-cart-plus-fill"></i> Add to cart
                         </button>
@@ -144,18 +147,18 @@
                         <h6 class="primary-text-color">
                             <span *ngIf="product.discount.discount_type != null">
                                 <span *ngIf="product.discount.discount_type == 'fixed'">
-                                    {{ getDiscountedPrice(product) }} 円
+                                    {{ getDiscountedPrice(product)   | number:'1.0-0'}} 円
                                 </span>
                                 <span *ngIf="product.discount.discount_type == 'percent'">
-                                    {{ getDiscountedPrice(product) }} 円
+                                    {{ getDiscountedPrice(product)  | number:'1.0-0' }} 円
                                 </span>
                             </span>
                             <span *ngIf="!product.discount.discount_type">
-                                {{ product.base_price }} 円
+                                {{ product.base_price  | number:'1.0-0' }} 円
                             </span>
                             <span *ngIf="product.discount.discount_type"
                                 class="text-muted text-decoration-line-through">
-                                {{ product.base_price }} 円
+                                {{ product.base_price  | number:'1.0-0' }} 円
                             </span>
                         </h6>
                     </div>
