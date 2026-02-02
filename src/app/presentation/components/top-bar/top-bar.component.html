@@ -1,12 +1,9 @@
 <div class="fixed-top primary-bg-color hide-on-sm">
-    <!-- <button class="btn btn-sm w-100">
-        {{ translate('greeting') }}
-    </button> -->
     <div class="container-fluid px-md-5 px-3 w-100 py-1">
         <div class="row">
             <div class="col-md-3">
                 <a class="navbar-brand primary-text-color  text-white" href="#">
-                    <img src="assets/imgs/okstorelogo.png" class="mt-2" style="height: 28px;">
+                    <img id="logo-img" class="mt-2" style="height: 28px;">
                 </a>
             </div>
             <div class="col-md-5" style="position: relative;">
@@ -27,140 +24,21 @@
                 <div routerLink="/noti" class="pl-3  text-white" style="cursor:pointer;font-size:20px;">
                     <i class="bi bi-bell-fill fs-4"></i>
                 </div>
-                <div  class="pl-3  text-white" style="cursor:pointer;font-size:18px;">
+                <div class="pl-3  text-white" style="cursor:pointer;font-size:18px;">
                     <div class="dropdown">
-                        <button class="btn btn-sm text-white  dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                        <button class="btn btn-sm text-white  dropdown-toggle" type="button" id="dropdownMenuButton1"
+                            data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="bi bi-translate fs-4"></i>
                         </button>
                         <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-                          <li><button type="button" (click)="switchLanguage('en')" class="dropdown-item">English</button></li>
-                          <li><button type="button" (click)="switchLanguage('jp')" class="dropdown-item">Japan</button></li>
+                            <li><button type="button" (click)="switchLanguage('en')"
+                                    class="dropdown-item">English</button></li>
+                            <li><button type="button" (click)="switchLanguage('jp')"
+                                    class="dropdown-item">Japan</button></li>
                         </ul>
-                      </div>
-                </div>              
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- <div class="fixed-top primary-bg-color hide-on-sm d-none">
-    <nav class="navbar navbar-expand-sm   w-100 py-3 ">
-        <div class="container-fluid px-md-5 px-3 w-100 " style="z-index: 10000">
-            <a class="navbar-brand primary-text-color " href="#">
-                OK Store
-            </a>
-            <button class="navbar-toggler btn btn-sm" data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent">
-                <i class="bi bi-justify"></i>
-            </button>
-            <div class="collapse  navbar-collapse  " id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto ">
-                    <li class="nav-item">
-                        <input class="me-2 search-style " type="search" placeholder="&nbsp; Search">
-                    </li>
-                </ul>
-                <div class="d-md-flex  px-2 mb-md-0 mb-3 mt-md-0 mt-3 align-items-center" style="gap: 10px;">
-                    <div>
-                        <form role="search mt-md-0 mt-3">
-                            <input class="me-2 search-style " type="search" placeholder="&nbsp; Search">
-                        </form>
-                    </div>
-                    <div class="d-flex justify-content-around   mt-md-0 mt-3 pr-3 " style="gap: 15px;width: 140px;">
-                        <div data-bs-target="#exampleModalToggle" data-bs-toggle="modal" class="pl-3 position-relative"
-                            style="cursor:pointer;font-size:20px;">
-                            <i class="bi bi-cart3"></i>
-                            <span class="broder text-white"
-                                style="text-align: center; border-radius:50%;width: 23px; position: absolute;top:-8px;font-size:13px">{{carts.length}}</span>
-                        </div>
-                        <div routerLink="profile" style="cursor:pointer;font-size:20px;">
-                            <i class="bi bi-person-circle"></i>
-                        </div>
-                        <div routerLink="fav" style="cursor:pointer;font-size:20px;">
-                            <i class="bi bi-heart"></i>
-                        </div>
-                        <div style="cursor:pointer;font-size:20px;">
-                            <i class="bi bi-bell"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </nav>
-</div> -->
-
-
-
-<!-- <div class=" fixed-top primary-bg-color" >
-    <nav class="navbar navbar-expand-lg w-100" >
-        <div class="container w-100 " style="z-index: 10000">
-            <a class="navbar-brand primary-text-color " href="#">OK Store</a>
-            <button class="navbar-toggler btn btn-sm" data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent">
-                <i class="bi bi-justify"></i>
-            </button>
-            <div class="collapse  navbar-collapse  " id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto ">
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Home</a>
-                    </li> 
-                </ul>
-                <div class="d-md-flex px-2 mb-md-0 mb-3 mt-md-0 mt-3 align-items-center" style="gap: 10px;">
-                    <form role="search mt-md-0 mt-3">
-                        <input class="me-2 search-style " type="search" placeholder="&nbsp; Search">
-                    </form>
-                    <div style="display: flex;gap:20px" class="mt-md-0 mt-3">
-                        <div class="d-none">
-                            <select id="language" class="form-control text-white border-0"
-                                style="background-color:aliceblue " onchange="changeLanguage(this.value)">
-                                <option value="jp">
-                                    japan
-                                </option>
-                                <option value="en">
-                                    english
-                                </option>
-                                <option value="mm">
-                                    myanmar
-                                </option>
-                            </select>
-                        </div> 
-                        <div data-bs-target="#exampleModalToggle" data-bs-toggle="modal"
-                            style="width: 120px; border-radius: 8px;cursor:pointer">
-                            <div class="d-flex align-items-center justify-content-around">
-                                <div class="">
-                                    <i class="bi bi-cart3"></i>
-                                </div>
-                                
-                            </div>
-                        </div>
-                         <div class=""
-                            style="width: 120px; background-color:rgba(240, 248, 255,0.4);border-radius: 8px;">
-                            <div class="d-flex align-items-center justify-content-around">
-                                <div class="">
-                                    <i class="bi bi-person-circle"></i>
-                                </div>
-                                <div class="col-md-6">
-                                    <div style="font-size:15px">Julian</div>
-                                    <div style="font-size:11px"> 200 Point</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </nav>
-</div> --> 

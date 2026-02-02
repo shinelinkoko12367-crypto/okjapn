@@ -1,33 +1,29 @@
+/* CSS Variables are defined here. They will be updated by JavaScript. */
 :root {
-    --background-color: #f1c405;
-    --text-color: red;
-}
-
-.primary-theme {
-    --background-color: #f1c405;
-    --text-color: red;
-}
-
-.secondary-theme {
-    --background-color: white;
-    --text-color: black;
-}
-
-body {
-    /* background-color: var(--background-color); */
-    /* color: var(--text-color); */
+    --main-background-color: #f1c405;
+    --main-text-color: red;
+    --main-btn-color: #021870;
+    --main-btn-text-color: #ffffff;
+    /* New variable for button text color */
 }
 
 /* primary */
 .primary-text-color {
-    color: red;
+    color: var(--main-text-color);
+}
+
+.primary-bt-text-color {
+    color: var(--main-btn-text-color);
 }
 
 .primary-bg-color {
-    background-color: #f1c405
+    background-color: var(--main-background-color);
 }
 
-/* secondary */
+.primary-bt-color {
+    background-color: var(--main-btn-color);
+}
+
 .secondary-text-color {
     color: black;
 }
@@ -35,7 +31,6 @@ body {
 .secondary-bg-color {
     background-color: white;
 }
-
 
 @media only screen and (min-width: 768px) {
     .hide-on-md {
@@ -60,8 +55,6 @@ body {
         display: none;
     }
 }
-
-
 
 @keyframes placeHolderShimmer {
     0% {
@@ -88,24 +81,24 @@ body {
 
 .font-15 {
     font-size: 15px;
-  }
-  
-  .font-14 {
+}
+
+.font-14 {
     font-size: 14px;
-  }
-  
-  .font-13 {
+}
+
+.font-13 {
     font-size: 13px;
-  }
-  
-  .font-12 {
+}
+
+.font-12 {
     font-size: 12px;
-  }
-  
-  .font-11 {
+}
+
+.font-11 {
     font-size: 11px;
-  }
-  
-  .font-10 {
+}
+
+.font-10 {
     font-size: 10px;
-  }
+}

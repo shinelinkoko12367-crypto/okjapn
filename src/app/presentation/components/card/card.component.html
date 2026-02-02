@@ -26,17 +26,17 @@
             <h6 class="card-title  primary-text-color">
                 <small *ngIf="product.discount.discount_type != null">
                     <small *ngIf="product.discount.discount_type == 'fixed'">
-                        {{ getDiscountedPrice(product)  | number:'1.0-0' }} 円
+                        {{ getDiscountedPrice(product) | number:'1.0-0' }} 円
                     </small>
                     <small *ngIf="product.discount.discount_type == 'percent'">
-                        {{ getDiscountedPrice(product)   | number:'1.0-0'}} 円
+                        {{ getDiscountedPrice(product) | number:'1.0-0'}} 円
                     </small>
                 </small>
                 <small *ngIf="!product.discount.discount_type">
-                    {{ product.base_price  | number:'1.0-0' }} 円
+                    {{ product.base_price | number:'1.0-0' }} 円
                 </small>
                 <small *ngIf="product.discount.discount_type" class="text-muted text-decoration-line-through">
-                    {{ product.base_price  | number:'1.0-0' }} 円
+                    {{ product.base_price | number:'1.0-0' }} 円
                 </small>
             </h6>
         </div>
@@ -57,11 +57,11 @@
             </div>
         </div>
         <button *ngIf="product.cswofs == 1 || product.qty >= 1" (click)="addProductToCart(product)"
-            style="font-size: 14px;" class="primary-bg-color primary-text-color w-100 mt-2 border rounded-1  py-1 ">
+            style="font-size: 14px;" class="primary-bt-color primary-bt-text-color w-100 mt-2 border rounded-1  py-1 ">
             <i class="bi bi-cart-plus-fill"></i> Add to cart
         </button>
         <button *ngIf="product.cswofs == 0 && product.qty < 1 " style="font-size: 14px;"
-            class="primary-bg-color primary-text-color w-100 mt-2 border rounded-1 bg-info py-1 ">
+            class="primary-bt-color primary-bt-text-color w-100 mt-2 border rounded-1 bg-info py-1 ">
             <i class="bi bi-cart-plus-fill"></i> Add to cart
         </button>
     </div>
@@ -76,20 +76,27 @@
             <div class="modal-content">
                 <div class="d-flex justify-content-end">
                     <button (click)="zoomIn()" type="button" class="btn btn-sm "> <i class="bi bi-zoom-in"></i></button>
-                    <button (click)="zoomOut()" type="button" class="btn btn-sm "> <i class="bi bi-zoom-out"></i></button>
-                    <button (click)="fullScreen()" type="button" class="btn btn-sm "> <i class="bi bi-fullscreen"></i></button>
-                    <button type="button" class="btn btn-sm " data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+                    <button (click)="zoomOut()" type="button" class="btn btn-sm "> <i
+                            class="bi bi-zoom-out"></i></button>
+                    <button (click)="fullScreen()" type="button" class="btn btn-sm "> <i
+                            class="bi bi-fullscreen"></i></button>
+                    <button type="button" class="btn btn-sm " data-bs-dismiss="modal" aria-label="Close"><i
+                            class="bi bi-x-lg"></i></button>
                 </div>
                 <div class="modal-body p-1">
                     <div class="d-flex justify-content-between">
-                        <button class="btn btn-sm" (click)="changeCurrentViewImg(currentIndex,'arrow','back')"><i class="bi bi-arrow-left"></i></button>
+                        <button class="btn btn-sm" (click)="changeCurrentViewImg(currentIndex,'arrow','back')"><i
+                                class="bi bi-arrow-left"></i></button>
                         <img style="z-index: 1000;" [style.transform]="'scale(' + zoomLevel + ')'"
-                        class="img-fluid rounded mt-1"  [src]="currentViewImg" >
-                        <button class="btn btn-sm" (click)="changeCurrentViewImg(currentIndex,'arrow','forward')"><i class="bi bi-arrow-right"></i></button>
+                            class="img-fluid rounded mt-1" [src]="currentViewImg">
+                        <button class="btn btn-sm" (click)="changeCurrentViewImg(currentIndex,'arrow','forward')"><i
+                                class="bi bi-arrow-right"></i></button>
                     </div>
                     <div class="d-flex justify-content-center mt-2">
-                        <img  [ngClass]="{ 'current-view-img-border': i === currentIndex }" (click)="changeCurrentViewImg(i)" *ngFor="let media of imgArray, let i = index"
-                        style="height: 50px;cursor: pointer;" class="img-fluid mx-1 rounded" [src]="media.path" alt="Card image cap">
+                        <img [ngClass]="{ 'current-view-img-border': i === currentIndex }"
+                            (click)="changeCurrentViewImg(i)" *ngFor="let media of imgArray, let i = index"
+                            style="height: 50px;cursor: pointer;" class="img-fluid mx-1 rounded" [src]="media.path"
+                            alt="Card image cap">
                     </div>
                 </div>
             </div>
@@ -99,14 +106,16 @@
     <div class="row">
         <div class="col-md-4  bg-light pt-2 rounded">
             <button class="btn btn-sm" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
-            <i class="bi bi-arrows-fullscreen"></i>
-        </button>
+                <i class="bi bi-arrows-fullscreen"></i>
+            </button>
             <div class="d-flex justify-content-center">
-                <img  [src]="currentViewImg" class="img-fluid rounded"  style="height: 300px;cursor: pointer;" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                <img [src]="currentViewImg" class="img-fluid rounded" style="height: 300px;cursor: pointer;"
+                    data-bs-toggle="modal" data-bs-target="#staticBackdrop">
             </div>
             <div class="d-flex justify-content-center my-3" style="gap: 5px;">
-                <img [ngClass]="{ 'current-view-img-border': i === currentIndex }" (click)="changeCurrentViewImg(i)" *ngFor="let media of imgArray,let i = index"
-                    style="height: 50px;cursor: pointer;" class="img-fluid rounded" [src]="media.path" alt="Card image cap">
+                <img [ngClass]="{ 'current-view-img-border': i === currentIndex }" (click)="changeCurrentViewImg(i)"
+                    *ngFor="let media of imgArray,let i = index" style="height: 50px;cursor: pointer;"
+                    class="img-fluid rounded" [src]="media.path" alt="Card image cap">
             </div>
         </div>
         <div class="col-md-8">
@@ -114,7 +123,7 @@
                 <div class="row">
                     <div class="col-6">
                         <h6>
-                        {{product.name}}
+                            {{product.name}}
                         </h6>
                     </div>
                     <div class="col-6 d-flex align-items-center">
@@ -147,18 +156,18 @@
                         <h6 class="primary-text-color">
                             <span *ngIf="product.discount.discount_type != null">
                                 <span *ngIf="product.discount.discount_type == 'fixed'">
-                                    {{ getDiscountedPrice(product)   | number:'1.0-0'}} 円
+                                    {{ getDiscountedPrice(product) | number:'1.0-0'}} 円
                                 </span>
                                 <span *ngIf="product.discount.discount_type == 'percent'">
-                                    {{ getDiscountedPrice(product)  | number:'1.0-0' }} 円
+                                    {{ getDiscountedPrice(product) | number:'1.0-0' }} 円
                                 </span>
                             </span>
                             <span *ngIf="!product.discount.discount_type">
-                                {{ product.base_price  | number:'1.0-0' }} 円
+                                {{ product.base_price | number:'1.0-0' }} 円
                             </span>
                             <span *ngIf="product.discount.discount_type"
                                 class="text-muted text-decoration-line-through">
-                                {{ product.base_price  | number:'1.0-0' }} 円
+                                {{ product.base_price | number:'1.0-0' }} 円
                             </span>
                         </h6>
                     </div>

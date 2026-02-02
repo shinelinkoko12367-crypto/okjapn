@@ -23,8 +23,8 @@
 </div> -->
 
 <div (blur)="onBlur()" class="mt-2">
-    <input class="search-style hide-on-sm border-0" type="search" 
-        [(ngModel)]="searchTerm" (input)="onSearch()" (focus)="onFocus()">
+    <input class="search-style hide-on-sm border-0" type="search" [(ngModel)]="searchTerm" (input)="onSearch()"
+        (focus)="onFocus()">
     <div class="rounded-end hide-on-sm"
         style="position: absolute; top:8px; right:10px; height:35px; width: 40px; background-color:#ffe1d2">
         <i class="bi bi-search hide-on-sm mt-2" style="position: absolute; top:0px; left:12px"></i>
@@ -39,10 +39,12 @@
         <div class="d-flex align-items-center justify-content-between mx-2 " style="position: relative;">
             <img src="assets/imgs/okstorelogo.png" style="height: 20px;">
             <div class=" d-flex align-items-center">
-                <input [(ngModel)]="searchTerm" (input)="onSearch()" (focus)="onFocus()" type="search" class="mx-1" placeholder=" Search Product"
+                <input [(ngModel)]="searchTerm" (input)="onSearch()" (focus)="onFocus()" type="search" class="mx-1"
+                    placeholder=" Search Product"
                     style="width: 200px; height: 30px; background-color: #fcfcfe;border:1px solid #6bae37;border-radius: 5px;">
-                <button class="px-2" style="font-size: 12px; border-radius: 5px; border: 0;color: white;  height: 28px; background-color: red;">
-                <i class="bi bi-search"></i></button>
+                <button class="px-2"
+                    style="font-size: 12px; border-radius: 5px; border: 0;color: white;  height: 28px; background-color: red;">
+                    <i class="bi bi-search"></i></button>
             </div>
         </div>
     </div>
